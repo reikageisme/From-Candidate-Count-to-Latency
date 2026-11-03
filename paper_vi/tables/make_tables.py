@@ -387,48 +387,53 @@ Cách cài đặt & $M_N$ & $M_{NK}$ & $\Delta$ (KTC 95\%) \\
 
 
 # ---------------------------------------------------------------- E11: patch, cài đặt, ngưỡng
-# Lần đo E11 được dùng trong bài phải ghi tên ở đây (quyết định của người dùng, ghi DEVIATIONS). Lần 1 (E11_P1cpu2_20261103):
-# 11/11 điểm tham chiếu bị cờ drift, MDE trong phiên 7,5% ở 320 px -> theo PREREG_E11 kém tin cậy, CHƯA chấp nhận.
+# ---------------------------------------------------------------- bảng patch từ E6 (N và NMS vi mô hợp lệ) + toàn trình DỰ ĐOÁN
+# Lỗi chèn patch (DEVIATIONS 03/11) chỉ ảnh hưởng bộ đếm toàn trình của E6 (studies/e6_remeasure/run.py:198-205);
+# bước chèn ở :168 nằm ngoài bộ đếm lọc điểm/NMS (:190-191). E11 lần 1 bị loại vì drift. Nếu sau này có run E11b hợp lệ,
+# ghi tên vào E11_ACCEPTED để thay cột dự đoán bằng cột đo (chưa cài đặt nhánh đó: cần duyệt).
 E11_ACCEPTED = None
-
-
-def e11():
-    if E11_ACCEPTED is None:
-        return None, None
-    p = RES / 'e11' / E11_ACCEPTED / 'summary.json'
-    return f'e11/{E11_ACCEPTED}/summary.json', json.loads(p.read_text(encoding='utf-8'))
-
-
+E6_SRC = {'C1': 'e6/E6_P1cpu2_20261102/summary.json', 'C3': 'e6/E6_P1cpu2_20261102/summary.json',
+          'B1': 'e6/E6_pooled_baselines_100img/summary.json', 'B2': 'e6/E6_pooled_baselines_100img/summary.json',
+          'B3': 'e6/E6_pooled_baselines_100img/summary.json', 'B4': 'e6/E6_pooled_baselines_100img/summary.json',
+          'C2': 'e6/E6A1_P1cpu2_20261102b/summary.json', 'C4': 'e6/E6A1_P1cpu2_20261102b/summary.json'}
+CANV = dict(C1=320, C3=320, B1=320, B2=320, B3=320, B4=320, C2=640, C4=640)
+TC = 'amdahl/threshold_check_posthoc.json'
+MDE_SRC = {320: 'e5/AA_P1cpu2_20261101/summary.json', 640: 'e5/AA640_P1cpu2_20261102b/summary.json'}
 ARM_VI = [('C1', '320 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,01'), ('C3', '320 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,25'), ('B3', 'Tìm kiếm ngẫu nhiên (320 px)'),
           ('B1', 'GA, đặt ở tâm (320 px)'), ('B2', 'GA, đặt ngẫu nhiên (320 px)'), ('B4', 'Leo gradient (320 px)'),
           ('C2', '640 px, patch 128 px, $\\tau_{\\mathrm{obj}}$ 0,01'), ('C4', '640 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,01')]
-TODO_E11 = '\\todo{chờ số Việc 1: lần đo E11 thứ nhất bị nhiễu nặng (11/11 điểm tham chiếu bị cờ), chờ đo lại}'
+
+
+def mde_total(cv):
+    return j(MDE_SRC[cv])['profiles']['P1_cpu2']['stages']['total']['mde_ratio_pct']
 
 
 def t_patches():
     t = Tab('tab_patches')
-    f, s = e11()
-    if s is None:
-        lines = [f'\\multicolumn{{6}}{{c}}{{{TODO_E11}}} \\\\']
-    else:
-        lines = []
-        for arm, lab in ARM_VI:
-            a = s['arms'][arm]
-            sel = f'{f}:arms.{arm}'
-            tot = a['total_tv_nms']
-            mde = s['in_session'][str(a['canvas'])]['tv_nms']['mde_total_pct']
-            lines.append(f'{lab} & ' + t.n(a['N_tau0.01']['ratio_mean'], sel + '.N_tau0.01.ratio_mean', d=2) + ' (' + t.ci(*a['N_tau0.01']['ratio_ci95'], sel + '.N_tau0.01.ratio_ci95', d=2) + ') & '
-                         + t.n(a['N_tau0.25']['ratio_mean'], sel + '.N_tau0.25.ratio_mean', d=2) + ' (' + t.ci(*a['N_tau0.25']['ratio_ci95'], sel + '.N_tau0.25.ratio_ci95', d=2) + ') & '
-                         + t.n(a['nms_tau0.01_tv_nms']['ratio_mean'], sel + '.nms_tau0.01_tv_nms.ratio_mean', d=3) + ' (' + t.ci(*a['nms_tau0.01_tv_nms']['ratio_ci95'], sel + '.nms_tau0.01_tv_nms.ratio_ci95', d=3) + ') & '
-                         + t.n(tot['ratio_mean'], sel + '.total_tv_nms.ratio_mean', d=3) + ' (' + t.ci(*tot['ratio_ci95'], sel + '.total_tv_nms.ratio_ci95', d=3) + ') & '
-                         + t.n(mde, f'{f}:in_session.{a["canvas"]}.tv_nms.mde_total_pct', d=2) + ' \\\\')
+    tc = j(TC)
+    lines = []
+    for arm, lab in ARM_VI:
+        f = E6_SRC[arm]
+        a = j(f)['arms'][arm]
+        sel = f'{f}:arms.{arm}'
+        cv = CANV[arm]
+        mde = mde_total(cv)
+        cells = [t.n(a['N_tau0.01']['ratio_mean'], sel + '.N_tau0.01.ratio_mean', d=2) + ' (' + t.ci(*a['N_tau0.01']['ratio_ci95'], sel + '.N_tau0.01.ratio_ci95', d=2) + ')',
+                 t.n(a['N_tau0.25']['ratio_mean'], sel + '.N_tau0.25.ratio_mean', d=2) + ' (' + t.ci(*a['N_tau0.25']['ratio_ci95'], sel + '.N_tau0.25.ratio_ci95', d=2) + ')',
+                 t.n(a['nms_tau0.01_tv_nms']['ratio_mean'], sel + '.nms_tau0.01_tv_nms.ratio_mean', d=3) + ' (' + t.ci(*a['nms_tau0.01_tv_nms']['ratio_ci95'], sel + '.nms_tau0.01_tv_nms.ratio_ci95', d=3) + ')']
+        for be in ('tv_nms', 'torch_pure'):
+            v = tc['arms'][f'{cv}|{arm}|{be}']
+            s2 = f'{TC}:arms.{cv}|{arm}|{be}'
+            cells.append(t.n(v['r_pred'], s2 + '.r_pred', d=4) + (' (vượt)' if v['r_pred'] > 1 + mde / 100 else ''))
+        cells.append(t.n(1 + mde / 100, f'1 + {MDE_SRC[cv]}:profiles.P1_cpu2.stages.total.mde_ratio_pct/100', d=4))
+        lines.append(f'{lab} & ' + ' & '.join(cells) + ' \\\\')
     body = r"""\begin{table*}[t]
 \centering\small
-\caption{Tác động của các patch đã đóng băng (SHA-256) so với ảnh sạch cùng canvas, đo lại với bước chèn patch ngoài vùng bấm giờ ở mọi nhánh. Mọi dòng: cùng 100 ảnh $\times$ 5 seed (0--4, chọn trước); mẫu số là trung bình hai nhánh sạch đo xen kẽ trong cùng phiên. Tỷ số là có patch chia cho sạch; KTC 95\% bootstrap hai tầng trên ảnh và seed; cột NMS và toàn trình dùng pipeline torchvision; MDE là sàn nhiễu toàn trình trong phiên (hai nhánh sạch).}
+\caption{Tác động của các patch đã đóng băng (SHA-256) so với ảnh sạch cùng canvas, 100 ảnh $\times$ 5 seed (0--4, chọn trước). Tỷ số $\Ntau$ và tỷ số công đoạn NMS (torchvision, $\tau=0{,}01$) là \textbf{số đo} của lần đo lại patch trên profile ghim lõi; KTC 95\% bootstrap hai tầng ảnh $\times$ seed. Hai cột $R_{\mathrm{pred}}$ là \textbf{dự đoán, không phải số đo}: $R_{\mathrm{pred}} = 1 + \Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (mô hình ngân sách kiểu Amdahl, post hoc), với $\Delta t_{\mathrm{NMS}}$ đo vi mô theo từng cặp ảnh $\times$ seed và $t_{\mathrm{total}}$ là toàn trình của ảnh sạch cùng phiên. Cột toàn trình đo được không được báo: phép đo toàn trình của lần đo này tính bước chèn patch cho nhánh có patch mà không cho ảnh sạch, và lần đo lại sau khi sửa lỗi bị loại vì drift (Bảng~\ref{tab:dev}). ``(vượt)'': $R_{\mathrm{pred}} > 1+\mathrm{MDE}$, với MDE toàn trình của A/A cùng độ phân giải. Hàng 640 px so với ảnh sạch 640 px (lần đo bổ sung thứ hai); baseline B1--B4 gộp ảnh 1--50 và 51--100 từ hai phiên, mỗi ảnh so với ảnh sạch của chính phiên đó.}
 \label{tab:patches}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Điều kiện & Tỷ số $\Ntau$ ($\tau$=0,01) & Tỷ số $\Ntau$ ($\tau$=0,25) & Tỷ số NMS & Tỷ số toàn trình & MDE (\%) \\
+Điều kiện & Tỷ số $\Ntau$ ($\tau$=0,01) & Tỷ số $\Ntau$ ($\tau$=0,25) & Tỷ số NMS (đo) & $R_{\mathrm{pred}}$, \texttt{nms} & $R_{\mathrm{pred}}$, PyTorch thuần & $1+\mathrm{MDE}$ \\
 \midrule
 """ + '\n'.join(lines) + '\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n'
     return write(t, body)
@@ -436,18 +441,15 @@ def t_patches():
 
 def t_impl():
     t = Tab('tab_impl')
-    f, s = e11()
-    if s is None:
-        lines = [f'\\multicolumn{{5}}{{c}}{{{TODO_E11}}} \\\\']
-    else:
-        lines = []
-        for arm in ('C1', 'C3', 'B1', 'B2', 'B3', 'B4', 'C2', 'C4'):
-            a = s['arms'][arm]
-            cells = [t.n(a[f'nms_tau0.01_{be}']['ratio_mean'], f'{f}:arms.{arm}.nms_tau0.01_{be}.ratio_mean', d=3) + ' (' + t.ci(*a[f'nms_tau0.01_{be}']['ratio_ci95'], f'{f}:arms.{arm}.nms_tau0.01_{be}.ratio_ci95', d=3) + ')' for be in BE]
-            lines.append(f'{arm} ({a["canvas"]} px) & ' + ' & '.join(cells) + ' \\\\')
+    lines = []
+    for arm in ('C1', 'C3', 'B1', 'B2', 'B3', 'B4', 'C2', 'C4'):
+        f = E6_SRC[arm]
+        a = j(f)['arms'][arm]
+        cells = [t.n(a[f'nms_tau0.01_{be}']['ratio_mean'], f'{f}:arms.{arm}.nms_tau0.01_{be}.ratio_mean', d=3) + ' (' + t.ci(*a[f'nms_tau0.01_{be}']['ratio_ci95'], f'{f}:arms.{arm}.nms_tau0.01_{be}.ratio_ci95', d=3) + ')' for be in BE]
+        lines.append(f'{arm} ({CANV[arm]} px) & ' + ' & '.join(cells) + ' \\\\')
     body = r"""\begin{table*}[t]
 \centering\small
-\caption{Tỷ số thời gian công đoạn NMS của ảnh có patch so với ảnh sạch cùng canvas tại $\tau=0{,}01$ (tỷ số trung bình, KTC 95\% bootstrap hai tầng), theo cách cài đặt; cùng lần đo lại patch (bước chèn ngoài vùng bấm giờ) với bảng patch của bài chính.}
+\caption{Tỷ số thời gian công đoạn NMS (đo vi mô, $\tau=0{,}01$) của ảnh có patch so với ảnh sạch cùng canvas, theo cách cài đặt; tỷ số trung bình, KTC 95\% bootstrap hai tầng. Cùng lần đo với bảng patch của bài chính; bước chèn patch nằm ngoài bộ đếm của công đoạn này.}
 \label{tab:impl}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -459,28 +461,21 @@ def t_impl():
 
 def t_threshold():
     t = Tab('tab_threshold')
-    f, s = e11()
-    if s is None:
-        lines = [f'\\multicolumn{{3}}{{c}}{{{TODO_E11}}} \\\\']
-    else:
-        lines = []
-        for cv in ('320', '640'):
-            ins = s['in_session'][cv]
-            src = lambda be, k: f'{f}:in_session.{cv}.{be}.{k}'  # noqa: E731
-            lines.append(f'$t_{{\\mathrm{{total}}}}$ ảnh sạch, {cv} px (ms) & ' + ' & '.join(t.n(ins[be]['t_total_clean_median_ms'], src(be, 't_total_clean_median_ms'), sig=3) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-            lines.append(f'MDE toàn trình trong phiên, {cv} px (\\%) & ' + ' & '.join(t.n(ins[be]['mde_total_pct'], src(be, 'mde_total_pct'), d=2) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-            lines.append(f'Ngưỡng $\\Delta t^{{*}}=\\mathrm{{MDE}}\\times t_{{\\mathrm{{total}}}}$, {cv} px (ms) & ' + ' & '.join(t.n(ins[be]['threshold_delta_nms_ms'], src(be, 'threshold_delta_nms_ms'), sig=3) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-        b4 = s['arms']['B4']
-        tb = lambda be, k: b4[f'total_{be}'][k]  # noqa: E731
-        sb = lambda be, k: f'{f}:arms.B4.total_{be}.{k}'  # noqa: E731
-        lines.append('\\midrule')
-        lines.append('$\\Delta t_{\\mathrm{NMS}}$ của baseline gradient (ms) & ' + ' & '.join(t.n(tb(be, 'delta_nms_ms_mean'), sb(be, 'delta_nms_ms_mean'), sig=2) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-        lines.append('$R_{\\mathrm{pred}} = 1+\\Delta t_{\\mathrm{NMS}}/t_{\\mathrm{total}}$ & ' + ' & '.join(t.n(tb(be, 'amdahl_pred_mean'), sb(be, 'amdahl_pred_mean'), d=4) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-        lines.append('$R_{\\mathrm{meas}}$ (KTC 95\\%) & ' + ' & '.join(t.n(tb(be, 'ratio_mean'), sb(be, 'ratio_mean'), d=3) + ' (' + t.ci(*tb(be, 'ratio_ci95'), sb(be, 'ratio_ci95'), d=3) + ')' for be in ('tv_nms', 'torch_pure')) + ' \\\\')
-        lines.append('$R_{\\mathrm{pred}}$ nằm trong KTC & ' + ' & '.join('có' if tb(be, 'amdahl_pred_inside_ci') else 'không' for be in ('tv_nms', 'torch_pure')) + ' \\\\')
+    tc = j(TC)
+    lines = []
+    for cv in ('320', '640'):
+        lines.append(f'$t_{{\\mathrm{{total}}}}$ ảnh sạch, {cv} px (ms) & ' + ' & '.join(t.n(tc['threshold_ms'][be][cv]['t_total_clean_ms'], f'{TC}:threshold_ms.{be}.{cv}.t_total_clean_ms', sig=3) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
+        lines.append(f'MDE toàn trình A/A, {cv} px (\\%) & ' + ' & '.join(t.n(tc['mde_total_pct'][cv], f'{TC}:mde_total_pct.{cv}', d=2) for _ in ('tv_nms', 'torch_pure')) + ' \\\\')
+        lines.append(f'Ngưỡng $\\Delta t^{{*}}=\\mathrm{{MDE}}\\times t_{{\\mathrm{{total}}}}$, {cv} px (ms) & ' + ' & '.join(t.n(tc['threshold_ms'][be][cv]['threshold_ms'], f'{TC}:threshold_ms.{be}.{cv}.threshold_ms', sig=2) for be in ('tv_nms', 'torch_pure')) + ' \\\\')
+    lines.append('\\midrule')
+    b = {be: tc['arms'][f'320|B4|{be}'] for be in ('tv_nms', 'torch_pure')}
+    sb = lambda be, k: f'{TC}:arms.320|B4|{be}.{k}'  # noqa: E731
+    lines.append('$\\Delta t_{\\mathrm{NMS}}$ của baseline gradient, đo (ms) & ' + ' & '.join(t.n(b[be]['delta_nms_ms_mean'], sb(be, 'delta_nms_ms_mean'), sig=2) + ' (' + t.ci(*b[be]['delta_nms_ms_ci95'], sb(be, 'delta_nms_ms_ci95'), sig=2) + ')' for be in b) + ' \\\\')
+    lines.append('Vượt $\\Delta t^{*}$ (320 px) & ' + ' & '.join('có' if b[be]['delta_nms_ms_mean'] > tc['threshold_ms'][be]['320']['threshold_ms'] else 'không' for be in b) + ' \\\\')
+    lines.append('$R_{\\mathrm{pred}} = 1+\\Delta t_{\\mathrm{NMS}}/t_{\\mathrm{total}}$, dự đoán & ' + ' & '.join(t.n(b[be]['r_pred'], sb(be, 'r_pred'), d=4) + ' (' + t.ci(*b[be]['r_pred_ci95'], sb(be, 'r_pred_ci95'), d=4) + ')' for be in b) + ' \\\\')
     body = r"""\begin{table}[t]
 \centering\small
-\caption{Ngưỡng $\Delta t^{*}$ để tỷ số toàn trình vượt MDE, và phép kiểm bằng baseline gradient (B4, 320 px, 100 ảnh $\times$ 5 seed). Mọi $t_{\mathrm{total}}$ và MDE lấy từ hai nhánh sạch của chính lần đo lại patch (cùng phiên với phép so sánh), pipeline bắt đầu từ tensor đã chuẩn bị.}
+\caption{\textbf{Post hoc.} Ngưỡng $\Delta t^{*}$ để tỷ số toàn trình vượt MDE, và dự đoán cho baseline gradient (B4, 320 px, 100 ảnh $\times$ 5 seed). $t_{\mathrm{total}}$ là toàn trình ảnh sạch của chính phiên đo patch (tensor đã chuẩn bị, không có bước chèn); MDE từ A/A riêng vì phiên này không có hai nhánh sạch. $\Delta t_{\mathrm{NMS}}$ là số đo vi mô; $R_{\mathrm{pred}}$ là dự đoán, không phải số đo.}
 \label{tab:threshold}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -490,29 +485,29 @@ def t_threshold():
     return write(t, body)
 
 
-# ---------------------------------------------------------------- tài liệu bổ sung: hiệu chỉnh cũ (post hoc)
-def t_supp_corrected():
-    t = Tab('tab_supp_corrected')
-    f = 'amdahl/threshold_check_posthoc.json'
-    s = j(f)
+# ---------------------------------------------------------------- YOLOv5s: phân rã mức tăng toàn trình theo công đoạn (post hoc)
+def t_decomp():
+    t = Tab('tab_decomp')
+    f = 'e10/E10_P1cpu2_20261102/stage_decomp_posthoc.json'
+    s = j(f)['cells']
     lines = []
-    for k in ('320|C1', '320|C3', '320|B1', '320|B2', '320|B3', '320|B4', '640|C2', '640|C4'):
-        for be in ('tv_nms', 'torch_pure'):
-            kk = f'{k}|{be}'
-            v = s['arms'][kk]
-            sel = f'{f}:arms.{kk}'
-            lines.append(f'{k.split("|")[1]} ({k.split("|")[0]} px) & {BE_VI[be]} & ' + t.n(v['r_meas'], sel + '.r_meas', d=3) + ' (' + t.ci(*v['r_meas_ci95'], sel + '.r_meas_ci95', d=3) + ') & '
-                         + t.n(v['r_corrected'], sel + '.r_corrected', d=3) + ' (' + t.ci(*v['r_corrected_ci95'], sel + '.r_corrected_ci95', d=3) + ') \\\\')
-    ins = ', '.join(f'{k}: ' + t.n(v, f'{f}:insert_ms.{k}', d=3) + '~ms' for k, v in s['insert_ms'].items())
-    body = rf"""\begin{{table}}[t]
+    for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
+        for be in ('tv_nms', 'tv_batched', 'ultra_native'):
+            v = s[f'{m}|{be}']
+            sel = f'{f}:cells.{m}|{be}'
+            lines.append(f'{mv} & {BE_VI[be]} & ' + t.n(v['d_total_ms'], sel + '.d_total_ms', sig=3) + ' (' + t.ci(*v['d_total_ci95'], sel + '.d_total_ci95', sig=2) + ') & '
+                         + t.n(v['d_nms_ms'], sel + '.d_nms_ms', sig=3) + ' (' + t.ci(*v['d_nms_ci95'], sel + '.d_nms_ci95', sig=2) + ') & '
+                         + t.n(v['d_rest_ms'], sel + '.d_rest_ms', sig=3) + ' (' + t.ci(*v['d_rest_ci95'], sel + '.d_rest_ci95', sig=2) + ') & '
+                         + t.n(100 * v['rest_share_of_d_total'], sel + '.rest_share_of_d_total*100', d=0) + ' \\\\')
+    body = r"""\begin{table*}[t]
 \centering\small
-\caption{{\textbf{{Kiểm tra chéo, post hoc.}} Lần đo patch trước (E6/E6-A1/E6-A2) tính bước chèn patch trong vùng bấm giờ chỉ ở nhánh có patch. Cột ``chưa hiệu chỉnh'' là tỷ số gốc; cột ``hiệu chỉnh'' cộng chi phí chèn đo ở một phiên khác ({ins}) vào mẫu số. Không dùng làm kết quả chính; kết quả chính là lần đo lại trong bảng patch của bài chính.}}
-\label{{tab:supp_corrected}}
-\begin{{tabular}}{{@{{}}llcc@{{}}}}
+\caption{\textbf{Post hoc}, YOLOv5s (640 px, một lõi CPU ghim): phân rã mức tăng thời gian của biến thể thích nghi theo hai tấn công toàn ảnh, theo cặp ảnh $\times$ seed so với trung bình hai nhánh sạch cùng ảnh (ms; KTC 95\% bootstrap hai tầng). $\Delta t_{\mathrm{NMS}}$ đo vi mô ở $\tau=0{,}25$. ``Phần còn lại'' $=\Delta t_{\mathrm{total}}-\Delta t_{\mathrm{NMS}}$ gồm lan truyền thuận, giải mã, lọc điểm và dựng đầu vào NMS; bản ghi thô không tách được các công đoạn này với nhau. Không đo mới.}
+\label{tab:decomp}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-Điều kiện & Cách cài đặt & Chưa hiệu chỉnh & Hiệu chỉnh \\
+Biến thể & Cách cài đặt & $\Delta t_{\mathrm{total}}$ & $\Delta t_{\mathrm{NMS}}$ & Phần còn lại & Phần còn lại / $\Delta t_{\mathrm{total}}$ (\%) \\
 \midrule
-""" + '\n'.join(lines) + '\n\\bottomrule\n\\end{tabular}\n\\end{table}\n'
+""" + '\n'.join(lines) + '\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n'
     return write(t, body)
 
 
@@ -633,11 +628,26 @@ def t_text():
     t.n(min(rb), f'{f6}:min(arms[C1,B1].nms_tau0.01_*.rho_between_clean)', d=2); t.n(max(rb), f'{f6}:max(...)', d=2)
     rd = [s6['arms'][a][f'nms_tau0.01_{be}']['rho_dN_dt'] for a in arms320 for be in BE]
     t.n(min(rd), f'{f6}:min(arms[C1,C3,B1-B4].nms_tau0.01_*.rho_dN_dt)', d=2); t.n(max(rd), f'{f6}:max(...)', d=2)
+    # N trung vị của patch (E6, tất định) để so với N* của YOLOv8n
+    for arm, f in E6_SRC.items():
+        v = j(f)['arms'][arm]['N_tau0.01']
+        t.n(v['clean_median'], f'{f}:arms.{arm}.N_tau0.01.clean_median', d=1); t.n(v['patched_median'], f'{f}:arms.{arm}.N_tau0.01.patched_median', d=1)
+    # phân rã YOLOv5s
+    fdc = 'e10/E10_P1cpu2_20261102/stage_decomp_posthoc.json'
+    dc = j(fdc)['cells']
+    rest = [v['d_rest_ms'] for v in dc.values()]
+    t.n(min(rest), f'{fdc}:min(cells[*].d_rest_ms)', sig=2); t.n(max(rest), f'{fdc}:max(cells[*].d_rest_ms)', sig=2)
+    t.n(sum(1 for v in dc.values() if v['d_rest_ci95'][0] > 0), f'{fdc}:count(cells[*].d_rest_ci95[0] > 0)')
+    # E11 lần 1 (bị loại): chỉ để nêu lý do loại trong văn bản
+    f11 = 'e11/E11_P1cpu2_20261103/summary.json'
+    e11s = j(f11)
+    t.n(e11s['drift']['flagged'], f'{f11}:drift.flagged'); t.n(e11s['drift']['points'], f'{f11}:drift.points')
+    t.n(e11s['in_session']['320']['tv_nms']['mde_total_pct'], f'{f11}:in_session.320.tv_nms.mde_total_pct', d=1)
     # E1 max Ultralytics trong E1/E9/E10 (từ bản ghi thô) để nói về giới hạn thời gian
     return write(t, None)
 
 
-BUILDERS = [t_aa, t_dose, t_slopes, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_train, t_nk, t_patches, t_impl, t_threshold, t_supp_corrected, t_text]
+BUILDERS = [t_aa, t_dose, t_slopes, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_train, t_nk, t_patches, t_impl, t_threshold, t_decomp, t_text]
 
 
 def build():

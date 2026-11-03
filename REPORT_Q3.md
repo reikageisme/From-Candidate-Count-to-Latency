@@ -136,3 +136,32 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
   - (b) Tối ưu lại nhiễu loạn cho YOLOv8n: cần GPU (không còn), hoặc chạy trên CPU — chưa ước được, phải chạy smoke 1 seed trước.
 - **Gói `paper_Q1_submission_v3`:** lệnh xoá bị hệ thống quyền chặn. Người dùng tự xoá: `git rm -r paper_Q1_submission_v3`, rồi xoá tệp `paper_Q1_submission_v3.zip`.
 - `paper_vi/tables/tab_amdahl_e9.tex` là bản cũ không còn được `\input`; nó đã lỡ nằm trong commit (lệnh bỏ khỏi staging bị chặn). Có thể xoá.
+
+## Cập nhật 03/11/2026 (tối): tổng hợp từ dữ liệu hiện có, dừng mọi phép đo mới
+- **Kiểm mã E6:**
+  - Ảnh có patch được dựng ở `e6_remeasure/run.py:168`, trước forward.
+  - Bộ đếm lọc điểm và NMS (`:190-191`) chỉ đo `pv.tau_filter` và `b.run`.
+  - Bước `insert` chỉ nằm trong `full()` ở `:199`, tức bộ đếm toàn trình.
+  - Kết luận: cột N_τ và cột NMS của E6 hợp lệ.
+- **Bảng 5 (patch):**
+  - Giữ N_τ (τ = 0,01 và 0,25) và tỷ số NMS do E6 đo.
+  - Thay cột toàn trình bằng **R_pred = 1 + Δt_NMS/t_total** (dự đoán, post hoc), cho torchvision `nms` và PyTorch thuần, so với 1 + MDE của A/A.
+  - Chỉ có một ô vượt: B4 với PyTorch thuần, R_pred = 1,0199 > 1,0055.
+  - Mọi câu về toàn trình của patch giờ viết là "dự đoán từ mô hình ngân sách"; không còn câu nào dùng số toàn trình của E6 hay E11.
+  - Q3 trả lời bằng N_τ trung vị của patch so với N\* (YOLOv8n): GA khoảng 85–90 ở 320 px, dưới N\* thấp nhất là 100; ở 640 px là 134–138,5, dưới N\* thấp nhất là 300. Phần toàn trình là dự đoán.
+- **Hình 6:** khung phải vẽ R_pred. **Bảng ngưỡng:** t_total cùng phiên E6, MDE của A/A, B4 dự đoán.
+- **YOLOv5s:** thêm Bảng `tab:decomp` (post hoc, không đo mới).
+  - NMS chỉ giải thích một phần mức tăng; phần còn lại là 3,3–5,3 ms (32–50%), KTC loại trừ 0 ở 4/6 ô.
+  - Phần này không tách được giữa lan truyền thuận, giải mã, lọc điểm và dựng đầu vào.
+  - Thảo luận nêu hai giả thuyết chưa kiểm chứng, trong đó có số dưới chuẩn (subnormal) trong lan truyền thuận.
+- **Phần hạn chế:** thêm câu nói thẳng rằng toàn trình của patch chỉ là dự đoán.
+- **Tài liệu bổ sung:** bỏ bảng số toàn trình E6 (đo và hiệu chỉnh), thay bằng một đoạn mô tả lỗi.
+- **Gói nộp mới:** `paper_Q3_submission_v5/`. Kiểm số: `check_numbers.py --all` báo ĐẠT. Kiểm tĩnh: ngoặc cân, không có tham chiếu hỏng, đủ 40 trích dẫn. Chưa biên dịch được vì máy không có TeX.
+- **Chuẩn bị sẵn:** `sponge-sim/prereg/PREREG_E11b.md` (chưa tag), có tiêu chí chất lượng định trước (≤ 3/11 cờ; MDE trong phiên ≤ 1,10%) và checklist chuẩn bị máy.
+
+### `\todo` còn lại (chỉ còn các mục nhóm phải tự quyết)
+1. Tác giả liên hệ và email (`main_vi.tex`, khối tác giả; `build_submission.py`).
+2. ORCID của từng tác giả.
+3. CRediT.
+4. DOI Zenodo (mục Sẵn có dữ liệu và mã).
+5. Mẫu tạp chí: hiện dùng Elsevier CAS hai cột; đổi khi chọn tạp chí (ghi ở `paper_Q3_submission_v5/README_BUILD.md`).

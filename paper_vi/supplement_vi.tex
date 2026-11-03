@@ -55,9 +55,7 @@ Bảng~\ref{tab:slopes} cho độ dốc log--log của các đường cong đáp
 \section{Tỷ số NMS theo cách cài đặt cho từng patch}
 \input{tables/tab_impl}
 
-\section{Kiểm tra chéo, post hoc: lần đo patch trước có lỗi chèn patch}
-Lần đo patch trước (studies/e6\_remeasure) gọi bước chèn patch bên trong vùng bấm giờ của nhánh có patch nhưng không gọi ở nhánh sạch. Bảng~\ref{tab:supp_corrected} giữ số gốc và một phép hiệu chỉnh bằng phép trừ, với chi phí chèn đo ở một phiên chẩn đoán khác. Đây chỉ là kiểm tra chéo; kết quả chính là lần đo lại với bước chèn ngoài vùng bấm giờ (bài chính, Bảng patch). Mọi bản ghi thô của lần đo trước được giữ.
-
-\input{tables/tab_supp_corrected}
+\section{Lỗi chèn patch và lần đo lại bị loại}
+Lần đo patch (studies/e6\_remeasure) gọi bước chèn patch bên trong bộ đếm toàn trình của nhánh có patch nhưng không ở nhánh sạch; bộ đếm của lọc điểm và NMS không bị ảnh hưởng. Lần đo lại với bước chèn ngoài vùng bấm giờ (studies/e11\_patch\_remeasure, có tệp đăng ký trước riêng) bị loại vì drift. Bài chính vì vậy không báo số toàn trình đo được của patch; cột toàn trình là dự đoán của mô hình ngân sách. Mọi bản ghi thô của cả hai lần đo được giữ trong kho mã.
 
 \end{document}

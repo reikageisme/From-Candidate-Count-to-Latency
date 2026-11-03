@@ -491,3 +491,6 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 - Đã xong: E11 (mã đo sửa lỗi chèn patch, test đối xứng, PREREG_E11 commit d1b77dd, CHƯA TAG, CHƯA ĐO); bảng sinh tự động (paper_vi/tables/make_tables.py), kiểm số (check_numbers.py, Makefile); Kết quả viết lại theo khung Q1–Q4; tài liệu bổ sung; gói paper_Q3_submission_v4; kiểm 40 trích dẫn (TrackFlood có thật); gói Zenodo (paper_vi/zenodo/make_bundle.py, chưa tải); hướng dẫn profile Fedora (studies/linux_profile, chưa chạy).
 - Đang chờ người dùng: duyệt tag prereg-e11-20261103 và đo E11 (~1,5–2,5 giờ, máy rảnh). Sau đo: analyze (+ --exclude-flagged), make_tables, check_numbers --all, điền các 	odo E11 trong main_vi, vẽ lại fig6 từ E11, chạy lại make_bundle, build_submission.
 - Chờ nhóm: tác giả liên hệ/email/ORCID, CRediT, tạp chí Q3 cụ thể, xoá gói Q1 v3 hay không.
+
+## 03/11/2026 (tối) — Bản Q3 v5 từ dữ liệu hiện có
+- Dừng đo theo người dùng. Bảng patch: N, NMS từ E6 + toàn trình DỰ ĐOÁN; YOLOv5s phân rã công đoạn (stage_decomp.py). Gói paper_Q3_submission_v5. PREREG_E11b sẵn (chưa tag) nếu người dùng tự đo; khi có run đạt tiêu chí, ghi vào E11_ACCEPTED và thay cột dự đoán bằng cột đo.

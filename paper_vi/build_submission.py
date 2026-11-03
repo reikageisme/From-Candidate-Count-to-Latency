@@ -3,7 +3,7 @@ import shutil
 from pathlib import Path
 
 R = Path('D:/Sponge-patch-study')
-OUT = R / 'paper_Q3_submission_v4'  # đổi tên 03/11/2026 (nhắm Q3); gói cũ paper_Q1_submission_v3 giữ nguyên
+OUT = R / 'paper_Q3_submission_v5'  # v5 (03/11/2026): bảng patch dùng toàn trình dự đoán; v4 giữ nguyên
 OUT.mkdir(exist_ok=True)
 (OUT / 'figures').mkdir(exist_ok=True)
 old = (R / 'paper_Q1_submission' / 'BaoCaoKhoaHocAdversarialAttacks_Q1_VI.tex').read_text(encoding='utf-8')
