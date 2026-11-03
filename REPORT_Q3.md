@@ -165,3 +165,9 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
 3. CRediT.
 4. DOI Zenodo (mục Sẵn có dữ liệu và mã).
 5. Mẫu tạp chí: hiện dùng Elsevier CAS hai cột; đổi khi chọn tạp chí (ghi ở `paper_Q3_submission_v5/README_BUILD.md`).
+
+## Chốt bản Q3 (03/11/2026)
+- Đã so với gói cũ `paper_Q1_submission/`; chi tiết trong `SO_SANH_Q1_Q3.md`. Bản chốt là `paper_Q3_submission_v5/`, kèm tệp `paper_Q3_submission_v5.zip` để tải lên Overleaf hoặc nộp.
+- Tác giả liên hệ: Đinh Phương Nam (dp.nam@hutech.edu.vn), lấy theo gói cũ và CLAUDE.md.
+- Không chạy thêm phép đo nào. Gói Zenodo `zenodo_bundle/` đã dựng lại theo bảng mới; chưa tải lên.
+- `\todo` còn lại: ORCID, CRediT, DOI Zenodo. Mẫu tạp chí hiện là Elsevier CAS hai cột, ghi trong README_BUILD.
