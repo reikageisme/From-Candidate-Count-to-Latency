@@ -1,7 +1,9 @@
 % Tài liệu tham khảo: APA 7 (biblatex-apa, biber), danh mục xếp theo tác giả và ĐÁNH SỐ [n]; trích dẫn trong bài là [n].
 % Không sửa tay: tệp .bib sinh bởi paper_vi/tables/make_refs.py.
 \usepackage{csquotes}
-\usepackage[style=apa,backend=biber,language=english,labelnumber,sortcites=true]{biblatex}
+\usepackage[style=apa,backend=biber,language=english,autolang=other,labelnumber,sortcites=true]{biblatex}
+% Danh mục phải in trong môi trường tiếng Anh: biblatex-apa không có định nghĩa cho tiếng Việt (lỗi \mkbibdateapalongextra).
+\newcommand{\printapabib}{\begin{otherlanguage}{english}\printbibliography[title={Tài liệu tham khảo}]\end{otherlanguage}}
 \DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
 \defbibenvironment{bibliography}
   {\list{\printtext[labelnumberwidth]{\printfield{labelnumber}}}

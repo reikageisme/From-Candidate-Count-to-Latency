@@ -52,7 +52,7 @@ front = ('\\begin{document}\n\\let\\WriteBookmarks\\relax\n\\def\\floatpagepagef
          f'\\begin{{abstract}}\n{abstract}\n\\end{{abstract}}\n\n'
          f'\\begin{{keywords}}[Từ khóa]\n{kws}\n\\end{{keywords}}\n\\maketitle\n\n')
 
-body = vi[vi.index('\\section{Giới thiệu}'):vi.index('\\printbibliography')]
+body = vi[vi.index('\\section{Giới thiệu}'):vi.rindex('\\printapabib')]  # rindex: lệnh cũng xuất hiện trong định nghĩa ở preamble
 # hai cột: bảng hẹp (<= 4 cột, không tabularx) giữ một cột, đặt [!htbp]; bảng rộng dùng table* [!t]
 def colspec(block):
     """Chuỗi đặc tả cột của tabular đầu tiên, lấy theo cặp ngoặc khớp (đặc tả có thể chứa @{} và p{...})."""
@@ -119,7 +119,7 @@ def inline(m, kind):
     return block[:k] + '\\end{center}\\par' + block[k + len('\\end{' + kind + '}'):]
 for kind in ('table', 'figure'):
     body = re.sub(r'\\begin\{' + kind + r'\}\[!htbp\].*?\\end\{' + kind + r'\}', lambda m, k=kind: inline(m, k), body, flags=re.S)
-tail = '\\printbibliography[title={Tài liệu tham khảo}]\n\n\\end{document}\n'  # danh mục đọc từ references.bib (biber)
+tail = '\\printapabib\n\n\\end{document}\n'  # danh mục đọc từ references.bib (biber)
 tex = pre + front + body + tail
 (OUT / 'main_vi.tex').write_text(tex, encoding='utf-8')
 
