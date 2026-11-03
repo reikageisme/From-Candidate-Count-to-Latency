@@ -158,6 +158,10 @@ def bib_entry(r):
 
 
 def main():
+    # Từ 03/11/2026: paper_vi/references_apa.bib là tệp BibTeX chuẩn viết tay (dạng Google Scholar) và apa7num.bst tự định dạng APA 7.
+    # Script này không còn ghi đè tệp đó; chỉ giữ dữ liệu REFS (hạng nơi đăng, nguồn kiểm) để tra cứu.
+    print('make_refs: không ghi gì (references_apa.bib là tệp chuẩn viết tay).')
+    return
     refs = sorted(REFS, key=sortkey)
     hdr = ('% SINH TỰ ĐỘNG bởi paper_vi/tables/make_refs.py — KHÔNG SỬA TAY.\n'
            '% Dùng với BibTeX + apa7num.bst: danh mục đánh số [n], xếp theo vần tác giả; trường apa là chuỗi APA 7 đã chuẩn hoá.\n'
