@@ -94,3 +94,6 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 ## 03/11/2026 — Thêm bảng số ứng viên của các YOLO mới hơn (X2, lịch sử, post hoc); bỏ các mục chờ điền
 - Theo yêu cầu người dùng: thêm Bảng tab:x2 (YOLOv8n/v8s/YOLO11n/11s/YOLOv12n), tính lại từ outputs/x2_architecture_20261020 (chỉ đọc; script nguồn experiments/x2_architecture_boundary.py sha256 aebe1f5f…, khớp manifest) bằng studies/x2_counts/analyze.py -> results/x2_counts/summary_posthoc.json; KTC bootstrap hai tầng mới; tỷ số khớp pooled_mean_ratio đã lưu. Chỉ đếm ứng viên (tất định); không dùng nms_ms (chưa ghim lõi); loại Faster R-CNN/RetinaNet/SSDlite (đếm sau NMS). Lưu ý: GVHD từng yêu cầu cắt các nhóm lịch sử; bảng này ghi rõ nhãn lịch sử, post hoc, không đăng ký trước.
 - Bỏ khỏi bài các mục chờ điền: ORCID, CRediT, DOI Zenodo (theo yêu cầu người dùng).
+
+## 03/11/2026 — Tài liệu tham khảo: chỉ giữ tạp chí Q1/Q2 và hội nghị CORE A*/A/B, chuyển sang APA 7 (author-year)
+- Bỏ 9 mục (arXiv, workshop, phần mềm); viết lại các câu dẫn liên quan. 31 mục còn lại sinh bằng paper_vi/tables/make_refs.py. Không đổi số liệu hay kết luận.

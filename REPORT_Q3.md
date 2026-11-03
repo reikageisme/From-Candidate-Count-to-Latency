@@ -176,3 +176,45 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
 - Đã bỏ hết phần đỏ (ORCID, CRediT, DOI Zenodo). Bài không còn `\todo` nào.
 - Thêm Bảng `tab:x2`: số ứng viên của 5 YOLO (v8n, v8s, 11n, 11s, v12n), lấy từ dữ liệu lịch sử, phân tích post hoc. Tỷ số nằm trong khoảng 1,022–1,036 và mọi KTC đều chứa 1. Bảng chỉ đếm ứng viên, không có số đo độ trễ.
 - Gói chốt: `paper_Q3_submission_v5/` và `paper_Q3_submission_v5.zip`.
+
+
+## Tài liệu tham khảo: chỉ giữ tạp chí Q1/Q2 và hội nghị hạng A/B, định dạng APA 7 (03/11/2026)
+- Giữ 31 mục và bỏ 9 mục: brown2017patch (arXiv), thys2019fooling (workshop CVPR), jocher2023ultralytics (phần mềm; thay bằng chú thích chân trang URL), badpatch2025 (workshop ICCV), remotepatch2025 (workshop CVPR), trackflood2026 và eventburst2026 (arXiv), yolov12 và yolov13 (arXiv). Các câu dẫn có liên quan đã được viết lại; câu về TrackFlood được thay bằng SlowTrack (AAAI, hạng A\*).
+- Hạng: CORE (A\*, A, B) cho hội nghị; SJR cho tạp chí. Hạng của WACV (A) và EuroS&P (A) đã kiểm trên cổng CORE. ICPR hạng B lấy từ CORE 2018 và trang tổng hợp, chưa thấy mục CORE 2023 chính thức.
+- Định dạng: danh mục APA 7 sinh tự động (`paper_vi/tables/make_refs.py` → `tables/refs_apa.tex`, nhúng sẵn, không cần chạy bibtex). Trích dẫn trong bài dạng (Tác giả, năm), dùng natbib `authoryear,round`. Kèm `references_apa.bib` đã lọc cho tạp chí cần nộp tệp .bib.
+- Số trang lấy từ CVF Open Access hoặc MLAnthology. Hai chỗ chưa chắc chắn: trang 212–231 của Shumailov et al. chỉ có một nguồn; Paszke et al. dùng trang theo MLAnthology (8026–8037), còn Google Scholar thường ghi 8024–8035. EVADE (NeurIPS 2025) chưa có số trang.
+- Tên tác giả khó phân họ/tên: "Yerushalmi Levi, Y." (AntiStyler) và "Shah, A. B." (Bit-Flip). Nên xem lại trên Google Scholar.
+
+| Mục | Nơi đăng | Hạng | Trang / DOI |
+|---|---|---|---|
+| athalye2018eot | Proceedings of Machine Learning Research (ICML 2018) (2018) | CORE A* | 80, 284--293 |
+| cameron2008cluster | The Review of Economics and Statistics (2008) | SJR Q1 | 90(3), 414--427; doi 10.1162/rest.90.3.414 |
+| carion2020detr | Computer Vision -- ECCV 2020 (2020) | CORE A* | pp. 213--229; doi 10.1007/978-3-030-58452-8_13 |
+| oddr2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 22999--23008 |
+| overload2024 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2024) | CORE A* | pp. 24716--24725 |
+| nicgslowdown2022 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2022) | CORE A* | pp. 15365--15374 |
+| iap2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 14766--14775; doi 10.1109/ICCV51701.2025.01370 |
+| efron1979bootstrap | The Annals of Statistics (1979) | SJR Q1 | 7(1), 1--26; doi 10.1214/aos/1176344552 |
+| diffpad2025 | Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) (2025) | CORE A | pp. 6602--6611 |
+| holm1979 | Scandinavian Journal of Statistics (1979) | SJR Q1 | 6(2), 65--70 |
+| ilyas2018blackbox | Proceedings of Machine Learning Research (ICML 2018) (2018) | CORE A* | 80, 2137--2146 |
+| unifiedpatchdet2025 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2025) | CORE A* | pp. 30387--30397; doi 10.1109/CVPR52734.2025.02829 |
+| trace2026 | Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) (2026) | CORE A | pp. 6705--6714 |
+| pbcat2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 24456--24466 |
+| grac2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 13880--13889 |
+| lin2014coco | Computer Vision -- ECCV 2014 (2014) | CORE A* | pp. 740--755; doi 10.1007/978-3-319-10602-1_48 |
+| thermal2026 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2026) | CORE A* | pp. 34929--34939 |
+| gs3dcamo2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 28752--28762; doi 10.1109/ICCV51701.2025.02670 |
+| slowtrack2024 | Proceedings of the AAAI Conference on Artificial Intelligence (2024) | CORE A* | 38(5), 4062--4070; doi 10.1609/aaai.v38i5.28200 |
+| evade2025 | Advances in Neural Information Processing Systems (2025) | CORE A* | 38 |
+| neubeck2006nms | 18th International Conference on Pattern Recognition (ICPR'06) (2006) | CORE B | Vol. 3, pp. 850--855; doi 10.1109/ICPR.2006.479 |
+| paszke2019pytorch | Advances in Neural Information Processing Systems (2019) | CORE A* | 32, 8026--8037 |
+| redmon2016yolo | Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (2016) | CORE A* | pp. 779--788; doi 10.1109/CVPR.2016.91 |
+| phantom2023 | Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) (2023) | CORE A | pp. 4571--4580 |
+| shumailov2021sponge | 2021 IEEE European Symposium on Security and Privacy (EuroS&P) (2021) | CORE A | pp. 212--231; doi 10.1109/EuroSP51992.2021.00024 |
+| bitflip2025 | Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) (2025) | CORE A | pp. 6709--6718 |
+| underload2025 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2025) | CORE A* | pp. 19230--19240 |
+| afog2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 3184--3193 |
+| antistyler2026 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2026) | CORE A* | pp. 27936--27945 |
+| apde2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 23476--23486 |
+| rgbt2026 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2026) | CORE A* | pp. 13356--13365 |

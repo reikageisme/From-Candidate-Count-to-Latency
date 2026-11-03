@@ -19,6 +19,7 @@ vi = inline_tables((R / 'paper_vi' / 'main_vi.tex').read_text(encoding='utf-8'))
 
 # ---- tiền tố: giữ preamble CAS tiếng Việt đã biên dịch được của gói cũ
 pre = old[:old.index('\\begin{document}')]
+pre = pre.replace('\\usepackage[numbers]{natbib}', '\\usepackage[authoryear,round]{natbib}')  # trích dẫn APA (Tác giả, năm)
 pre = pre.replace('\\graphicspath{{media/}{./}}', '\\graphicspath{{figures/}{./}}')
 pre += ('% Lệnh riêng của bản thảo này\n'
         '\\newcommand{\\nodata}[1]{\\textcolor{red}{[CHƯA CÓ SỐ: #1]}}\n'
@@ -50,7 +51,7 @@ front = ('\\begin{document}\n\\let\\WriteBookmarks\\relax\n\\def\\floatpagepagef
          f'\\begin{{abstract}}\n{abstract}\n\\end{{abstract}}\n\n'
          f'\\begin{{keywords}}[Từ khóa]\n{kws}\n\\end{{keywords}}\n\\maketitle\n\n')
 
-body = vi[vi.index('\\section{Giới thiệu}'):vi.index('\\bibliographystyle')]
+body = vi[vi.index('\\section{Giới thiệu}'):vi.index('\\begin{thebibliography}')]
 # hai cột: bảng hẹp (<= 4 cột, không tabularx) giữ một cột, đặt [!htbp]; bảng rộng dùng table* [!t]
 def colspec(block):
     """Chuỗi đặc tả cột của tabular đầu tiên, lấy theo cặp ngoặc khớp (đặc tả có thể chứa @{} và p{...})."""
@@ -117,12 +118,12 @@ def inline(m, kind):
     return block[:k] + '\\end{center}\\par' + block[k + len('\\end{' + kind + '}'):]
 for kind in ('table', 'figure'):
     body = re.sub(r'\\begin\{' + kind + r'\}\[!htbp\].*?\\end\{' + kind + r'\}', lambda m, k=kind: inline(m, k), body, flags=re.S)
-tail = '\\bibliographystyle{unsrtnat}\n\\bibliography{references}\n\n\\end{document}\n'
+tail = inline_tables('\\input{tables/refs_apa}') + '\n\n\\end{document}\n'  # APA 7 nhúng sẵn (make_refs.py), không cần bibtex
 tex = pre + front + body + tail
 (OUT / 'main_vi.tex').write_text(tex, encoding='utf-8')
 
 # ---- tài liệu tham khảo: gộp
-bib = (R / 'paper_en' / 'references.bib').read_text(encoding='utf-8') + '\n\n' + (R / 'paper_vi' / 'refs_extra.bib').read_text(encoding='utf-8')
+bib = (R / 'paper_vi' / 'references_apa.bib').read_text(encoding='utf-8')  # chỉ 31 mục còn trích dẫn
 (OUT / 'references.bib').write_text(bib, encoding='utf-8')
 for f in ('cas-dc.cls', 'cas-common.sty'):
     shutil.copy2(R / 'paper_Q1_submission' / f, OUT / f)
