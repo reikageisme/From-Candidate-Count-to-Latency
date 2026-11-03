@@ -118,3 +118,21 @@ python -X utf8 sponge-sim/studies/e11_patch_remeasure/analyze.py sponge-sim/resu
 python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/check_numbers.py --all
 ```
 (chạy từ thư mục `sponge-sim` nếu script cần đường dẫn tương đối; các lần trước chạy từ `sponge-sim/`).
+
+## Cập nhật 03/11/2026 (chiều): đo E11 và tách theo mô hình
+- **Seed:** file đăng ký cũ ghi rõ seed 0–4 (`PREREG_E6.md:20` trong tag `prereg-e6-20261101`), nên giữ seed 0–4. Tag `prereg-e11-20261103` được đặt trước khi đo.
+- **E11 lần 1** (`sponge-sim/results/e11/E11_P1cpu2_20261103`):
+  - Bị nhiễu nặng: 11/11 điểm tham chiếu bị cờ, có lúc chậm 219%, sàn nhiễu trong phiên 7,5% ở 320 px. Theo PREREG_E11, kết quả này kém tin cậy.
+  - Không nhánh nào vượt MDE trong phiên, nhưng ở độ nhạy này điều đó gần như không mang thông tin.
+  - Chưa đưa vào bài: bảng patch, bảng ngưỡng và bảng cài đặt giữ `\todo{chờ số Việc 1}`. Script chỉ đọc run nào được ghi vào `E11_ACCEPTED`.
+  - Run được giữ nguyên, không xoá.
+- **Tách theo mô hình:**
+  - Tóm tắt và Q3 không còn so ứng viên của YOLOv5s với ngưỡng N\* của YOLOv8n.
+  - Bảng tấn công có thêm ngưỡng riêng của YOLOv5s: Δt\* là 6,2–7,7 ms, so với mức tăng NMS 4,3–7,4 ms (post hoc).
+  - Mô hình Amdahl phần B vốn đã dùng t_total của phiên YOLOv5s; chú thích bảng nay ghi rõ điều này.
+- **Bảng N\*:** cách tính đăng ký trước là kết quả chính; cách gộp log-tỷ số ghi là phân tích độ nhạy.
+- **Ước tính chạy hai biến thể tấn công trên YOLOv8n** (chưa chạy):
+  - (a) Áp nhiễu loạn sẵn có của YOLOv5s lên YOLOv8n: đây là phép chuyển giao, không phải tấn công tối ưu cho YOLOv8n. Đo cùng quy mô E10 (E10 mất 0,76 giờ) mất khoảng 45–60 phút, cộng chừng 1 giờ sửa mã và smoke.
+  - (b) Tối ưu lại nhiễu loạn cho YOLOv8n: cần GPU (không còn), hoặc chạy trên CPU — chưa ước được, phải chạy smoke 1 seed trước.
+- **Gói `paper_Q1_submission_v3`:** lệnh xoá bị hệ thống quyền chặn. Người dùng tự xoá: `git rm -r paper_Q1_submission_v3`, rồi xoá tệp `paper_Q1_submission_v3.zip`.
+- `paper_vi/tables/tab_amdahl_e9.tex` là bản cũ không còn được `\input`; nó đã lỡ nằm trong commit (lệnh bỏ khỏi staging bị chặn). Có thể xoá.

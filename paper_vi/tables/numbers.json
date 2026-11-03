@@ -1485,6 +1485,14 @@
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_nms"
   },
   {
+   "text": "6,2",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_nms/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|tv_nms.median"
+  },
+  {
+   "text": "5,2",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.overload|tv_nms.median - nms_ms.clean|tv_nms.median"
+  },
+  {
    "text": "1,029",
    "source": "e10/E10_P1cpu2_20261102/summary.json:total_ratio.overload|tv_batched.mean"
   },
@@ -1501,6 +1509,14 @@
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_batched"
   },
   {
+   "text": "6,2",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_batched/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|tv_batched.median"
+  },
+  {
+   "text": "4,3",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.overload|tv_batched.median - nms_ms.clean|tv_batched.median"
+  },
+  {
    "text": "1,034",
    "source": "e10/E10_P1cpu2_20261102/summary.json:total_ratio.overload|ultra_native.mean"
   },
@@ -1515,6 +1531,14 @@
   {
    "text": "2,44",
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "7,7",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.ultra_native/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|ultra_native.median"
+  },
+  {
+   "text": "7,1",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.overload|ultra_native.median - nms_ms.clean|ultra_native.median"
   },
   {
    "text": "45,0",
@@ -1553,6 +1577,14 @@
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_nms"
   },
   {
+   "text": "6,2",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_nms/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|tv_nms.median"
+  },
+  {
+   "text": "5,8",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.phantom_sponges|tv_nms.median - nms_ms.clean|tv_nms.median"
+  },
+  {
    "text": "1,031",
    "source": "e10/E10_P1cpu2_20261102/summary.json:total_ratio.phantom_sponges|tv_batched.mean"
   },
@@ -1569,6 +1601,14 @@
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_batched"
   },
   {
+   "text": "6,2",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.tv_batched/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|tv_batched.median"
+  },
+  {
+   "text": "6,2",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.phantom_sponges|tv_batched.median - nms_ms.clean|tv_batched.median"
+  },
+  {
    "text": "1,033",
    "source": "e10/E10_P1cpu2_20261102/summary.json:total_ratio.phantom_sponges|ultra_native.mean"
   },
@@ -1583,6 +1623,14 @@
   {
    "text": "2,44",
    "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.ultra_native"
+  },
+  {
+   "text": "7,7",
+   "source": "e10/E10_P1cpu2_20261102/summary.json:in_session_mde_pct.ultra_native/100 * e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:total_ms.clean|ultra_native.median"
+  },
+  {
+   "text": "7,4",
+   "source": "e10/E10_P1cpu2_20261102/stage_medians_posthoc.json:nms_ms.phantom_sponges|ultra_native.median - nms_ms.clean|ultra_native.median"
   },
   {
    "text": "50",

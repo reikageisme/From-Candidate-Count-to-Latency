@@ -197,7 +197,7 @@ def t_nstar():
     fb = t.n(a['drift']['flagged'], f'{fa}:drift.flagged') + '/' + t.n(a['drift']['points'], f'{fa}:drift.points')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Ngưỡng $N^{{*}}$: số ứng viên nhỏ nhất trong lưới làm toàn trình tăng vượt MDE (cận dưới KTC 95\% bootstrap theo ảnh $>1+\mathrm{{MDE}}$), tiêm toàn pipeline, 20 ảnh, không giới hạn top-$k$; ``$>$'' nghĩa là không mức nào trong lưới vượt. ``Đo'' dùng MDE đăng ký trước ({m3}\% ở 320 px; {m6}\% ở 640 px, từ lần A/A 640 px đầu); cột ``MDE {m6b}\%'' dùng MDE của lần A/A 640 px đo lại (ngoài đăng ký). $^{{\dagger}}$Post hoc: $N^{{*}}$ dự đoán bằng mô hình Amdahl từ đường cong tiêm (head 2100 anchor ở 320 px, 8400 anchor ở 640 px; không dùng head 10\,000) với $t_{{\mathrm{{total}}}}$ sạch cùng phiên và MDE đăng ký. $^{{\S}}$Độ nhạy định trước: bỏ các khối có điểm tham chiếu bị cờ drift ({fb} điểm bị cờ; còn {nf3} ảnh ở 320 px và {nf6} ảnh ở 640 px), MDE đăng ký.}}
+\caption{{Ngưỡng $N^{{*}}$: số ứng viên nhỏ nhất trong lưới làm toàn trình tăng vượt MDE (cận dưới KTC 95\% bootstrap theo ảnh $>1+\mathrm{{MDE}}$), tiêm toàn pipeline, 20 ảnh, không giới hạn top-$k$; ``$>$'' nghĩa là không mức nào trong lưới vượt. ``Đo'' là cách tính đăng ký trước (kết quả chính), dùng MDE đăng ký trước ({m3}\% ở 320 px; {m6}\% ở 640 px, từ lần A/A 640 px đầu); cột ``MDE {m6b}\%'' dùng MDE của lần A/A 640 px đo lại (ngoài đăng ký). $^{{\dagger}}$Post hoc: $N^{{*}}$ dự đoán bằng mô hình Amdahl từ đường cong tiêm (head 2100 anchor ở 320 px, 8400 anchor ở 640 px; không dùng head 10\,000) với $t_{{\mathrm{{total}}}}$ sạch cùng phiên và MDE đăng ký. $^{{\S}}$Độ nhạy định trước: bỏ các khối có điểm tham chiếu bị cờ drift ({fb} điểm bị cờ; còn {nf3} ảnh ở 320 px và {nf6} ảnh ở 640 px), MDE đăng ký.}}
 \label{{tab:nstar}}
 \begin{{tabular}}{{@{{}}llccccccc@{{}}}}
 \toprule
@@ -249,7 +249,7 @@ def t_amdahl():
     np_ = t.n(npass, f'{fe}:amdahl[*].passes_prereg_rule (đếm)') + '/' + t.n(len(e['amdahl']), f'{fe}:amdahl(len)')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Mô hình kiểu Amdahl $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ so với tỷ số toàn trình đo $R_{{\mathrm{{meas}}}}$. Sai số là $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. \textbf{{Phần A là post hoc}}: mô hình được viết sau khi đã xem phép tiêm toàn pipeline; trên cả {nc} ô (bốn cài đặt, ba hình học, hai giới hạn, hai độ phân giải) sai số trung vị {e1}, phân vị 90 là {e9}, và $N^{{*}}$ dự đoán trùng $N^{{*}}$ đo ở {ag} ô. $N^{{*}}$ đo ở phần A dùng trung bình log-tỷ số so với trung vị ba ô $\Ntau=0$ (cùng cách tính với dự đoán) nên khác Bảng~\ref{{tab:nstar}} (trung bình tỷ số) ở {nd} ô, ví dụ Ultralytics, rời nhau, 320 px: {du}. Phần B: đặc tả và quy tắc (cận trên KTC 95\% của sai số trung vị $<0{{,}}05$) đăng ký trước khi đo; đạt {np_} ô, ba ô không đạt được báo đầy đủ.}}
+\caption{{Mô hình kiểu Amdahl $R_{{\mathrm{{pred}}}} = 1+\Delta t_{{\mathrm{{NMS}}}}/t_{{\mathrm{{total}}}}$ so với tỷ số toàn trình đo $R_{{\mathrm{{meas}}}}$. Sai số là $|\ln(R_{{\mathrm{{meas}}}}/R_{{\mathrm{{pred}}}})|$. \textbf{{Phần A là post hoc}}: mô hình được viết sau khi đã xem phép tiêm toàn pipeline; trên cả {nc} ô (bốn cài đặt, ba hình học, hai giới hạn, hai độ phân giải) sai số trung vị {e1}, phân vị 90 là {e9}, và $N^{{*}}$ dự đoán trùng $N^{{*}}$ đo ở {ag} ô. $N^{{*}}$ đo ở phần A là \textbf{{phân tích độ nhạy}} (cách gộp không đăng ký): nó dùng trung bình log-tỷ số so với trung vị ba ô $\Ntau=0$ (cùng cách tính với dự đoán) nên khác Bảng~\ref{{tab:nstar}} (trung bình tỷ số) ở {nd} ô, ví dụ Ultralytics, rời nhau, 320 px: {du}. Phần B tính riêng cho YOLOv5s: $t_{{\mathrm{{total}}}}$ là toàn trình ảnh sạch của chính phiên YOLOv5s, đường cong NMS là đường cong tiêm tổng hợp (chỉ phụ thuộc tập ứng viên, không phụ thuộc mô hình); đặc tả và quy tắc (cận trên KTC 95\% của sai số trung vị $<0{{,}}05$) đăng ký trước khi đo; đạt {np_} ô, ba ô không đạt được báo đầy đủ.}}
 \label{{tab:amdahl}}
 \begin{{tabular}}{{@{{}}lccccc@{{}}}}
 \toprule
@@ -264,6 +264,8 @@ def t_attacks():
     t = Tab('tab_attacks')
     f = 'e10/E10_P1cpu2_20261102/summary.json'
     s = j(f)
+    fd = 'e10/E10_P1cpu2_20261102/stage_medians_posthoc.json'
+    sd = j(fd)
     lines = []
     for m, mv in (('overload', 'Overload'), ('phantom_sponges', 'Phantom Sponges')):
         nr, nm = s['n_ratio'][f'{m}|tau0.25'], s['n_median'][f'{m}|tau0.25']
@@ -272,16 +274,22 @@ def t_attacks():
             tr = s['total_ratio'][k]
             head = (f'{mv} & ' + t.n(nm['clean'], f'{f}:n_median.{m}|tau0.25.clean', d=1) + ' $\\to$ ' + t.n(nm['patched'], f'{f}:n_median.{m}|tau0.25.patched', d=1)
                     + ' & ' + t.n(nr['mean'], f'{f}:n_ratio.{m}|tau0.25.mean', sig=3) + ' (' + t.ci(*nr['ci95'], f'{f}:n_ratio.{m}|tau0.25.ci95', sig=3) + ')') if i == 0 else ' & & '
+            # ngưỡng riêng của YOLOv5s (post hoc): Δt* = MDE trong phiên × t_total sạch cùng phiên; ΔNMS = trung vị NMS tấn công − sạch
+            tc = sd['total_ms'][f'clean|{be}']['median']
+            dstar = s['in_session_mde_pct'][be] / 100 * tc
+            dn = sd['nms_ms'][f'{m}|{be}']['median'] - sd['nms_ms'][f'clean|{be}']['median']
             lines.append(head + f' & {BE_VI[be]} & ' + t.n(tr['mean'], f'{f}:total_ratio.{k}.mean', d=3) + ' (' + t.ci(*tr['ci95'], f'{f}:total_ratio.{k}.ci95', d=3) + ') & '
-                         + t.n(s['in_session_mde_pct'][be], f'{f}:in_session_mde_pct.{be}', d=2) + ' & ' + ('có' if tr['exceeds_in_session_mde'] else 'không') + ' \\\\')
+                         + t.n(s['in_session_mde_pct'][be], f'{f}:in_session_mde_pct.{be}', d=2) + ' & ' + ('có' if tr['exceeds_in_session_mde'] else 'không') + ' & '
+                         + t.n(dstar, f'{f}:in_session_mde_pct.{be}/100 * {fd}:total_ms.clean|{be}.median', sig=2) + ' & '
+                         + t.n(dn, f'{fd}:nms_ms.{m}|{be}.median - nms_ms.clean|{be}.median', sig=2) + ' \\\\')
     ni = t.n(s['n_images'], f'{f}:n_images')
     body = rf"""\begin{{table*}}[t]
 \centering\small
-\caption{{Biến thể thích nghi của hai tấn công toàn ảnh, theo Overload và Phantom Sponges (YOLOv5s, 640 px, nhiễu loạn cộng toàn ảnh, hộp trắng; {ni} ảnh $\times$ 5 seed), đo trên một lõi CPU ghim, float32. $\Ntau$ trung vị ảnh sạch $\to$ có nhiễu loạn và tỷ số $\Ntau$ trung bình ($\tau=0{{,}}25$); tỷ số toàn trình (KTC 95\% bootstrap hai tầng); MDE toàn trình trong phiên (hai nhánh sạch); ``vượt MDE'' khi cận dưới KTC $>1+\mathrm{{MDE}}$. Mô hình Amdahl cho các ô này ở Bảng~\ref{{tab:amdahl}}.}}
+\caption{{Biến thể thích nghi của hai tấn công toàn ảnh, theo Overload và Phantom Sponges (YOLOv5s, 640 px, nhiễu loạn cộng toàn ảnh, hộp trắng; {ni} ảnh $\times$ 5 seed), đo trên một lõi CPU ghim, float32. $\Ntau$ trung vị ảnh sạch $\to$ có nhiễu loạn và tỷ số $\Ntau$ trung bình ($\tau=0{{,}}25$); tỷ số toàn trình (KTC 95\% bootstrap hai tầng); MDE toàn trình trong phiên (hai nhánh sạch); ``vượt MDE'' khi cận dưới KTC $>1+\mathrm{{MDE}}$. Mọi đại lượng lấy từ phiên YOLOv5s này; không so với ngưỡng $N^{{*}}$ của YOLOv8n. $^{{\dagger}}$\textbf{{Post hoc}}, mô tả: ngưỡng riêng của YOLOv5s $\Delta t^{{*}}=\mathrm{{MDE}}\times t_{{\mathrm{{total}}}}$ (trung vị toàn trình ảnh sạch cùng phiên) và mức tăng trung vị của công đoạn NMS. Mô hình Amdahl cho các ô này ở Bảng~\ref{{tab:amdahl}}.}}
 \label{{tab:attacks}}
-\begin{{tabular}}{{@{{}}lcclccc@{{}}}}
+\begin{{tabular}}{{@{{}}lcclccccc@{{}}}}
 \toprule
-Biến thể & $\Ntau$ sạch $\to$ tấn công & Tỷ số $\Ntau$ (KTC 95\%) & Cách cài đặt & Tỷ số toàn trình (KTC 95\%) & MDE (\%) & Vượt MDE \\
+Biến thể & $\Ntau$ sạch $\to$ tấn công & Tỷ số $\Ntau$ (KTC 95\%) & Cách cài đặt & Tỷ số toàn trình (KTC 95\%) & MDE (\%) & Vượt MDE & $\Delta t^{{*}}$ (ms)$^{{\dagger}}$ & $\Delta t_{{\mathrm{{NMS}}}}$ (ms)$^{{\dagger}}$ \\
 \midrule
 """ + '\n'.join(lines) + '\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n'
     return write(t, body)
@@ -379,15 +387,22 @@ Cách cài đặt & $M_N$ & $M_{NK}$ & $\Delta$ (KTC 95\%) \\
 
 
 # ---------------------------------------------------------------- E11: patch, cài đặt, ngưỡng
+# Lần đo E11 được dùng trong bài phải ghi tên ở đây (quyết định của người dùng, ghi DEVIATIONS). Lần 1 (E11_P1cpu2_20261103):
+# 11/11 điểm tham chiếu bị cờ drift, MDE trong phiên 7,5% ở 320 px -> theo PREREG_E11 kém tin cậy, CHƯA chấp nhận.
+E11_ACCEPTED = None
+
+
 def e11():
-    runs = sorted(p for p in (RES / 'e11').glob('E11_*/summary.json')) if (RES / 'e11').exists() else []
-    return (str(runs[-1].relative_to(RES)).replace('\\', '/'), json.loads(runs[-1].read_text(encoding='utf-8'))) if runs else (None, None)
+    if E11_ACCEPTED is None:
+        return None, None
+    p = RES / 'e11' / E11_ACCEPTED / 'summary.json'
+    return f'e11/{E11_ACCEPTED}/summary.json', json.loads(p.read_text(encoding='utf-8'))
 
 
 ARM_VI = [('C1', '320 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,01'), ('C3', '320 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,25'), ('B3', 'Tìm kiếm ngẫu nhiên (320 px)'),
           ('B1', 'GA, đặt ở tâm (320 px)'), ('B2', 'GA, đặt ngẫu nhiên (320 px)'), ('B4', 'Leo gradient (320 px)'),
           ('C2', '640 px, patch 128 px, $\\tau_{\\mathrm{obj}}$ 0,01'), ('C4', '640 px, patch 64 px, $\\tau_{\\mathrm{obj}}$ 0,01')]
-TODO_E11 = '\\todo{E11 chưa đo: chạy studies/e11\\_patch\\_remeasure rồi chạy lại make\\_tables.py}'
+TODO_E11 = '\\todo{chờ số Việc 1: lần đo E11 thứ nhất bị nhiễu nặng (11/11 điểm tham chiếu bị cờ), chờ đo lại}'
 
 
 def t_patches():

@@ -73,3 +73,13 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 
 ## 03/11/2026 — Đổi tiêu đề và khung đặt vấn đề (GVHD duyệt)
 - Tiêu đề mới "Tấn công cạn kiệt tài nguyên qua NMS có thực sự làm chậm bộ phát hiện? Một nghiên cứu đo lường trên CPU ghim lõi"; viết lại Giới thiệu, đóng góp, tóm tắt, từ khóa, Kết luận, thêm một đoạn giả thuyết trong Thảo luận. Chỉ đổi cách diễn đạt: KHÔNG đổi giả thuyết, endpoint hay quy tắc quyết định đã đăng ký, không đổi số. Chi tiết: REFRAME_REPORT.md.
+
+## 03/11/2026 — E11 lần 1: drift rất cao, kết quả kém tin cậy theo quy tắc PREREG_E11
+- Bằng chứng seed chọn trước: `git show prereg-e6-20261101:sponge-sim/prereg/PREREG_E6.md` dòng 20 "Seed patch 0–4 (5 trong 10 seed của E7; chọn cố định, không chọn theo kết quả)" (tag 01/11/2026 18:11 +0700) -> giữ seed 0–4.
+- Tag `prereg-e11-20261103` (commit ff4f59b, 11:32 +0700) đặt trước khi đo. Run `results/e11/E11_P1cpu2_20261103` (11:35–13:47): ghim PASS (0,976) nhưng 11/11 điểm tham chiếu bị cờ; khối 0 đã chậm 18% so với tham chiếu đầu phiên, khối 7 và điểm cuối chậm 219% và 185%. Sàn nhiễu toàn trình trong phiên 7,49% (tv_nms) và 7,63% (torch_pure) ở 320 px, 4,79%/4,46% ở 640 px (A/A riêng trước đó: 0,55% và 0,69%); t_total sạch 59,7 ms ở 320 px (phiên E6: 50,8 ms). Trợ lý không chạy tác vụ nào trong lúc đo (chỉ khởi chạy và chờ thông báo); nguyên nhân không xác định (tải khác trên máy, nhiệt hoặc chế độ nguồn).
+- Theo PREREG_E11 (> 3/11 điểm bị cờ): báo cả hai phân tích, coi kết quả chính là kém tin cậy, đề xuất đo lại. Phân tích độ nhạy định trước (bỏ khối bị cờ) không còn ảnh nào. Kết quả chính (chỉ để ghi nhận, KHÔNG đưa vào bài): không nhánh nào có cận dưới KTC vượt 1+MDE trong phiên; với MDE 7,5% điều này gần như không mang thông tin. Tỷ số N giống E6 (tất định). Bài giữ `\todo{chờ số Việc 1}`; `paper_vi/tables/make_tables.py` chỉ dùng một run E11 khi được ghi vào `E11_ACCEPTED` (hiện None).
+- Không xoá run này.
+
+## 03/11/2026 — Tách so sánh theo mô hình (YOLOv5s / YOLOv8n); ngưỡng N* chính = cách tính đăng ký trước
+- Tóm tắt và Q3 trước đây so N của biến thể tấn công toàn ảnh (YOLOv5s) với ngưỡng N* của YOLOv8n. Sửa: kết luận YOLOv5s chỉ dùng t_total và MDE của chính phiên YOLOv5s; thêm cột post hoc Δt* = MDE × t_total (6,2–7,7 ms) và ΔNMS trung vị (4,3–7,4 ms) vào bảng tấn công. Mô hình Amdahl của E10 (đăng ký trước) vốn đã dùng t_total sạch của phiên YOLOv5s và đường cong NMS tiêm tổng hợp (chỉ phụ thuộc tập ứng viên); ghi rõ trong chú thích.
+- Bảng N*: cột "Đo" (E9 analyze, đăng ký trước) là kết quả chính; N* "đo" trong bảng Amdahl (gộp log-tỷ số) ghi là phân tích độ nhạy.

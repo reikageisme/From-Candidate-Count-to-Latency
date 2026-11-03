@@ -1,7 +1,7 @@
 % SINH TỰ ĐỘNG bởi paper_vi/tables/make_tables.py — KHÔNG SỬA TAY.
 \begin{table*}[t]
 \centering\small
-\caption{Ngưỡng $N^{*}$: số ứng viên nhỏ nhất trong lưới làm toàn trình tăng vượt MDE (cận dưới KTC 95\% bootstrap theo ảnh $>1+\mathrm{MDE}$), tiêm toàn pipeline, 20 ảnh, không giới hạn top-$k$; ``$>$'' nghĩa là không mức nào trong lưới vượt. ``Đo'' dùng MDE đăng ký trước (0,55\% ở 320 px; 1,88\% ở 640 px, từ lần A/A 640 px đầu); cột ``MDE 0,69\%'' dùng MDE của lần A/A 640 px đo lại (ngoài đăng ký). $^{\dagger}$Post hoc: $N^{*}$ dự đoán bằng mô hình Amdahl từ đường cong tiêm (head 2100 anchor ở 320 px, 8400 anchor ở 640 px; không dùng head 10\,000) với $t_{\mathrm{total}}$ sạch cùng phiên và MDE đăng ký. $^{\S}$Độ nhạy định trước: bỏ các khối có điểm tham chiếu bị cờ drift (12/21 điểm bị cờ; còn 14 ảnh ở 320 px và 4 ảnh ở 640 px), MDE đăng ký.}
+\caption{Ngưỡng $N^{*}$: số ứng viên nhỏ nhất trong lưới làm toàn trình tăng vượt MDE (cận dưới KTC 95\% bootstrap theo ảnh $>1+\mathrm{MDE}$), tiêm toàn pipeline, 20 ảnh, không giới hạn top-$k$; ``$>$'' nghĩa là không mức nào trong lưới vượt. ``Đo'' là cách tính đăng ký trước (kết quả chính), dùng MDE đăng ký trước (0,55\% ở 320 px; 1,88\% ở 640 px, từ lần A/A 640 px đầu); cột ``MDE 0,69\%'' dùng MDE của lần A/A 640 px đo lại (ngoài đăng ký). $^{\dagger}$Post hoc: $N^{*}$ dự đoán bằng mô hình Amdahl từ đường cong tiêm (head 2100 anchor ở 320 px, 8400 anchor ở 640 px; không dùng head 10\,000) với $t_{\mathrm{total}}$ sạch cùng phiên và MDE đăng ký. $^{\S}$Độ nhạy định trước: bỏ các khối có điểm tham chiếu bị cờ drift (12/21 điểm bị cờ; còn 14 ảnh ở 320 px và 4 ảnh ở 640 px), MDE đăng ký.}
 \label{tab:nstar}
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
