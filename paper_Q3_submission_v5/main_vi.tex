@@ -108,7 +108,6 @@
 \author[1]{Mai Quốc Bảo}
 \ead{bao2580770008@hutech.edu.vn}
 \cortext[cor1]{Tác giả liên hệ: Đinh Phương Nam. Email: dp.nam@hutech.edu.vn.}
-\nonumnote{ORCID: \todo{ORCID của từng tác giả}.}
 \nonumnote{Giảng viên hướng dẫn: Đinh Phương Nam, Trường Đại học Công nghệ Thành phố Hồ Chí Minh (HUTECH). Email: dp.nam@hutech.edu.vn.}
 \affiliation[1]{organization={Trường Đại học Công nghệ Thành phố Hồ Chí Minh (HUTECH)},
 city={Thành phố Hồ Chí Minh},country={Việt Nam}}
@@ -543,6 +542,28 @@ Leo gradient (320 px) & 2,39 (2,09--2,74) & 6,81 (4,72--9,44) & 1,228 (1,197--1,
 \end{adjustbox}
 \end{table*}
 
+\paragraph{Các bộ phát hiện YOLO mới hơn (Bảng~\ref{tab:x2}).}
+Để xem kết quả về $\Ntau$ có riêng cho YOLOv8n không, chúng tôi đếm lại, từ dữ liệu lịch sử đã lưu, số ứng viên trước NMS của năm bộ phát hiện YOLO (YOLOv8n, YOLOv8s, YOLO11n, YOLO11s, YOLOv12n) khi chèn năm patch SG-GA của một lần chạy trước. Đây là phân tích post hoc, không có tệp đăng ký trước và chỉ đếm ứng viên, không đo thời gian. Ở cả năm bộ phát hiện, tỷ số $\Ntau$ là 1,022 đến 1,036 và khoảng tin cậy chứa 1: patch không làm tăng $\Ntau$ phát hiện được trên các kiến trúc YOLO mới hơn, và $\Ntau$ trung vị khi có patch (85,0 đến 104,0) vẫn cùng bậc với ảnh sạch. Kết quả này chỉ nói về số ứng viên dưới các patch đó; nó không nói gì về độ trễ hay về một patch được tối ưu riêng cho từng kiến trúc.
+
+\begin{table*}[!tp]
+\centering\small
+\caption{\textbf{Post hoc, dữ liệu lịch sử}: số ứng viên trước NMS ($\tau=0{,}01$, 320 px) của năm bộ phát hiện YOLO khi chèn năm patch SG-GA cũ (seed 0--4, tối ưu trên YOLOv8n ở một lần chạy trước, ngân sách 2500 lượt). Chỉ đếm ứng viên, tất định, không đo thời gian; không có tệp đăng ký trước. Tỷ số tính theo ảnh, rồi lấy trung bình; KTC 95\% bootstrap hai tầng ảnh $\times$ seed. Tập ảnh khác tập 100 ảnh của Bảng~\ref{tab:patches}. Các bộ phát hiện hai giai đoạn và SSD của cùng lần chạy đếm sau NMS nội bộ nên không được báo.}
+\label{tab:x2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Bộ phát hiện & Ảnh & $\Ntau$ sạch (trung vị) & $\Ntau$ có patch (trung vị) & Tỷ số $\Ntau$ (KTC 95\%) \\
+\midrule
+YOLOv8n & 100 & 95,5 & 104,0 & 1,034 (0,990--1,080) \\
+YOLOv8s & 100 & 93,0 & 98,5 & 1,026 (0,979--1,078) \\
+YOLO11n & 100 & 93,5 & 96,0 & 1,026 (0,990--1,066) \\
+YOLO11s & 64 & 83,5 & 85,0 & 1,021 (0,962--1,083) \\
+YOLOv12n & 64 & 79,5 & 89,0 & 1,036 (0,975--1,099) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
 \begin{figure*}[!tp]
 \centering
 \includegraphics[width=0.9\textwidth]{fig6_patch_effects.pdf}
@@ -723,7 +744,7 @@ Windows ở chế độ nguồn Balanced; tần số và turbo không bị khóa
 \paragraph{Tính hợp lệ cấu trúc.}
 $\Ntau$ là số dự đoán vượt ngưỡng trước NMS. Độ trễ đo trên tensor đã chuẩn bị, không gồm giải mã ảnh, camera hay truyền tải, và định nghĩa toàn trình khác nhau giữa A/A (có đổi kích thước) và các phép đo khác; vì vậy mọi ngưỡng dùng $t_{\mathrm{total}}$ cùng phiên. Mốc 100~ms là giá trị do nhóm chọn. Ứng viên tổng hợp có hình học được kiểm soát mà ứng viên thật không có; phép đo tấn công thật cho thấy hình học hỗn hợp tổng hợp đánh giá quá cao chi phí NMS. Hậu xử lý Ultralytics có hai cơ chế cắt (mặc định của thư viện, được dùng nguyên): giới hạn 30\,000 hộp đưa vào NMS, lớn hơn mọi $\Ntau$ đã đo (tối đa $10^4$ khi tiêm và 25\,200 hàng ở YOLOv5s 640 px), và giới hạn thời gian 2,05~s mỗi ảnh, so với thời gian NMS trung vị lớn nhất 140~ms trong lưới tiêm; 0 ô vượt giới hạn này. Vì giới hạn thời gian được so với thời gian đã trôi bên trong chính hàm NMS, và mọi thời gian NMS Ultralytics đo được đều thấp hơn nhiều so với 2,05~s, cơ chế này không thể đã bị kích hoạt; bộ công cụ không ghi riêng cảnh báo của thư viện.
 \paragraph{Tính hợp lệ bên ngoài.}
-Hai bộ phát hiện một giai đoạn (YOLOv8n, YOLOv5s), một họ dữ liệu (COCO), 100 ảnh đo và năm seed patch. Các bộ phát hiện không NMS, mô hình lượng tử hóa và bộ tăng tốc không được bao phủ. Các tấn công toàn ảnh là biến thể thích nghi từ kho mã công khai, không phải bản tái lập thí nghiệm gốc, và có quyền truy cập hộp trắng; patch được chèn dạng số, không có thử nghiệm in-và-chụp. Bộ tối ưu của nghiên cứu tình huống là hộp xám và không tối thiểu hóa độ trễ trực tiếp; bài không khẳng định một tấn công mạnh hơn các công trình trước, cũng không khẳng định một tấn công từ chối dịch vụ trên hệ thống triển khai nào.
+Các phép đo thời gian dùng hai bộ phát hiện một giai đoạn (YOLOv8n, YOLOv5s); với ba YOLO mới hơn (YOLOv8s, YOLO11n/s, YOLOv12n) chỉ có số ứng viên từ dữ liệu lịch sử, không có độ trễ. Một họ dữ liệu (COCO), 100 ảnh đo và năm seed patch. Các bộ phát hiện không NMS, mô hình lượng tử hóa và bộ tăng tốc không được bao phủ. Các tấn công toàn ảnh là biến thể thích nghi từ kho mã công khai, không phải bản tái lập thí nghiệm gốc, và có quyền truy cập hộp trắng; patch được chèn dạng số, không có thử nghiệm in-và-chụp. Bộ tối ưu của nghiên cứu tình huống là hộp xám và không tối thiểu hóa độ trễ trực tiếp; bài không khẳng định một tấn công mạnh hơn các công trình trước, cũng không khẳng định một tấn công từ chối dịch vụ trên hệ thống triển khai nào.
 \paragraph{Tính hợp lệ của kết luận.}
 Hiệu ứng được đọc so với MDE; khoảng tin cậy chứa một hoặc hiệu ứng dưới MDE được báo là không phát hiện ở độ nhạy đó, không phải tương đương. Các phân tích là ước lượng kèm khoảng tin cậy, không phải một họ kiểm định, nên không hiệu chỉnh đa phép thử. Ngưỡng $N^{*}$ đọc trên một lưới thưa và nhạy với nhiễu ở các mức gần ngưỡng.
 
@@ -740,10 +761,7 @@ Hướng phát triển quan trọng nhất là đo cùng giao thức trên thi�
 Các sản phẩm được phát hành là bộ công cụ đo, các manifest, các fixture tiêm tổng hợp và các bản ghi thời gian thô. Các patch đã tối ưu không được đóng gói thành công cụ, và công việc giới hạn trong một bệ thử nghiệm cục bộ.
 
 \section*{Sẵn có dữ liệu và mã}
-Mã, các manifest kèm giá trị băm tệp và các bản ghi thời gian thô nằm trong kho mã của dự án \url{https://github.com/reikageisme/Sponge-patch-nms}. Kho chứa các tệp đăng ký trước cùng các tag quản lý phiên bản, bộ công cụ và các script phân tích, các manifest (ghi mã băm, phiên bản thư viện, cấu trúc CPU và chế độ nguồn), giá trị băm của mọi patch, các bản ghi thời gian thô của mọi lần chạy kể cả các lần bị loại, và các script sinh hình. Mọi bảng số được sinh tự động từ các tệp tóm tắt bằng một script trong kho, và một script kiểm tra đối chiếu mọi số trong bảng và trong phần Kết quả với tệp nguồn (Phụ lục~\ref{app:src}). Gói lưu trữ kèm tệp đăng ký trước, manifest có giá trị băm và script phân tích: \todo{DOI Zenodo sau khi nhóm tải lên}.
-
-\section*{Đóng góp của tác giả (CRediT)}
-\todo{nhóm tự điền theo phân loại CRediT: Phạm Tuấn Anh --- \ldots; Mai Quốc Bảo --- \ldots; Đinh Phương Nam --- \ldots (Conceptualization, Methodology, Software, Investigation, Formal analysis, Data curation, Writing -- original draft, Writing -- review \& editing, Supervision)}
+Mã, các manifest kèm giá trị băm tệp và các bản ghi thời gian thô nằm trong kho mã của dự án \url{https://github.com/reikageisme/Sponge-patch-nms}. Kho chứa các tệp đăng ký trước cùng các tag quản lý phiên bản, bộ công cụ và các script phân tích, các manifest (ghi mã băm, phiên bản thư viện, cấu trúc CPU và chế độ nguồn), giá trị băm của mọi patch, các bản ghi thời gian thô của mọi lần chạy kể cả các lần bị loại, và các script sinh hình. Mọi bảng số được sinh tự động từ các tệp tóm tắt bằng một script trong kho, và một script kiểm tra đối chiếu mọi số trong bảng và trong phần Kết quả với tệp nguồn (Phụ lục~\ref{app:src}).
 
 \section*{Tuyên bố sử dụng AI tạo sinh}
 Một trợ lý lập trình AI (Claude Code) đã được dùng để giúp viết và kiểm thử bộ công cụ đo và để soạn thảo các phần của bản thảo. Các tác giả đặt giả thuyết và endpoint, chạy các phép đo, đối chiếu mọi con số được báo cáo với bản ghi thô, và chịu trách nhiệm về nội dung.

@@ -3251,6 +3251,128 @@
    "source": "e10/E10_P1cpu2_20261102/stage_decomp_posthoc.json:cells.phantom_sponges|ultra_native.rest_share_of_d_total*100"
   }
  ],
+ "tab_x2": [
+  {
+   "text": "100",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.images"
+  },
+  {
+   "text": "95,5",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.clean_median"
+  },
+  {
+   "text": "104,0",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.patched_median"
+  },
+  {
+   "text": "1,034",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.ratio_mean"
+  },
+  {
+   "text": "0,990",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.ratio_ci95[0]"
+  },
+  {
+   "text": "1,080",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8n.ratio_ci95[1]"
+  },
+  {
+   "text": "100",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.images"
+  },
+  {
+   "text": "93,0",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.clean_median"
+  },
+  {
+   "text": "98,5",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.patched_median"
+  },
+  {
+   "text": "1,026",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.ratio_mean"
+  },
+  {
+   "text": "0,979",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.ratio_ci95[0]"
+  },
+  {
+   "text": "1,078",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov8s.ratio_ci95[1]"
+  },
+  {
+   "text": "100",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.images"
+  },
+  {
+   "text": "93,5",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.clean_median"
+  },
+  {
+   "text": "96,0",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.patched_median"
+  },
+  {
+   "text": "1,026",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.ratio_mean"
+  },
+  {
+   "text": "0,990",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.ratio_ci95[0]"
+  },
+  {
+   "text": "1,066",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11n.ratio_ci95[1]"
+  },
+  {
+   "text": "64",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.images"
+  },
+  {
+   "text": "83,5",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.clean_median"
+  },
+  {
+   "text": "85,0",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.patched_median"
+  },
+  {
+   "text": "1,021",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.ratio_mean"
+  },
+  {
+   "text": "0,962",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.ratio_ci95[0]"
+  },
+  {
+   "text": "1,083",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolo11s.ratio_ci95[1]"
+  },
+  {
+   "text": "64",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.images"
+  },
+  {
+   "text": "79,5",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.clean_median"
+  },
+  {
+   "text": "89,0",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.patched_median"
+  },
+  {
+   "text": "1,036",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.ratio_mean"
+  },
+  {
+   "text": "0,975",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.ratio_ci95[0]"
+  },
+  {
+   "text": "1,099",
+   "source": "x2_counts/summary_posthoc.json:detectors.yolov12n.ratio_ci95[1]"
+  }
+ ],
  "text": [
   {
    "text": "0,91",

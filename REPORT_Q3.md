@@ -171,3 +171,8 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
 - Tác giả liên hệ: Đinh Phương Nam (dp.nam@hutech.edu.vn), lấy theo gói cũ và CLAUDE.md.
 - Không chạy thêm phép đo nào. Gói Zenodo `zenodo_bundle/` đã dựng lại theo bảng mới; chưa tải lên.
 - `\todo` còn lại: ORCID, CRediT, DOI Zenodo. Mẫu tạp chí hiện là Elsevier CAS hai cột, ghi trong README_BUILD.
+
+## Chốt cuối (03/11/2026)
+- Đã bỏ hết phần đỏ (ORCID, CRediT, DOI Zenodo). Bài không còn `\todo` nào.
+- Thêm Bảng `tab:x2`: số ứng viên của 5 YOLO (v8n, v8s, 11n, 11s, v12n), lấy từ dữ liệu lịch sử, phân tích post hoc. Tỷ số nằm trong khoảng 1,022–1,036 và mọi KTC đều chứa 1. Bảng chỉ đếm ứng viên, không có số đo độ trễ.
+- Gói chốt: `paper_Q3_submission_v5/` và `paper_Q3_submission_v5.zip`.

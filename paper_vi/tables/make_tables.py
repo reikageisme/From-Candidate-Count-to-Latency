@@ -485,6 +485,30 @@ def t_threshold():
     return write(t, body)
 
 
+# ---------------------------------------------------------------- các YOLO mới hơn: số ứng viên trước NMS (X2, lịch sử, post hoc)
+def t_x2():
+    t = Tab('tab_x2')
+    f = 'x2_counts/summary_posthoc.json'
+    s = j(f)['detectors']
+    name = dict(yolov8n='YOLOv8n', yolov8s='YOLOv8s', yolo11n='YOLO11n', yolo11s='YOLO11s', yolov12n='YOLOv12n')
+    lines = []
+    for d, v in s.items():
+        sel = f'{f}:detectors.{d}'
+        lines.append(f'{name[d]} & ' + t.n(v['images'], sel + '.images') + ' & ' + t.n(v['clean_median'], sel + '.clean_median', d=1) + ' & '
+                     + t.n(v['patched_median'], sel + '.patched_median', d=1) + ' & ' + t.n(v['ratio_mean'], sel + '.ratio_mean', d=3)
+                     + ' (' + t.ci(*v['ratio_ci95'], sel + '.ratio_ci95', d=3) + ') \\\\')
+    body = r"""\begin{table}[t]
+\centering\small
+\caption{\textbf{Post hoc, dữ liệu lịch sử}: số ứng viên trước NMS ($\tau=0{,}01$, 320 px) của năm bộ phát hiện YOLO khi chèn năm patch SG-GA cũ (seed 0--4, tối ưu trên YOLOv8n ở một lần chạy trước, ngân sách 2500 lượt). Chỉ đếm ứng viên, tất định, không đo thời gian; không có tệp đăng ký trước. Tỷ số tính theo ảnh, rồi lấy trung bình; KTC 95\% bootstrap hai tầng ảnh $\times$ seed. Tập ảnh khác tập 100 ảnh của Bảng~\ref{tab:patches}. Các bộ phát hiện hai giai đoạn và SSD của cùng lần chạy đếm sau NMS nội bộ nên không được báo.}
+\label{tab:x2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Bộ phát hiện & Ảnh & $\Ntau$ sạch (trung vị) & $\Ntau$ có patch (trung vị) & Tỷ số $\Ntau$ (KTC 95\%) \\
+\midrule
+""" + '\n'.join(lines) + '\n\\bottomrule\n\\end{tabular}\n\\end{table}\n'
+    return write(t, body)
+
+
 # ---------------------------------------------------------------- YOLOv5s: phân rã mức tăng toàn trình theo công đoạn (post hoc)
 def t_decomp():
     t = Tab('tab_decomp')
@@ -647,7 +671,7 @@ def t_text():
     return write(t, None)
 
 
-BUILDERS = [t_aa, t_dose, t_slopes, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_train, t_nk, t_patches, t_impl, t_threshold, t_decomp, t_text]
+BUILDERS = [t_aa, t_dose, t_slopes, t_cap, t_nstar, t_amdahl, t_attacks, t_spec, t_train, t_nk, t_patches, t_impl, t_threshold, t_decomp, t_x2, t_text]
 
 
 def build():

@@ -45,7 +45,6 @@ front = ('\\begin{document}\n\\let\\WriteBookmarks\\relax\n\\def\\floatpagepagef
          '\\author[1]{Phạm Tuấn Anh}\n\\ead{anh25807700004@hutech.edu.vn}\n'
          '\\author[1]{Mai Quốc Bảo}\n\\ead{bao2580770008@hutech.edu.vn}\n'
          '\\cortext[cor1]{Tác giả liên hệ: Đinh Phương Nam. Email: dp.nam@hutech.edu.vn.}\n'
-         '\\nonumnote{ORCID: \\todo{ORCID của từng tác giả}.}\n'
          '\\nonumnote{Giảng viên hướng dẫn: Đinh Phương Nam, Trường Đại học Công nghệ Thành phố Hồ Chí Minh (HUTECH). Email: dp.nam@hutech.edu.vn.}\n'
          '\\affiliation[1]{organization={Trường Đại học Công nghệ Thành phố Hồ Chí Minh (HUTECH)},\ncity={Thành phố Hồ Chí Minh},country={Việt Nam}}\n\n'
          f'\\begin{{abstract}}\n{abstract}\n\\end{{abstract}}\n\n'
