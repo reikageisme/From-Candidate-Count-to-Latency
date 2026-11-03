@@ -218,3 +218,8 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
 | antistyler2026 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2026) | CORE A* | pp. 27936--27945 |
 | apde2025 | Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) (2025) | CORE A* | pp. 23476--23486 |
 | rgbt2026 | Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (2026) | CORE A* | pp. 13356--13365 |
+
+## Tài liệu tham khảo: đánh số và tách file riêng (03/11/2026)
+- Danh mục không còn viết thẳng trong `.tex`. Bài đọc từ file riêng `references.bib` (gói nộp) / `paper_vi/references_apa.bib`.
+- Định dạng APA 7 (biblatex-apa, chạy biber). Danh mục xếp theo vần tác giả và có số thứ tự [n]; trích dẫn trong bài cũng dạng [n].
+- Cấu hình nằm trong `paper_vi/tables/biblatex_apa_numbered.tex`. Gói `babel` được thêm `english` để danh mục dùng các từ tiếng Anh của APA ("In", "pp.", "et al.").

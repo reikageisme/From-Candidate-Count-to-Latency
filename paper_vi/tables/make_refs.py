@@ -117,17 +117,51 @@ def sortkey(r):
     return ([x[0].lower().replace('{\\', '').replace('}', '') for x in r[1]], r[2])
 
 
+def protect(title):
+    """Giữ nguyên chữ hoa của tên riêng/viết tắt khi biblatex-apa đổi tiêu đề sang sentence case."""
+    out = []
+    for i, w in enumerate(title.split(' ')):
+        first = i == 0 or out[-1].endswith(':')
+        inner_caps = bool(re.search(r'.[A-Z]', w.strip(':,')))  # viết tắt/tên riêng kiểu NMS, PyTorch, 3D: luôn bảo vệ
+        out.append('{' + w + '}' if inner_caps or (not first and re.search(r'[A-Z]', w)) else w)
+    return ' '.join(out)
+
+
+def bib_entry(r):
+    key, a, y, title, kind, venue, det, doi, rank = r[:9]
+    pub = r[9] if len(r) > 9 else None
+    f = [('author', ' and '.join(f'{s}, {g}' for s, g in a)), ('year', str(y)), ('title', protect(title))]
+    if kind == 'proc':
+        typ = 'inproceedings'
+        f.append(('booktitle', venue))
+        m = re.search(r'Vol\. (\d+)', det)
+        if m:
+            f.append(('volume', m.group(1)))
+        f.append(('pages', re.search(r'pp\. ([\d-]+)', det).group(1)))
+        if pub:
+            f.append(('publisher', pub))
+    else:
+        typ = 'article'
+        m = re.match(r'(\d+)(?:\((\d+)\))?(?:, (.*))?', det)
+        f.append(('journaltitle', venue))
+        f.append(('volume', m.group(1)))
+        if m.group(2):
+            f.append(('number', m.group(2)))
+        if m.group(3):
+            f.append(('pages', m.group(3)))
+    if doi:
+        f.append(('doi', doi))
+    f.append(('keywords', rank.replace(' ', '-')))
+    return f'@{typ}{{{key},\n' + ',\n'.join(f'  {k} = {{{v}}}' for k, v in f) + '\n}'
+
+
 def main():
     refs = sorted(REFS, key=sortkey)
-    body = '% SINH TỰ ĐỘNG bởi paper_vi/tables/make_refs.py — KHÔNG SỬA TAY. APA 7, natbib authoryear.\n'
-    body += '\\begin{thebibliography}{' + str(len(refs)) + '}\n\\setlength{\\itemsep}{2pt}\n\n' + '\n'.join(entry(r) for r in refs) + '\n\\end{thebibliography}\n'
-    (HERE / 'refs_apa.tex').write_text(body, encoding='utf-8')
-    # .bib lọc: chỉ giữ các mục còn trích dẫn
-    keep = {r[0] for r in REFS}
-    src = (HERE.parent.parent / 'paper_en/references.bib').read_text(encoding='utf-8') + '\n' + (HERE.parent / 'refs_extra.bib').read_text(encoding='utf-8')
-    ents = re.findall(r'(@\w+\{([^,]+),.*?\n\})', src, flags=re.S)
-    (HERE.parent / 'references_apa.bib').write_text('\n\n'.join(e for e, k in ents if k.strip() in keep) + '\n', encoding='utf-8')
-    print('refs', len(refs), 'bib kept', sum(1 for _, k in ents if k.strip() in keep))
+    hdr = ('% SINH TỰ ĐỘNG bởi paper_vi/tables/make_refs.py — KHÔNG SỬA TAY.\n'
+           '% Dùng với biblatex style=apa (APA 7), backend=biber; danh mục và trích dẫn được đánh số [n] theo thứ tự trong danh mục.\n'
+           '% keywords = hạng của nơi đăng (CORE cho hội nghị, SJR cho tạp chí).\n\n')
+    (HERE.parent / 'references_apa.bib').write_text(hdr + '\n\n'.join(bib_entry(r) for r in refs) + '\n', encoding='utf-8')
+    print('refs', len(refs))
 
 
 if __name__ == '__main__':

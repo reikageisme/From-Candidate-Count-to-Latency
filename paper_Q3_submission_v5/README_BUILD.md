@@ -46,3 +46,7 @@ pdfLaTeX cũng được nếu có gói `vntex` (mã hóa T5).
 
 - v5: bảng patch báo toàn trình DỰ ĐOÁN (mô hình ngân sách), không phải số đo; xem DEVIATIONS.
 - Mẫu tạp chí: 	odo — hiện dùng Elsevier CAS hai cột; đổi khi nhóm chọn tạp chí Q3.
+
+## Tài liệu tham khảo (03/11/2026)
+- Danh mục được đọc từ tệp riêng `references.bib` (31 mục, sinh bởi `paper_vi/tables/make_refs.py`). Định dạng APA 7 (biblatex-apa), danh mục xếp theo vần tác giả và đánh số [1], [2], …; trích dẫn trong bài cũng là [n].
+- Biên dịch: `xelatex main_vi` → `biber main_vi` → `xelatex main_vi` → `xelatex main_vi`. Trên Overleaf: Menu → Compiler: XeLaTeX; Overleaf tự chạy biber.
