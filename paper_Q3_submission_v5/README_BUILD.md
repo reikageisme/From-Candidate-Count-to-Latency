@@ -48,5 +48,6 @@ pdfLaTeX cũng được nếu có gói `vntex` (mã hóa T5).
 - Mẫu tạp chí: 	odo — hiện dùng Elsevier CAS hai cột; đổi khi nhóm chọn tạp chí Q3.
 
 ## Tài liệu tham khảo (03/11/2026)
-- Danh mục được đọc từ tệp riêng `references.bib` (31 mục, sinh bởi `paper_vi/tables/make_refs.py`). Định dạng APA 7 (biblatex-apa), danh mục xếp theo vần tác giả và đánh số [1], [2], …; trích dẫn trong bài cũng là [n].
-- Biên dịch: `xelatex main_vi` → `biber main_vi` → `xelatex main_vi` → `xelatex main_vi`. Trên Overleaf: Menu → Compiler: XeLaTeX; Overleaf tự chạy biber.
+- Danh mục đọc từ tệp riêng `references.bib` (31 mục, sinh bởi `paper_vi/tables/make_refs.py`) qua style `apa7num.bst`: đánh số [1], [2], … theo vần tác giả; nội dung mỗi mục theo APA 7 (trường `apa` trong .bib). Trích dẫn trong bài là [n] (natbib `numbers`).
+- Dùng BibTeX, không dùng biber/biblatex, để biên dịch nhanh trên gói Overleaf miễn phí. Biên dịch: `xelatex → bibtex → xelatex → xelatex`; trên Overleaf chọn Compiler: XeLaTeX, Overleaf tự chạy bibtex.
+- Trên Overleaf cần có đủ ba tệp: `main_vi.tex` (hoặc tên tệp chính của project), `references.bib`, `apa7num.bst`.

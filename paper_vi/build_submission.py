@@ -19,8 +19,7 @@ vi = inline_tables((R / 'paper_vi' / 'main_vi.tex').read_text(encoding='utf-8'))
 
 # ---- tiền tố: giữ preamble CAS tiếng Việt đã biên dịch được của gói cũ
 pre = old[:old.index('\\begin{document}')]
-pre = pre.replace('\\usepackage[vietnamese]{babel}', '\\usepackage[english,vietnamese]{babel}')  # biblatex-apa cần chuỗi tiếng Anh cho danh mục
-pre = pre.replace('\\usepackage[numbers]{natbib}', inline_tables('\\input{tables/biblatex_apa_numbered}') + '\n\\addbibresource{references.bib}')  # APA 7 + đánh số [n], biber
+pre = pre.replace('\\usepackage[numbers]{natbib}', '\\usepackage[numbers,sort&compress]{natbib}')  # đánh số [n]; danh mục APA 7 qua apa7num.bst (BibTeX, nhanh)
 pre = pre.replace('\\graphicspath{{media/}{./}}', '\\graphicspath{{figures/}{./}}')
 pre += ('% Lệnh riêng của bản thảo này\n'
         '\\newcommand{\\nodata}[1]{\\textcolor{red}{[CHƯA CÓ SỐ: #1]}}\n'
@@ -52,7 +51,7 @@ front = ('\\begin{document}\n\\let\\WriteBookmarks\\relax\n\\def\\floatpagepagef
          f'\\begin{{abstract}}\n{abstract}\n\\end{{abstract}}\n\n'
          f'\\begin{{keywords}}[Từ khóa]\n{kws}\n\\end{{keywords}}\n\\maketitle\n\n')
 
-body = vi[vi.index('\\section{Giới thiệu}'):vi.rindex('\\printapabib')]  # rindex: lệnh cũng xuất hiện trong định nghĩa ở preamble
+body = vi[vi.index('\\section{Giới thiệu}'):vi.rindex('\\bibliographystyle{apa7num}')]
 # hai cột: bảng hẹp (<= 4 cột, không tabularx) giữ một cột, đặt [!htbp]; bảng rộng dùng table* [!t]
 def colspec(block):
     """Chuỗi đặc tả cột của tabular đầu tiên, lấy theo cặp ngoặc khớp (đặc tả có thể chứa @{} và p{...})."""
@@ -119,13 +118,14 @@ def inline(m, kind):
     return block[:k] + '\\end{center}\\par' + block[k + len('\\end{' + kind + '}'):]
 for kind in ('table', 'figure'):
     body = re.sub(r'\\begin\{' + kind + r'\}\[!htbp\].*?\\end\{' + kind + r'\}', lambda m, k=kind: inline(m, k), body, flags=re.S)
-tail = '\\printapabib\n\n\\end{document}\n'  # danh mục đọc từ references.bib (biber)
+tail = '\\bibliographystyle{apa7num}\n\\bibliography{references}\n\n\\end{document}\n'  # danh mục đọc từ references.bib (biber)
 tex = pre + front + body + tail
 (OUT / 'main_vi.tex').write_text(tex, encoding='utf-8')
 
 # ---- tài liệu tham khảo: gộp
 bib = (R / 'paper_vi' / 'references_apa.bib').read_text(encoding='utf-8')  # chỉ 31 mục còn trích dẫn
 (OUT / 'references.bib').write_text(bib, encoding='utf-8')
+shutil.copy2(R / 'paper_vi' / 'apa7num.bst', OUT / 'apa7num.bst')
 for f in ('cas-dc.cls', 'cas-common.sty'):
     shutil.copy2(R / 'paper_Q1_submission' / f, OUT / f)
 shutil.copytree(R / 'paper_Q1_submission' / 'thumbnails', OUT / 'thumbnails', dirs_exist_ok=True)

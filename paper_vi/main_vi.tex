@@ -2,14 +2,13 @@
 % Mọi con số truy được tới tệp tóm tắt của từng phép đo; nguồn nằm trong kho mã (docs/NGUON_SO_LIEU.md), không ghi đường dẫn trong thân bài.
 % Các chỗ đỏ "CHƯA CÓ SỐ"/"TODO" là chỗ chưa có dữ liệu hoặc chờ quyết định.
 % Mọi bảng số nằm trong tables/tab_*.tex, sinh bởi tables/make_tables.py; kiểm bằng: python tables/check_numbers.py
-% Biên dịch: xelatex/pdflatex main_vi && biber main_vi && xelatex main_vi && xelatex main_vi (Overleaf tự chạy biber). Tài liệu tham khảo: references_apa.bib (APA 7, đánh số).
+% Biên dịch: xelatex main_vi && bibtex main_vi && xelatex main_vi && xelatex main_vi. Tài liệu tham khảo: references_apa.bib + apa7num.bst (APA 7, đánh số [n]).
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
-\usepackage[english,vietnamese]{babel}
+\usepackage[vietnamese]{babel}
 \usepackage[margin=2.5cm]{geometry}
-\input{tables/biblatex_apa_numbered}
-\addbibresource{references_apa.bib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -437,6 +436,7 @@ Một trợ lý lập trình AI (Claude Code) đã được dùng để giúp vi
 \label{app:src}
 Mọi con số trong bài truy được tới một trường trong tệp tóm tắt do một script trong kho mã tạo ra. Bảng đối chiếu từng nhóm số với tệp nguồn và trạng thái truy vết (đã kiểm lại hay còn phải truy lại) nằm trong tệp \texttt{docs/NGUON\_SO\_LIEU.md} của kho mã, không đưa đường dẫn vào thân bài.
 
-\printapabib
+\bibliographystyle{apa7num}
+\bibliography{references_apa}
 
 \end{document}

@@ -1,5 +1,5 @@
 % SINH TỰ ĐỘNG bởi paper_vi/tables/make_refs.py — KHÔNG SỬA TAY.
-% Dùng với biblatex style=apa (APA 7), backend=biber; danh mục và trích dẫn được đánh số [n] theo thứ tự trong danh mục.
+% Dùng với BibTeX + apa7num.bst: danh mục đánh số [n], xếp theo vần tác giả; trường apa là chuỗi APA 7 đã chuẩn hoá.
 % keywords = hạng của nơi đăng (CORE cho hội nghị, SJR cho tạp chí).
 
 @article{athalye2018eot,
@@ -9,7 +9,9 @@
   journaltitle = {Proceedings of Machine Learning Research (ICML 2018)},
   volume = {80},
   pages = {284--293},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Athalye, A., Engstrom, L., Ilyas, A., \& Kwok, K. (2018). Synthesizing robust adversarial examples. \textit{Proceedings of Machine Learning Research (ICML 2018)}, \textit{80}, 284--293.},
+  sortkey = {athalye engstrom ilyas kwok 2018}
 }
 
 @article{cameron2008cluster,
@@ -21,7 +23,9 @@
   number = {3},
   pages = {414--427},
   doi = {10.1162/rest.90.3.414},
-  keywords = {SJR-Q1}
+  keywords = {SJR-Q1},
+  apa = {Cameron, A. C., Gelbach, J. B., \& Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. \textit{The Review of Economics and Statistics}, \textit{90}(3), 414--427. \url{https://doi.org/10.1162/rest.90.3.414}},
+  sortkey = {cameron gelbach miller 2008}
 }
 
 @inproceedings{carion2020detr,
@@ -32,7 +36,9 @@
   pages = {213--229},
   publisher = {Springer},
   doi = {10.1007/978-3-030-58452-8_13},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., \& Zagoruyko, S. (2020). End-to-end object detection with transformers. In \textit{Computer Vision -- ECCV 2020} (pp. 213--229). Springer. \url{https://doi.org/10.1007/978-3-030-58452-8_13}},
+  sortkey = {carion massa synnaeve usunier kirillov zagoruyko 2020}
 }
 
 @inproceedings{oddr2025,
@@ -41,7 +47,9 @@
   title = {{ODDR:} {Outlier} detection \& dimension reduction based defense against adversarial patches},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {22999--23008},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Chattopadhyay, N., Guesmi, A., Hanif, M. A., Ouni, B., \& Shafique, M. (2025). ODDR: Outlier detection \& dimension reduction based defense against adversarial patches. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 22999--23008).},
+  sortkey = {chattopadhyay guesmi hanif ouni shafique 2025}
 }
 
 @inproceedings{overload2024,
@@ -50,7 +58,9 @@
   title = {Overload: Latency attacks on object detection for edge devices},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {24716--24725},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Chen, E.-C., Chen, P.-Y., Chung, I.-H., \& Lee, C.-R. (2024). Overload: Latency attacks on object detection for edge devices. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 24716--24725).},
+  sortkey = {chen chen chung lee 2024}
 }
 
 @inproceedings{nicgslowdown2022,
@@ -59,7 +69,9 @@
   title = {{NICGSlowDown:} {Evaluating} the efficiency robustness of neural image caption generation models},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {15365--15374},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Chen, S., Song, Z., Haque, M., Liu, C., \& Yang, W. (2022). NICGSlowDown: Evaluating the efficiency robustness of neural image caption generation models. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 15365--15374).},
+  sortkey = {chen song haque liu yang 2022}
 }
 
 @inproceedings{iap2025,
@@ -69,7 +81,9 @@
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {14766--14775},
   doi = {10.1109/ICCV51701.2025.01370},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Dutta, S. K., \& Zhang, X. (2025). IAP: Invisible adversarial patch attack through perceptibility-aware localization and perturbation optimization. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 14766--14775). \url{https://doi.org/10.1109/ICCV51701.2025.01370}},
+  sortkey = {dutta zhang 2025}
 }
 
 @article{efron1979bootstrap,
@@ -81,7 +95,9 @@
   number = {1},
   pages = {1--26},
   doi = {10.1214/aos/1176344552},
-  keywords = {SJR-Q1}
+  keywords = {SJR-Q1},
+  apa = {Efron, B. (1979). Bootstrap methods: Another look at the jackknife. \textit{The Annals of Statistics}, \textit{7}(1), 1--26. \url{https://doi.org/10.1214/aos/1176344552}},
+  sortkey = {efron 1979}
 }
 
 @inproceedings{diffpad2025,
@@ -90,7 +106,9 @@
   title = {{DiffPAD:} {Denoising} diffusion-based adversarial patch decontamination},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   pages = {6602--6611},
-  keywords = {CORE-A}
+  keywords = {CORE-A},
+  apa = {Fu, J., Zhang, X., Pashami, S., Rahimian, F., \& Holst, A. (2025). DiffPAD: Denoising diffusion-based adversarial patch decontamination. In \textit{Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)} (pp. 6602--6611).},
+  sortkey = {fu zhang pashami rahimian holst 2025}
 }
 
 @article{holm1979,
@@ -101,7 +119,9 @@
   volume = {6},
   number = {2},
   pages = {65--70},
-  keywords = {SJR-Q1}
+  keywords = {SJR-Q1},
+  apa = {Holm, S. (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, \textit{6}(2), 65--70.},
+  sortkey = {holm 1979}
 }
 
 @article{ilyas2018blackbox,
@@ -111,7 +131,9 @@
   journaltitle = {Proceedings of Machine Learning Research (ICML 2018)},
   volume = {80},
   pages = {2137--2146},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Ilyas, A., Engstrom, L., Athalye, A., \& Lin, J. (2018). Black-box adversarial attacks with limited queries and information. \textit{Proceedings of Machine Learning Research (ICML 2018)}, \textit{80}, 2137--2146.},
+  sortkey = {ilyas engstrom athalye lin 2018}
 }
 
 @inproceedings{unifiedpatchdet2025,
@@ -121,7 +143,9 @@
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {30387--30397},
   doi = {10.1109/CVPR52734.2025.02829},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Kumar, V., \& Agarwal, A. (2025). A unified, resilient, and explainable adversarial patch detector. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 30387--30397). \url{https://doi.org/10.1109/CVPR52734.2025.02829}},
+  sortkey = {kumar agarwal 2025}
 }
 
 @inproceedings{trace2026,
@@ -130,7 +154,9 @@
   title = {{TRACE:} {Confounder-free} adversarial fine-tuning for robust object detection},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   pages = {6705--6714},
-  keywords = {CORE-A}
+  keywords = {CORE-A},
+  apa = {Lee, W., Lee, J., Na, H., Park, S., \& Choi, D. (2026). TRACE: Confounder-free adversarial fine-tuning for robust object detection. In \textit{Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)} (pp. 6705--6714).},
+  sortkey = {lee lee na park choi 2026}
 }
 
 @inproceedings{pbcat2025,
@@ -139,7 +165,9 @@
   title = {{PBCAT:} {Patch-based} composite adversarial training against physically realizable attacks on object detection},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {24456--24466},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Li, X., Zhu, Y., Huang, Y., Zhang, W., He, Y., Shi, J., \& Hu, X. (2025). PBCAT: Patch-based composite adversarial training against physically realizable attacks on object detection. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 24456--24466).},
+  sortkey = {li zhu huang zhang he shi hu 2025}
 }
 
 @inproceedings{grac2025,
@@ -148,7 +176,9 @@
   title = {Gradient-reweighted adversarial camouflage for physical object detection evasion},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {13880--13889},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Liang, J., Liang, S., Lou, T., Zhang, M., Li, W., Fan, D., \& Cao, X. (2025). Gradient-reweighted adversarial camouflage for physical object detection evasion. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 13880--13889).},
+  sortkey = {liang liang lou zhang li fan cao 2025}
 }
 
 @inproceedings{lin2014coco,
@@ -159,7 +189,9 @@
   pages = {740--755},
   publisher = {Springer},
   doi = {10.1007/978-3-319-10602-1_48},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Doll{\'a}r, P., \& Zitnick, C. L. (2014). Microsoft COCO: Common objects in context. In \textit{Computer Vision -- ECCV 2014} (pp. 740--755). Springer. \url{https://doi.org/10.1007/978-3-319-10602-1_48}},
+  sortkey = {lin maire belongie hays perona ramanan dollar zitnick 2014}
 }
 
 @inproceedings{thermal2026,
@@ -168,7 +200,9 @@
   title = {Thermally activated dual-modal adversarial clothing against {AI} surveillance systems},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {34929--34939},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Long, J., Jiang, T., Liu, H., Ma, C., Zhou, W., Yang, Y., \& Yao, W. (2026). Thermally activated dual-modal adversarial clothing against AI surveillance systems. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 34929--34939).},
+  sortkey = {long jiang liu ma zhou yang yao 2026}
 }
 
 @inproceedings{gs3dcamo2025,
@@ -178,7 +212,9 @@
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {28752--28762},
   doi = {10.1109/ICCV51701.2025.02670},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Lou, T., Jia, X., Liang, S., Liang, J., Zhang, M., Xiao, Y., \& Cao, X. (2025). 3D Gaussian splatting driven multi-view robust physical adversarial camouflage generation. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 28752--28762). \url{https://doi.org/10.1109/ICCV51701.2025.02670}},
+  sortkey = {lou jia liang liang zhang xiao cao 2025}
 }
 
 @article{slowtrack2024,
@@ -190,7 +226,9 @@
   number = {5},
   pages = {4062--4070},
   doi = {10.1609/aaai.v38i5.28200},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Ma, C., Wang, N., Chen, Q. A., \& Shen, C. (2024). SlowTrack: Increasing the latency of camera-based perception in autonomous driving using adversarial examples. \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, \textit{38}(5), 4062--4070. \url{https://doi.org/10.1609/aaai.v38i5.28200}},
+  sortkey = {ma wang chen shen 2024}
 }
 
 @article{evade2025,
@@ -199,7 +237,9 @@
   title = {Latency {NMS} attacks: Is it real life or is it just fantasy?},
   journaltitle = {Advances in Neural Information Processing Systems},
   volume = {38},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Monteuuis, J.-P., Chen, C., \& Petit, J. (2025). Latency NMS attacks: Is it real life or is it just fantasy?. \textit{Advances in Neural Information Processing Systems}, \textit{38}.},
+  sortkey = {monteuuis chen petit 2025}
 }
 
 @inproceedings{neubeck2006nms,
@@ -211,7 +251,9 @@
   pages = {850--855},
   publisher = {IEEE},
   doi = {10.1109/ICPR.2006.479},
-  keywords = {CORE-B}
+  keywords = {CORE-B},
+  apa = {Neubeck, A., \& Van Gool, L. (2006). Efficient non-maximum suppression. In \textit{18th International Conference on Pattern Recognition (ICPR'06)} (Vol. 3, pp. 850--855). IEEE. \url{https://doi.org/10.1109/ICPR.2006.479}},
+  sortkey = {neubeck van gool 2006}
 }
 
 @article{paszke2019pytorch,
@@ -221,7 +263,9 @@
   journaltitle = {Advances in Neural Information Processing Systems},
   volume = {32},
   pages = {8026--8037},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., K{\"o}pf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., \ldots{} Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. \textit{Advances in Neural Information Processing Systems}, \textit{32}, 8026--8037.},
+  sortkey = {paszke gross massa lerer bradbury chanan killeen lin gimelshein antiga desmaison kopf yang devito raison tejani chilamkurthy steiner fang bai chintala 2019}
 }
 
 @inproceedings{redmon2016yolo,
@@ -231,7 +275,9 @@
   booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {779--788},
   doi = {10.1109/CVPR.2016.91},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Redmon, J., Divvala, S., Girshick, R., \& Farhadi, A. (2016). You only look once: Unified, real-time object detection. In \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 779--788). \url{https://doi.org/10.1109/CVPR.2016.91}},
+  sortkey = {redmon divvala girshick farhadi 2016}
 }
 
 @inproceedings{phantom2023,
@@ -240,7 +286,9 @@
   title = {Phantom sponges: Exploiting non-maximum suppression to attack deep object detectors},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   pages = {4571--4580},
-  keywords = {CORE-A}
+  keywords = {CORE-A},
+  apa = {Shapira, A., Zolfi, A., Demetrio, L., Biggio, B., \& Shabtai, A. (2023). Phantom sponges: Exploiting non-maximum suppression to attack deep object detectors. In \textit{Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)} (pp. 4571--4580).},
+  sortkey = {shapira zolfi demetrio biggio shabtai 2023}
 }
 
 @inproceedings{shumailov2021sponge,
@@ -250,7 +298,9 @@
   booktitle = {2021 IEEE European Symposium on Security and Privacy (EuroS\&P)},
   pages = {212--231},
   doi = {10.1109/EuroSP51992.2021.00024},
-  keywords = {CORE-A}
+  keywords = {CORE-A},
+  apa = {Shumailov, I., Zhao, Y., Bates, D., Papernot, N., Mullins, R., \& Anderson, R. (2021). Sponge examples: Energy-latency attacks on neural networks. In \textit{2021 IEEE European Symposium on Security and Privacy (EuroS\&P)} (pp. 212--231). \url{https://doi.org/10.1109/EuroSP51992.2021.00024}},
+  sortkey = {shumailov zhao bates papernot mullins anderson 2021}
 }
 
 @inproceedings{bitflip2025,
@@ -259,7 +309,9 @@
   title = {Bit-flip induced latency attacks in object detection},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
   pages = {6709--6718},
-  keywords = {CORE-A}
+  keywords = {CORE-A},
+  apa = {Sistla, M., Wen, Y., Shah, A. B., Huang, C., Wang, L., Wu, X., Chen, J., Pan, M., \& Fu, X. (2025). Bit-flip induced latency attacks in object detection. In \textit{Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)} (pp. 6709--6718).},
+  sortkey = {sistla wen shah huang wang wu chen pan fu 2025}
 }
 
 @inproceedings{underload2025,
@@ -268,7 +320,9 @@
   title = {Can't slow me down: Learning robust and hardware-adaptive object detectors against latency attacks for edge devices},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {19230--19240},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Wang, T., Wang, Z., Wang, C., Shu, Y., Deng, R., Cheng, P., \& Chen, J. (2025). Can't slow me down: Learning robust and hardware-adaptive object detectors against latency attacks for edge devices. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 19230--19240).},
+  sortkey = {wang wang wang shu deng cheng chen 2025}
 }
 
 @inproceedings{afog2025,
@@ -277,7 +331,9 @@
   title = {Adversarial attention perturbations for large object detection transformers},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {3184--3193},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Yahn, Z., Tekin, S. F., Ilhan, F., Hu, S., Huang, T., Xu, Y., Loper, M., \& Liu, L. (2025). Adversarial attention perturbations for large object detection transformers. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 3184--3193).},
+  sortkey = {yahn tekin ilhan hu huang xu loper liu 2025}
 }
 
 @inproceedings{antistyler2026,
@@ -286,7 +342,9 @@
   title = {{AntiStyler:} {Defending} object detection models against adversarial patch attacks using style removal},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {27936--27945},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Yankelev, I., Grolman, E., Yerushalmi Levi, Y., Giloni, A., Hofman, O., Shimizu, T., Elovici, Y., \& Shabtai, A. (2026). AntiStyler: Defending object detection models against adversarial patch attacks using style removal. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 27936--27945).},
+  sortkey = {yankelev grolman yerushalmi levi giloni hofman shimizu elovici shabtai 2026}
 }
 
 @inproceedings{apde2025,
@@ -295,7 +353,9 @@
   title = {Revisiting adversarial patch defenses on object detectors: Unified evaluation, large-scale dataset, and new insights},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
   pages = {23476--23486},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Zheng, J., Sun, J., Lin, C., Zhao, Z., Ma, C., Zhang, C., Wang, C., Wang, Q., \& Shen, C. (2025). Revisiting adversarial patch defenses on object detectors: Unified evaluation, large-scale dataset, and new insights. In \textit{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)} (pp. 23476--23486).},
+  sortkey = {zheng sun lin zhao ma zhang wang wang shen 2025}
 }
 
 @inproceedings{rgbt2026,
@@ -304,5 +364,7 @@
   title = {Physical adversarial clothing evades visible-thermal detectors via non-overlapping {RGB-T} pattern},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages = {13356--13365},
-  keywords = {CORE-A*}
+  keywords = {CORE-A*},
+  apa = {Zhu, X., Zeng, G., Hu, Z., Zhu, J., \& Hu, X. (2026). Physical adversarial clothing evades visible-thermal detectors via non-overlapping RGB-T pattern. In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)} (pp. 13356--13365).},
+  sortkey = {zhu zeng hu zhu hu 2026}
 }

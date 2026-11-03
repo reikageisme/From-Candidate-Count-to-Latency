@@ -4,35 +4,12 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
-\usepackage[english,vietnamese]{babel}
+\usepackage[vietnamese]{babel}
 % Tương thích compiler XeTeX tích hợp; pdfLaTeX vẫn dùng khai báo gốc.
 \ifdefined\DeclareUnicodeCharacter
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
 \fi
-% Không sửa tay: tệp .bib sinh bởi paper_vi/tables/make_refs.py.
-\usepackage{csquotes}
-\usepackage[style=apa,backend=biber,language=english,autolang=other,labelnumber,sortcites=true]{biblatex}
-% Danh mục phải in trong môi trường tiếng Anh: biblatex-apa không có định nghĩa cho tiếng Việt (lỗi \mkbibdateapalongextra).
-\newcommand{\printapabib}{\begin{otherlanguage}{english}\printbibliography[title={Tài liệu tham khảo}]\end{otherlanguage}}
-\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
-\defbibenvironment{bibliography}
-  {\list{\printtext[labelnumberwidth]{\printfield{labelnumber}}}
-     {\setlength{\labelwidth}{\labelnumberwidth}%
-      \setlength{\leftmargin}{\labelwidth}%
-      \setlength{\labelsep}{\biblabelsep}%
-      \addtolength{\leftmargin}{\labelsep}%
-      \setlength{\itemsep}{\bibitemsep}%
-      \setlength{\parsep}{\bibparsep}}%
-   \renewcommand*{\makelabel}[1]{\hss##1}}
-  {\endlist}
-  {\item}
-\DeclareCiteCommand{\cite}[\mkbibbrackets]
-  {\usebibmacro{cite:init}}
-  {\usebibmacro{citeindex}\printtext[bibhyperref]{\printfield{labelnumber}}}
-  {\multicitedelim}
-  {}
-\let\citep\cite
-\addbibresource{references.bib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -799,6 +776,7 @@ Một trợ lý lập trình AI (Claude Code) đã được dùng để giúp vi
 \label{app:src}
 Mọi con số trong bài truy được tới một trường trong tệp tóm tắt do một script trong kho mã tạo ra. Bảng đối chiếu từng nhóm số với tệp nguồn và trạng thái truy vết (đã kiểm lại hay còn phải truy lại) nằm trong tệp \texttt{docs/NGUON\_SO\_LIEU.md} của kho mã, không đưa đường dẫn vào thân bài.
 
-\printapabib
+\bibliographystyle{apa7num}
+\bibliography{references}
 
 \end{document}

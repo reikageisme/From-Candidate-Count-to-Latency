@@ -223,3 +223,5 @@ python -X utf8 paper_vi/tables/make_tables.py && python -X utf8 paper_vi/tables/
 - Danh mục không còn viết thẳng trong `.tex`. Bài đọc từ file riêng `references.bib` (gói nộp) / `paper_vi/references_apa.bib`.
 - Định dạng APA 7 (biblatex-apa, chạy biber). Danh mục xếp theo vần tác giả và có số thứ tự [n]; trích dẫn trong bài cũng dạng [n].
 - Cấu hình nằm trong `paper_vi/tables/biblatex_apa_numbered.tex`. Gói `babel` được thêm `english` để danh mục dùng các từ tiếng Anh của APA ("In", "pp.", "et al.").
+
+- Cập nhật cùng ngày: biblatex-apa + biber làm Overleaf (gói miễn phí) quá thời gian biên dịch -> chuyển về BibTeX với style riêng paper_vi/apa7num.bst (đánh số, chuỗi APA 7 sinh sẵn trong trường apa của .bib).

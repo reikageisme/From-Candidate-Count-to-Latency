@@ -99,7 +99,7 @@ def label(a, y):
     return f'{a[0][0]} et~al.({y})'
 
 
-def entry(r):
+def apa_text(r):
     key, a, y, title, kind, venue, det, doi, rank = r[:9]
     pub = r[9] if len(r) > 9 else None
     if kind == 'proc':
@@ -110,7 +110,7 @@ def entry(r):
         s = f'{authors_apa(a)} ({y}). {title}. \\textit{{{venue}}}, \\textit{{{vol}}}{iss}' + (f', {pages}' if pages else '') + '.'
     if doi:
         s += f' \\url{{https://doi.org/{doi}}}'
-    return f'\\bibitem[{{{label(a, y)}}}]{{{key}}}\n{s}\n'
+    return s
 
 
 def sortkey(r):
@@ -152,13 +152,15 @@ def bib_entry(r):
     if doi:
         f.append(('doi', doi))
     f.append(('keywords', rank.replace(' ', '-')))
+    f.append(('apa', apa_text(r)))
+    f.append(('sortkey', ' '.join(re.sub(r'[^a-z ]', '', x[0].lower()) for x in a) + f' {y}'))
     return f'@{typ}{{{key},\n' + ',\n'.join(f'  {k} = {{{v}}}' for k, v in f) + '\n}'
 
 
 def main():
     refs = sorted(REFS, key=sortkey)
     hdr = ('% SINH TỰ ĐỘNG bởi paper_vi/tables/make_refs.py — KHÔNG SỬA TAY.\n'
-           '% Dùng với biblatex style=apa (APA 7), backend=biber; danh mục và trích dẫn được đánh số [n] theo thứ tự trong danh mục.\n'
+           '% Dùng với BibTeX + apa7num.bst: danh mục đánh số [n], xếp theo vần tác giả; trường apa là chuỗi APA 7 đã chuẩn hoá.\n'
            '% keywords = hạng của nơi đăng (CORE cho hội nghị, SJR cho tạp chí).\n\n')
     (HERE.parent / 'references_apa.bib').write_text(hdr + '\n\n'.join(bib_entry(r) for r in refs) + '\n', encoding='utf-8')
     print('refs', len(refs))
