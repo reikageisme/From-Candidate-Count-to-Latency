@@ -555,3 +555,19 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 - Kết quả chính VỮNG qua M0/M1/M1b: retinaTrue K*=50, K=300 ratio 4,23 [3,85;4,70] (detected dù MDE 5%); ngân sách đạt 6/6 ô.
   retinaFalse chìm vì MDE phình (hiệu ứng ~8–15% < sàn nhiễu phiên này).
 - QUYẾT: ngừng hành hạ laptop cho MDE thấp. Bảng chính sạch → môi trường ổn định (GPU/Linux thuê = trục M2) hoặc phiên ≤15 ảnh KHÔNG cooldown. Chờ người dùng.
+
+## CHỐT 04/11/2026 — hướng phân đoạn: GO, tạm dừng đo laptop, chờ máy thuê cho bảng chính
+Quyết định người dùng: để bảng chính SẠCH cho môi trường ổn định (GPU/Linux thuê, cũng là trục thiết bị M2). Laptop drift tái diễn ở phiên ~40 phút.
+
+### Bằng chứng đã có (vững, dù hai phiên M1/M1b trượt cổng vì throttle):
+- M0 (cổng, ĐẠT cổng): mask proto-res K=300 ~8% total; full-res ~78%. tag prereg-m0-20261104.
+- M1 (tiêm K vào pipeline thật, trượt cổng): K* retinaFalse 300 / retinaTrue 50; K=300 ratio 4,17. Robust 3 cách xem (50/36/22 ảnh).
+- M1b (cooldown, trượt tệ hơn): retinaTrue K*=50, K=300 ratio 4,23; ngân sách 6/6. retinaFalse chìm (MDE 7,6%).
+- HEADLINE vững qua M0+M1+M1b: **mask full-res K*=50, toàn trình K=300 ≈ 4,2 lần; NMS chỉ ~1 ms (≈ bài cũ)**.
+- CHƯA: tấn công thật đẩy K tới ~300 (M3/PGD, cần GPU); chuyển giao YOLO26-seg không-NMS (M1b transfer).
+
+### Khi có máy thuê (việc cần làm, chưa làm):
+1. Chạy M1 trên môi trường ổn định (KHÔNG cooldown, máy rảnh) để có bảng đạt cổng ≤2 cờ. Cần: cài torch/ultralytics, chép dataset + yolov8n-seg.pt, hw_linux ghim lõi.
+2. M2 trục thiết bị (GPU: thêm torch.cuda.synchronize quanh vùng đo; ARM điện thoại). Chưa viết PREREG_M2/code.
+3. M3 tấn công PGD trên GPU (bỏ GA). Chưa viết.
+- Lệnh đã sẵn (laptop): xem prereg/PREREG_M1b (bỏ --cooldown-s khi máy ổn định).
