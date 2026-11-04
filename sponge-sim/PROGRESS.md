@@ -510,3 +510,14 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
   retina=True total nhảy 230→1128 ms khi K 0→300. Khác hẳn NMS (2–4%). Hướng gần như chắc chắn GO ở full run.
 - Lưu ý: retina_masks=True KHÔNG phải mặc định Ultralytics; mức độ lỗ hổng phụ thuộc lựa chọn triển khai này (điều kiện cần map như top-k ở bài NMS).
 - Bước sau: tag `prereg-m0-<ngày>` + máy rảnh → full (~20–40 phút ước lượng), chạy một mình (quy tắc 9).
+
+### M0 full 04/11/2026 — PHÁN QUYẾT: GO (tag prereg-m0-20261104, run results/m0/M0_P1cpu2_20261104)
+- Ghim pass (đầu 0,890 / cuối 0,929). Drift: 2/11 điểm bị cờ, max 3,43% (nhẹ; chấp nhận cho cổng go/no-go, M1 cần sạch hơn).
+- MDE total trong phiên: retinaFalse 1,34%, retinaTrue 1,42% (`summary.json:mde_total`).
+- rel_gain = (mask@300 − mask@baseline10)/total@baseline10 (`summary.json:rel_gain`):
+  - retinaFalse 0,0862 [0,0850; 0,0966] → GO (≥ max(2·MDE, 5%)); retinaTrue 3,295 [3,253; 3,307] → GO áp đảo.
+- frac_mask@K=300: retinaFalse 0,0797; retinaTrue 0,7767 (`summary.json:frac_mask`).
+- Kết luận: khác NMS (2–4%), dựng mask từng đối tượng ĐỦ LỚN để tăng K làm chậm toàn trình vượt sàn nhiễu ngay trên 1 lõi CPU,
+  kể cả mask proto-res (mặc định). Hướng phân đoạn được xác nhận là đáng theo.
+- CHƯA chứng minh: tấn công có đẩy được K lên ~300 không (M3/PGD); có chuyển sang YOLO26-seg (không NMS) không.
+- Bước sau đề xuất: M1 (đối chứng dương tiêm K vào TOÀN pipeline thật, thêm số hạng mask vào mô hình ngân sách), rồi trục thiết bị (GPU/ARM) và M3 (PGD).
