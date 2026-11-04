@@ -503,3 +503,10 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
   - total = forward thật + mask trên K tiêm (bỏ decode/NMS ~2-4% → mẫu số cận dưới → NO-GO là kết luận bảo thủ).
   - Quyết định (retina=True): rel_gain=(mask@300−mask@baseline)/total@baseline; GO nếu ≥ max(2·MDE, 5%).
 - CHƯA chạy: thiếu trọng số `yolov8n-seg.pt` (người dùng tự tải — quy tắc 7). Sau khi có: tag `prereg-m0-<ngày>`, smoke 2 ảnh, rồi full (~1 buổi), chạy một mình (quy tắc 9).
+
+### M0 smoke 04/11/2026 (scratchpad, KHÔNG báo cáo — chưa tag, chưa máy rảnh)
+- Chạy được end-to-end: 2 ảnh, 56 ô, ghim pass (effective 0,906), 71 s. Đường forward + dựng mask trơn tru.
+- Tín hiệu (smoke, KHÔNG dùng cho bài): tỷ phần mask/total tại K=300 ≈ 9,7% (retina=False) và ≈ 77% (retina=True);
+  retina=True total nhảy 230→1128 ms khi K 0→300. Khác hẳn NMS (2–4%). Hướng gần như chắc chắn GO ở full run.
+- Lưu ý: retina_masks=True KHÔNG phải mặc định Ultralytics; mức độ lỗ hổng phụ thuộc lựa chọn triển khai này (điều kiện cần map như top-k ở bài NMS).
+- Bước sau: tag `prereg-m0-<ngày>` + máy rảnh → full (~20–40 phút ước lượng), chạy một mình (quy tắc 9).
