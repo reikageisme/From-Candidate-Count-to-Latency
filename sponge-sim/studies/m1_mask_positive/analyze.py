@@ -81,8 +81,8 @@ def analyze(run_dir, exclude_flagged=False):
     images = sorted({k[1] for k in med})
     ks = sorted({k[2] for k in med})
     baseline_k = 10 if 10 in ks else min(x for x in ks if x > 0)
-    out = dict(experiment='M1', run_dir=str(run_dir), bootstrap_seed=SEED, n_boot=stats.N_BOOT,
-               baseline_k=baseline_k, mde_total=mde,
+    out = dict(experiment='M1', run_dir=str(run_dir), device=(rows[0].get('device', 'cpu') if rows else 'cpu'),
+               bootstrap_seed=SEED, n_boot=stats.N_BOOT, baseline_k=baseline_k, mde_total=mde,
                pin={k: dict(effective_cores=meta[k]['verify']['effective_cores'], passed=meta[k]['verify']['passed'])
                     for k in ('pin', 'pin_end') if k in meta},
                exclude_flagged=exclude_flagged, excluded_blocks=sorted(flagged_blocks, key=str) if exclude_flagged else [],

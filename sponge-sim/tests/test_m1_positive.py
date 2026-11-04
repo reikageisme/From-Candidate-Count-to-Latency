@@ -54,3 +54,16 @@ def test_process_mask_both_retina_shapes():
 
 def test_analyze_selftest_passes():
     assert an.selftest()
+
+
+def test_timing_sync_hook_called_twice_per_rep():
+    """Hook sync (dùng cho torch.cuda.synchronize) phải được gọi 2 lần/lần lặp (trước t0 và trước t1)."""
+    from sponge_sim import timing
+    calls = {'n': 0}
+    def sync():
+        calls['n'] += 1
+    out = timing.timed(lambda: 1, repeats=3, sync=sync)
+    assert len(out) == 3 and calls['n'] == 6   # 2 × 3 rep
+    # sync=None (mặc định): không gọi, hành vi CPU cũ không đổi
+    out2 = timing.timed(lambda: 1, repeats=2)
+    assert len(out2) == 2 and all(r['ns'] >= 0 for r in out2)

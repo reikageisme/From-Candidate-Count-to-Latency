@@ -571,3 +571,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 2. M2 trục thiết bị (GPU: thêm torch.cuda.synchronize quanh vùng đo; ARM điện thoại). Chưa viết PREREG_M2/code.
 3. M3 tấn công PGD trên GPU (bỏ GA). Chưa viết.
 - Lệnh đã sẵn (laptop): xem prereg/PREREG_M1b (bỏ --cooldown-s khi máy ổn định).
+
+### M2 code (trục thiết bị) chuẩn bị 04/11/2026 (chưa tag, chưa chạy)
+- `timing.timed` thêm hook `sync` (cộng thêm, sync=None = hành vi CPU cũ không đổi); test xác nhận gọi 2 lần/lần lặp.
+- `m1_mask_positive/run.py` thêm `--device cpu|cuda`: chuyển model/tensor lên thiết bị, đồng bộ CUDA quanh vùng đo; trên GPU không
+  hard-fail verify ghim host; GPU box không có profile thì dùng affinity hiện có. Đường CPU mặc định KHÔNG đổi.
+- `analyze.py` ghi `device` vào summary. `prereg/PREREG_M2_device_axis.md`: CPU/GPU/ARM, dùng lại mã M1 chỉ đổi cờ.
+- 9/9 test pass. Máy GPU về: cài torch+cuda+ultralytics, đặt SPONGE_REPO_ROOT, chép dataset+yolov8n-seg.pt, chạy --device cuda.

@@ -30,6 +30,7 @@ CONFIG = dict(
     canvas=640, mask_dim=32, nc=80, conf=0.25, iou=0.45, max_det=300,
     K=[0, 10, 50, 100, 300], baseline_k=10, retinas=[False, True],
     n_images=50, images_per_block=2, cooldown_s=0,   # M1b: nghỉ giữa block hạ nhiệt (ngoài vùng đo), chống throttle
+    device='cpu',                                    # M2: 'cuda' cho trục thiết bị GPU (đồng bộ CUDA quanh vùng đo)
     coeff_seed=6100, box_seed=6101, cell_order_seed=6103,
     warmup=1, repeats=5, baseline_copies=3, deadline_ms=100.0,
 )
@@ -80,13 +81,19 @@ def seg_weight_sha(cfg):
 
 
 def worker(run_dir, cfg):
+    import psutil
     from sponge_sim import hw
-    cpus = hw.profiles(hw.cpu_topology())[cfg['profile']]
-    readback = hw.pin(cpus)
+    device = cfg.get('device', 'cpu')
     import torch
+    if device == 'cuda' and not torch.cuda.is_available():
+        raise SystemExit('device=cuda nhưng CUDA không khả dụng trên máy này')
     torch.set_num_interop_threads(1)
+    profs = hw.profiles(hw.cpu_topology())
+    cpus = profs.get(cfg['profile']) or sorted(psutil.Process().cpu_affinity())  # GPU box có thể không có profile này
+    readback = hw.pin(cpus)
     verify = hw.verify_pin(cpus, min_effective=cfg['min_effective'])
     torch.set_num_threads(len(cpus))
+    sync = torch.cuda.synchronize if device == 'cuda' else None   # chặn đồng hồ tới khi kernel CUDA xong
     from ultralytics import YOLO
     from ultralytics.utils.nms import non_max_suppression   # 8.4.90: NMS ở utils.nms, process_mask ở utils.ops
     from sponge_sim import timing
@@ -95,13 +102,14 @@ def worker(run_dir, cfg):
     canvas, proto_hw = cfg['canvas'], cfg['canvas'] // 4
     shape = (canvas, canvas)
     protos, coeffs, boxes, msha = make_masks(max(cfg['K']), proto_hw, cfg['mask_dim'], canvas, cfg['coeff_seed'], cfg['box_seed'])
+    protos, coeffs, boxes = protos.to(device), coeffs.to(device), boxes.to(device)
     fns = {r: mask_fn(r) for r in cfg['retinas']}
     nms = lambda preds: non_max_suppression(preds, cfg['conf'], cfg['iou'], nc=cfg['nc'], max_det=cfg['max_det'])
     pred_width = 4 + cfg['nc'] + cfg['mask_dim']
     w = timing.JsonlWriter(run_dir / f'raw_{cfg["profile"]}.jsonl')
-    w.write(dict(kind='pin', profile=cfg['profile'], allowed=cpus, readback=readback, verify=verify,
+    w.write(dict(kind='pin', profile=cfg['profile'], device=device, allowed=cpus, readback=readback, verify=verify,
                  torch_threads=torch.get_num_threads(), mask_sha256=msha, seg_weights_sha256=cfg['seg_weights_sha256']))
-    if not verify['passed']:
+    if device == 'cpu' and not verify['passed']:   # trên GPU, ghim lõi host không quyết định -> chỉ ghi, không dừng
         w.close()
         raise SystemExit('verify ghim FAIL -> dừng (PREREG_M1)')
     data = REPO / 'outputs/datasets/coco_val2017_extended'
@@ -117,7 +125,7 @@ def worker(run_dir, cfg):
     ref0 = timing.reference_ms()
     block = -1
     for model_name in cfg['seg_weights']:
-        net = YOLO(str(REPO / model_name)).model.eval().float()
+        net = YOLO(str(REPO / model_name)).model.eval().float().to(device)
         for ii, image_id in enumerate(ids):
             if ii % cfg['images_per_block'] == 0:
                 if ii > 0 and cfg.get('cooldown_s'):
@@ -125,7 +133,7 @@ def worker(run_dir, cfg):
                 block += 1
                 w.write(dict(kind='reference', block=block, model=model_name, cooldown_s=cfg.get('cooldown_s', 0),
                              **timing.drift(timing.reference_ms(), ref0), wall_utc=time.time()))
-            image = ap_.load_image_canvas(data / 'images' / names[image_id], canvas)
+            image = ap_.load_image_canvas(data / 'images' / names[image_id], canvas).to(device)
             with torch.no_grad():   # preds thật cho phép đo decode+NMS riêng (dựng ngoài vùng đo)
                 raw0 = net(image)
             preds0 = _find_preds(raw0, pred_width).detach()
@@ -143,13 +151,13 @@ def worker(run_dir, cfg):
                     _ = nms(preds)                       # decode+NMS thật, đầu ra bỏ
                     return fn(protos, mc, bx, shape)      # dựng mask trên K tiêm
                 for rep in range(-cfg['warmup'], cfg['repeats']):
-                    tt = timing.timed(full)[0]
-                    tf = timing.timed(lambda im: _fwd(net, im, torch), setup=lambda: (image,))[0]
-                    tn = timing.timed(nms, setup=lambda: (preds0.clone(),))[0]
-                    tm = timing.timed(fn, setup=lambda: (protos, mc, bx, shape))[0]
+                    tt = timing.timed(full, sync=sync)[0]
+                    tf = timing.timed(lambda im: _fwd(net, im, torch), setup=lambda: (image,), sync=sync)[0]
+                    tn = timing.timed(nms, setup=lambda: (preds0.clone(),), sync=sync)[0]
+                    tm = timing.timed(fn, setup=lambda: (protos, mc, bx, shape), sync=sync)[0]
                     if rep < 0:
                         continue
-                    w.write(dict(kind='cell', profile=cfg['profile'], block=block, model=model_name,
+                    w.write(dict(kind='cell', profile=cfg['profile'], device=device, block=block, model=model_name,
                                  image_id=image_id, rep=rep, k=k, retina=retina, copy=g['copy'], n_real_kept=n_real,
                                  total_ns=tt['ns'], forward_ns=tf['ns'], nms_ns=tn['ns'], mask_ns=tm['ns'],
                                  miss=tt['ns'] / 1e6 > cfg['deadline_ms'], wall_utc=tt['wall_utc']))
@@ -192,6 +200,7 @@ def main():
     ap.add_argument('--worker', action='store_true')
     ap.add_argument('--n-images', type=int, default=None)      # M1b: giảm số ảnh
     ap.add_argument('--cooldown-s', type=float, default=None)  # M1b: nghỉ giữa block (giây)
+    ap.add_argument('--device', choices=['cpu', 'cuda'], default=None)  # M2: trục thiết bị
     a = ap.parse_args()
     run_dir = Path(a.run_dir)
     cfg = {**CONFIG, **(SMOKE if a.smoke else {}), 'smoke': a.smoke}
@@ -199,6 +208,8 @@ def main():
         cfg['n_images'] = a.n_images
     if a.cooldown_s is not None:
         cfg['cooldown_s'] = a.cooldown_s
+    if a.device is not None:
+        cfg['device'] = a.device
     cfg['seg_weights_sha256'] = seg_weight_sha(cfg)
     if a.worker:
         worker(run_dir, cfg)
@@ -208,7 +219,8 @@ def main():
     manifest.write(run_dir / 'manifest.json', manifest.build(cfg))
     t0 = time.time()
     extra = (['--smoke'] if a.smoke else []) + (['--n-images', str(a.n_images)] if a.n_images is not None else []) \
-        + (['--cooldown-s', str(a.cooldown_s)] if a.cooldown_s is not None else [])
+        + (['--cooldown-s', str(a.cooldown_s)] if a.cooldown_s is not None else []) \
+        + (['--device', a.device] if a.device is not None else [])
     cmd = [sys.executable, '-X', 'utf8', __file__, '--run-dir', str(run_dir), '--worker'] + extra
     subprocess.run(cmd, check=True)
     print(f'[M1] xong sau {time.time() - t0:.1f}s', flush=True)
