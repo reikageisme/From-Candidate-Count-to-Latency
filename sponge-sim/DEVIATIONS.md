@@ -109,3 +109,16 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
   throttle triệt tiêu trong tỷ số. => KẾT LUẬN K* (retinaFalse 300, retinaTrue 50) VỮNG, nhưng run này KHÔNG dùng làm bảng chính.
 - Xử lý: giữ nguyên run (quy tắc 1). Cần M1b sạch (thêm nghỉ giữa block để hạ nhiệt và/hoặc giảm số ảnh/chia phiên) để qua cổng;
   run này + kiểm độ nhạy làm bằng chứng phụ cho tính vững.
+
+## M1b (tag prereg-m1b-20261104, run results/m1/M1b_P1cpu2_20261104) — CŨNG TRƯỢT cổng, cooldown phản tác dụng, 04/11/2026
+- Đổi so với M1: 30 ảnh, nghỉ 25 s/block. Chạy 48,4 phút. Đã để máy nguội trước.
+- Kết quả cổng: 7/16 điểm tham chiếu bị cờ, **max 182,5%** (tệ hơn M1 42%). MDE total phình: retinaTrue 5,46%, retinaFalse 7,63%
+  (M1: 1,5/1,8%). TRƯỢT tiêu chí ≤2 cờ.
+- Giả thuyết nguyên nhân: các cửa sổ nghỉ 25 s đưa lõi vào trạng thái idle sâu + có thể để Windows chạy tác vụ nền bị hoãn
+  khi máy tải; reference ngay sau nghỉ bắt đúng lúc ramp-up/contention → spike. Tức cooldown dài phản tác dụng trên máy này.
+  (Vẫn tuân quy tắc 9: trợ lý không chạy gì song song.)
+- Dù vậy kết quả CHÍNH vững qua M0/M1/M1b: retinaTrue K*=50, tỷ số toàn trình K=300 ≈ 4,17–4,23 lần (detected dù MDE 5%).
+  Mô hình ngân sách đạt cả 6 ô. Chỉ hiệu ứng retinaFalse (proto-res, ~8–15%) bị chìm vì MDE phình — không tách được ở phiên này.
+- Kết luận vận hành: laptop i5-1335U KHÔNG ổn định cho phiên đo đơn-lõi ~40 phút (drift tái diễn, đã ghi ở quy tắc 9).
+  Bảng chính sạch nên lấy từ môi trường ổn định (GPU/Linux thuê — vốn là trục thiết bị M2) hoặc phiên RẤT ngắn (≤15 ảnh) chạy
+  trước khi throttle; KHÔNG dùng cooldown dài. Giữ nguyên cả hai run (quy tắc 1).

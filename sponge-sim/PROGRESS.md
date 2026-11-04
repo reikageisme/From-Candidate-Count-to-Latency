@@ -549,3 +549,9 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 - Độ nhạy M1 (bỏ 15 block cờ, còn 22 ảnh): K* y hệt — retinaFalse 300, retinaTrue 50 (`results/m1/.../summary_excl.json`).
 - `prereg/PREREG_M1b_clean_rerun.md`: lệnh `--n-images 30 --cooldown-s 25`, tiêu chí ≤2 cờ, checklist để máy nguội 10–15 phút trước.
 - Bước sau: để máy nguội → tag `prereg-m1b-<ngày>` → chạy (~37–45 phút).
+
+### M1b 04/11/2026 — CŨNG trượt cổng (cooldown phản tác dụng). Xem DEVIATIONS.
+- 7/16 cờ, max 182,5%; MDE phình (retinaTrue 5,46%, retinaFalse 7,63%). Nghỉ 25 s/block có thể mời tác vụ nền → spike.
+- Kết quả chính VỮNG qua M0/M1/M1b: retinaTrue K*=50, K=300 ratio 4,23 [3,85;4,70] (detected dù MDE 5%); ngân sách đạt 6/6 ô.
+  retinaFalse chìm vì MDE phình (hiệu ứng ~8–15% < sàn nhiễu phiên này).
+- QUYẾT: ngừng hành hạ laptop cho MDE thấp. Bảng chính sạch → môi trường ổn định (GPU/Linux thuê = trục M2) hoặc phiên ≤15 ảnh KHÔNG cooldown. Chờ người dùng.
