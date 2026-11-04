@@ -97,6 +97,7 @@ def worker(run_dir, cfg):
     protos, coeffs, boxes, msha = make_masks(max(cfg['K']), proto_hw, cfg['mask_dim'], canvas, cfg['coeff_seed'], cfg['box_seed'])
     fns = {r: mask_fn(r) for r in cfg['retinas']}
     nms = lambda preds: non_max_suppression(preds, cfg['conf'], cfg['iou'], nc=cfg['nc'], max_det=cfg['max_det'])
+    pred_width = 4 + cfg['nc'] + cfg['mask_dim']
     w = timing.JsonlWriter(run_dir / f'raw_{cfg["profile"]}.jsonl')
     w.write(dict(kind='pin', profile=cfg['profile'], allowed=cpus, readback=readback, verify=verify,
                  torch_threads=torch.get_num_threads(), mask_sha256=msha, seg_weights_sha256=cfg['seg_weights_sha256']))
@@ -125,7 +126,7 @@ def worker(run_dir, cfg):
             image = ap_.load_image_canvas(data / 'images' / names[image_id], canvas)
             with torch.no_grad():   # preds thật cho phép đo decode+NMS riêng (dựng ngoài vùng đo)
                 raw0 = net(image)
-            preds0 = (raw0[0] if isinstance(raw0, (tuple, list)) else raw0).detach()
+            preds0 = _find_preds(raw0, pred_width).detach()
             n_real = int(len(nms(preds0.clone())[0]))
             cs = [c for c in base_cells if c['model'] == model_name]
             random.Random(cfg['cell_order_seed'] + image_id).shuffle(cs)
@@ -136,7 +137,7 @@ def worker(run_dir, cfg):
                 def full():
                     with torch.no_grad():
                         raw = net(image)
-                    preds = raw[0] if isinstance(raw, (tuple, list)) else raw
+                    preds = _find_preds(raw, pred_width)
                     _ = nms(preds)                       # decode+NMS thật, đầu ra bỏ
                     return fn(protos, mc, bx, shape)      # dựng mask trên K tiêm
                 for rep in range(-cfg['warmup'], cfg['repeats']):
@@ -155,10 +156,31 @@ def worker(run_dir, cfg):
     w.close()
 
 
+def _flat(o):
+    import torch
+    if torch.is_tensor(o):
+        yield o
+    elif isinstance(o, (tuple, list)):
+        for e in o:
+            yield from _flat(e)
+    elif isinstance(o, dict):
+        for e in o.values():
+            yield from _flat(e)
+
+
+def _find_preds(raw, width):
+    """YOLOv8-seg forward trả cấu trúc lồng: raw[0]=(preds[1,W,A], proto[1,32,mh,mw]), raw[1]=dict.
+    Lấy tensor preds [1, W, A] với W = 4 + nc + mask_dim (bền với thay đổi bố cục)."""
+    for t in _flat(raw):
+        if t.dim() == 3 and t.shape[1] == width:
+            return t
+    raise RuntimeError(f'không tìm thấy tensor preds [1,{width},A] trong đầu ra forward')
+
+
 def _fwd(net, image, torch):
     with torch.no_grad():
         raw = net(image)
-    return raw[0] if isinstance(raw, (tuple, list)) else raw
+    return raw
 
 
 def main():

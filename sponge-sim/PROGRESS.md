@@ -530,3 +530,9 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
   - test: kiểm NMS thật trên preds tổng hợp trả det 6+32 cột; builder tất định; selftest K*/ngân sách.
 - Lưu ý ultralytics 8.4.90: non_max_suppression ở `utils.nms`, process_mask ở `utils.ops`.
 - Bước sau: smoke 2 ảnh (có ghi thời gian → tag `prereg-m1-<ngày>` + máy rảnh), rồi full (50 ảnh, ~lâu hơn M0 do NMS thật).
+
+### M1 smoke 04/11/2026 (scratchpad, KHÔNG báo cáo)
+- Sửa: forward seg trả cấu trúc lồng raw[0]=(preds[1,116,8400], proto); thêm `_find_preds` dò tensor preds [1,4+nc+mask_dim,A].
+- Smoke2 sạch (72,5 s, ghim 0,944): NMS thật giữ 2 và 12 det trên 2 ảnh. Phân rã (smoke, không dùng cho bài):
+  NMS ~1 ms (0,1–0,5% total, khớp bài NMS); mask@300 = 28,5 ms (10,7%) retinaFalse, 890 ms (75,6%) retinaTrue.
+- Ước lượng full (50 ảnh, 5 lặp, 2 retina, 4 phép đo/lần): ~50–70 phút (chi phối bởi ô retinaTrue K cao). Có thể giảm còn 30 ảnh.
