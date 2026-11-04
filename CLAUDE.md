@@ -1,6 +1,6 @@
 # Đề tài NCKH: Sponge Patch (nhắm Q1)
 
-Tiêu đề (GVHD duyệt 03/11/2026): "Tấn công cạn kiệt tài nguyên qua NMS có thực sự làm chậm bộ phát hiện? Một nghiên cứu đo lường trên CPU ghim lõi". Tiêu đề trước ("Does the Number of Pre-NMS Candidates Predict Detector Latency? …", tiếng Việt "Số lượng ứng viên trước NMS có dự đoán được độ trễ của bộ phát hiện không? …") không còn dùng; khung mới: tấn công cạn kiệt tài nguyên qua NMS là đối tượng được kiểm tra (xem REFRAME_REPORT.md).
+Tiêu đề (GVHD duyệt 03/11/2026): "Tấn công cạn kiệt tài nguyên qua NMS có thực sự làm chậm bộ phát hiện? Một nghiên cứu đo lường trên CPU ghim lõi". Tiêu đề trước ("Does the Number of Pre-NMS Candidates Predict Detector Latency? …", tiếng Việt "Số lượng ứng viên trước NMS có dự đoán được độ trễ của bộ phát hiện không? …") không còn dùng; khung mới: tấn công cạn kiệt tài nguyên qua NMS là đối tượng được kiểm tra (xem docs/reports/REFRAME_REPORT.md).
 Nhóm: Phạm Tuấn Anh, Mai Quốc Bảo; GVHD và tác giả liên hệ: Đinh Phương Nam (HUTECH). Ngôn ngữ làm việc: tiếng Việt; thuật ngữ kỹ thuật giữ tiếng Anh.
 
 ## Luận điểm đang theo đuổi (hướng A + C)
@@ -26,8 +26,8 @@ Nhóm: Phạm Tuấn Anh, Mai Quốc Bảo; GVHD và tác giả liên hệ: Đin
   - X2 = `outputs/x2_architecture_20261020` (8 detector; Faster R-CNN/RetinaNet/SSDlite đếm `post_module_detections`, tức đã qua NMS nội bộ, KHÔNG dùng để kết luận tải NMS).
   - X5 v2 chỉ là mô hình hàng đợi nhiều server từ thời gian forward, không phải đo core, không có NMS: không dùng làm bằng chứng.
 - Code tái sử dụng được (đã audit): `core/victim_model.py`, `experiments/extended_evaluation.py`, `experiments/extended_validation.py:113` (optimize), `experiments/local_q1_validation.py` (load_image).
-- Bản thảo CHÍNH THỨC (từ 01/11/2026): `paper_en/main.tex` (tiếng Anh). Bản tiếng Việt `BaoCaoKhoaHocAdversarialAttacks_Q1_VI_v2.tex` và các bản cũ (`paper/history/`) chỉ để tham khảo, không đồng bộ song song.
-- Báo cáo review đã có: `REVIEW/01_inventory.md` … `REVIEW/06_*.md`. Đọc 03 và 04 trước khi đụng bản thảo.
+- Bản thảo CHÍNH THỨC (từ 01/11/2026): `paper_en/main.tex` (tiếng Anh). Bản tiếng Việt `paper/vi_v2/BaoCaoKhoaHocAdversarialAttacks_Q1_VI_v2.tex` và các bản cũ (`paper/history/`) chỉ để tham khảo, không đồng bộ song song.
+- Báo cáo review đã có: `docs/REVIEW/01_inventory.md` … `docs/REVIEW/06_*.md`. Đọc 03 và 04 trước khi đụng bản thảo.
 
 ## Kết quả đã xác minh (để không phải tính lại)
 - OLD128: SG-GA − GA tâm = −0,00513, CI95% [−0,01118; 0,00071], p = 0,1504, d_z = −0,498.
