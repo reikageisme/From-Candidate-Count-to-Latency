@@ -521,3 +521,12 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
   kể cả mask proto-res (mặc định). Hướng phân đoạn được xác nhận là đáng theo.
 - CHƯA chứng minh: tấn công có đẩy được K lên ~300 không (M3/PGD); có chuyển sang YOLO26-seg (không NMS) không.
 - Bước sau đề xuất: M1 (đối chứng dương tiêm K vào TOÀN pipeline thật, thêm số hạng mask vào mô hình ngân sách), rồi trục thiết bị (GPU/ARM) và M3 (PGD).
+
+### M1 code 04/11/2026 (chưa tag, chưa chạy)
+- `studies/m1_mask_positive/{run,analyze}.py` + `tests/test_m1_positive.py` (4 pass, KHÔNG cần trọng số).
+  - run: total = forward thật + decode+NMS THẬT (`ultralytics.utils.nms.non_max_suppression`, tự suy nm=32) + dựng mask trên K tiêm.
+    Không tự viết lại decode seg. make_masks/mask_fn copy từ M0.
+  - analyze: M1-P1 K* (total ratio vs baseline, cận dưới CI > 1+MDE); M1-P2 ngân sách R_pred=1+Δt_mask/t_total vs R_meas; M1-P3 liều–đáp ứng.
+  - test: kiểm NMS thật trên preds tổng hợp trả det 6+32 cột; builder tất định; selftest K*/ngân sách.
+- Lưu ý ultralytics 8.4.90: non_max_suppression ở `utils.nms`, process_mask ở `utils.ops`.
+- Bước sau: smoke 2 ảnh (có ghi thời gian → tag `prereg-m1-<ngày>` + máy rảnh), rồi full (50 ảnh, ~lâu hơn M0 do NMS thật).
