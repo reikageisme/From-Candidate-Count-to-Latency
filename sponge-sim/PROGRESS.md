@@ -494,3 +494,12 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 
 ## 03/11/2026 (tối) — Bản Q3 v5 từ dữ liệu hiện có
 - Dừng đo theo người dùng. Bảng patch: N, NMS từ E6 + toàn trình DỰ ĐOÁN; YOLOv5s phân rã công đoạn (stage_decomp.py). Gói paper_Q3_submission_v5. PREREG_E11b sẵn (chưa tag) nếu người dùng tự đo; khi có run đạt tiêu chí, ghi vào E11_ACCEPTED và thay cột dự đoán bằng cột đo.
+
+## M0 — micro-benchmark mask (cổng go/no-go hướng phân đoạn), 04/11/2026
+- PREREG: `sponge-sim/prereg/PREREG_M0_mask_microbench.md` (CHƯA tag). Chỉ cần CPU.
+- Mã: `studies/m0_mask_microbench/run.py` + `analyze.py`; test `tests/test_m0_mask.py` (4 pass, KHÔNG cần trọng số seg).
+  - Đo công đoạn dựng mask theo K∈{0,10,50,100,300} × retina_masks{False,True}, trên YOLOv8n-seg (trục model mở rộng được).
+  - process_mask (proto-res) / process_mask_native (full-res); proto+hệ số+hộp tổng hợp tất định (SHA ghi vào raw).
+  - total = forward thật + mask trên K tiêm (bỏ decode/NMS ~2-4% → mẫu số cận dưới → NO-GO là kết luận bảo thủ).
+  - Quyết định (retina=True): rel_gain=(mask@300−mask@baseline)/total@baseline; GO nếu ≥ max(2·MDE, 5%).
+- CHƯA chạy: thiếu trọng số `yolov8n-seg.pt` (người dùng tự tải — quy tắc 7). Sau khi có: tag `prereg-m0-<ngày>`, smoke 2 ảnh, rồi full (~1 buổi), chạy một mình (quy tắc 9).
