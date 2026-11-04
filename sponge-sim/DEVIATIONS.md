@@ -97,3 +97,15 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 
 ## 03/11/2026 — Tài liệu tham khảo: chỉ giữ tạp chí Q1/Q2 và hội nghị CORE A*/A/B, chuyển sang APA 7 (author-year)
 - Bỏ 9 mục (arXiv, workshop, phần mềm); viết lại các câu dẫn liên quan. 31 mục còn lại sinh bằng paper_vi/tables/make_refs.py. Không đổi số liệu hay kết luận.
+
+## M1 full (tag prereg-m1-20261104, run results/m1/M1_P1cpu2_20261104) — TRƯỢT cổng chất lượng, 04/11/2026
+- Thời điểm: sau khi đo xong (52,1 phút). Đã thấy dữ liệu.
+- Lý do: throttle nhiệt. Tham chiếu ổn định ±2–7% đến block 17 (~36 phút), rồi từ block 18 nhảy +20–42% và ở lì đến hết.
+  15/26 điểm tham chiếu bị cờ (>3%), max 42,5%. Vi phạm tiêu chí PREREG_M1 (≤2/N cờ). pin_end effective tụt 0,983→0,827.
+- Nguyên nhân: 52 phút tải liên tục 1 lõi (các ô retina=True K cao ~0,9 s/mask) làm i5-1335U throttle. KHÔNG do chạy song song
+  (quy tắc 9 đã tuân: chỉ tiến trình đo chạy).
+- Kiểm độ nhạy (phân tích, không đo mới): tỷ số TRONG-ẢNH trên 36 ảnh sạch (block 0–17) ~ y hệt toàn bộ 50 ảnh
+  (vd retinaTrue K300 4,172 vs 4,166; retinaFalse K300 1,153 vs 1,152). Vì baseline và patched đo gần nhau trong cùng block,
+  throttle triệt tiêu trong tỷ số. => KẾT LUẬN K* (retinaFalse 300, retinaTrue 50) VỮNG, nhưng run này KHÔNG dùng làm bảng chính.
+- Xử lý: giữ nguyên run (quy tắc 1). Cần M1b sạch (thêm nghỉ giữa block để hạ nhiệt và/hoặc giảm số ảnh/chia phiên) để qua cổng;
+  run này + kiểm độ nhạy làm bằng chứng phụ cho tính vững.

@@ -536,3 +536,10 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 - Smoke2 sạch (72,5 s, ghim 0,944): NMS thật giữ 2 và 12 det trên 2 ảnh. Phân rã (smoke, không dùng cho bài):
   NMS ~1 ms (0,1–0,5% total, khớp bài NMS); mask@300 = 28,5 ms (10,7%) retinaFalse, 890 ms (75,6%) retinaTrue.
 - Ước lượng full (50 ảnh, 5 lặp, 2 retina, 4 phép đo/lần): ~50–70 phút (chi phối bởi ô retinaTrue K cao). Có thể giảm còn 30 ảnh.
+
+### M1 full 04/11/2026 — K* tìm được NHƯNG run trượt cổng (throttle). Xem DEVIATIONS.
+- VERDICT: K* ≤ max_det cho cả hai chế độ — retinaFalse K*=300 (ratio 1,152 [1,124;1,191]); retinaTrue K*=50 (ratio 1,444 [1,372;1,489]),
+  K=300 ratio 4,166 [4,048;4,250] (`results/m1/M1_P1cpu2_20261104/summary.json`). NMS ~1 ms (0,1–0,5%), như bài cũ.
+- Mô hình ngân sách R≈1+Δt_mask/t_total: đạt ở K thấp, hụt ở cực trị (retinaFalse K300 log_err 0,025>MDE; retinaTrue K300 đạt) — mô hình xấp xỉ.
+- CHẤT LƯỢNG: 15/26 điểm tham chiếu bị cờ, throttle từ block 18 → TRƯỢT tiêu chí PREREG_M1. Số vững qua kiểm độ nhạy nhưng KHÔNG dùng làm bảng chính.
+- Bước sau: M1b sạch (nghỉ giữa block + ~30 ảnh hoặc chia phiên). Chờ người dùng quyết.
