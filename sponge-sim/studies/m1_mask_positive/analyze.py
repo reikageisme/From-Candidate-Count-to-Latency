@@ -66,12 +66,15 @@ def _mde_total(rows, seed=SEED):
     return out
 
 
-def analyze(run_dir):
+def analyze(run_dir, exclude_flagged=False):
     run_dir = Path(run_dir)
     all_rows = list(read_jsonl(next(run_dir.glob('raw_*.jsonl'))))
     rows = [r for r in all_rows if r.get('kind') == 'cell']
     meta = {r['kind']: r for r in all_rows if r.get('kind') in ('pin', 'pin_end')}
     refs = [r for r in all_rows if r.get('kind') == 'reference']
+    flagged_blocks = {r['block'] for r in refs if r.get('flagged')}
+    if exclude_flagged:   # độ nhạy: bỏ cell thuộc block có tham chiếu bị cờ drift
+        rows = [r for r in rows if r['block'] not in flagged_blocks]
     med = _median_cells(rows)
     mde = _mde_total(rows)
     models = sorted({k[0] for k in med})
@@ -82,6 +85,7 @@ def analyze(run_dir):
                baseline_k=baseline_k, mde_total=mde,
                pin={k: dict(effective_cores=meta[k]['verify']['effective_cores'], passed=meta[k]['verify']['passed'])
                     for k in ('pin', 'pin_end') if k in meta},
+               exclude_flagged=exclude_flagged, excluded_blocks=sorted(flagged_blocks, key=str) if exclude_flagged else [],
                drift=dict(points=len(refs), flagged=sum(bool(r.get('flagged')) for r in refs),
                           max_abs=max((abs(r['rel_change']) for r in refs if 'rel_change' in r), default=None)),
                total_ratio={}, k_star={}, budget={}, stage_share={}, stage_ms={})
@@ -174,12 +178,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run-dir')
     ap.add_argument('--out')
+    ap.add_argument('--exclude-flagged', action='store_true')
     ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args()
     if a.selftest:
         raise SystemExit(0 if selftest() else 1)
-    out = analyze(a.run_dir)
-    path = Path(a.out) if a.out else Path(a.run_dir) / 'summary.json'
+    out = analyze(a.run_dir, exclude_flagged=a.exclude_flagged)
+    path = Path(a.out) if a.out else Path(a.run_dir) / ('summary_excl.json' if a.exclude_flagged else 'summary.json')
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
     print(path)
     print('VERDICT:', out['verdict'])

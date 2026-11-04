@@ -29,7 +29,7 @@ CONFIG = dict(
     seg_weights=['yolov8n-seg.pt'],   # thêm 'yolo11n-seg.pt' nếu có trọng số (trục model)
     canvas=640, mask_dim=32, nc=80, conf=0.25, iou=0.45, max_det=300,
     K=[0, 10, 50, 100, 300], baseline_k=10, retinas=[False, True],
-    n_images=50, images_per_block=2,
+    n_images=50, images_per_block=2, cooldown_s=0,   # M1b: nghỉ giữa block hạ nhiệt (ngoài vùng đo), chống throttle
     coeff_seed=6100, box_seed=6101, cell_order_seed=6103,
     warmup=1, repeats=5, baseline_copies=3, deadline_ms=100.0,
 )
@@ -120,8 +120,10 @@ def worker(run_dir, cfg):
         net = YOLO(str(REPO / model_name)).model.eval().float()
         for ii, image_id in enumerate(ids):
             if ii % cfg['images_per_block'] == 0:
+                if ii > 0 and cfg.get('cooldown_s'):
+                    time.sleep(cfg['cooldown_s'])   # hạ nhiệt NGOÀI vùng đo; reference kế tiếp đọc trạng thái đã nguội
                 block += 1
-                w.write(dict(kind='reference', block=block, model=model_name,
+                w.write(dict(kind='reference', block=block, model=model_name, cooldown_s=cfg.get('cooldown_s', 0),
                              **timing.drift(timing.reference_ms(), ref0), wall_utc=time.time()))
             image = ap_.load_image_canvas(data / 'images' / names[image_id], canvas)
             with torch.no_grad():   # preds thật cho phép đo decode+NMS riêng (dựng ngoài vùng đo)
@@ -188,9 +190,15 @@ def main():
     ap.add_argument('--run-dir', required=True)
     ap.add_argument('--smoke', action='store_true')
     ap.add_argument('--worker', action='store_true')
+    ap.add_argument('--n-images', type=int, default=None)      # M1b: giảm số ảnh
+    ap.add_argument('--cooldown-s', type=float, default=None)  # M1b: nghỉ giữa block (giây)
     a = ap.parse_args()
     run_dir = Path(a.run_dir)
     cfg = {**CONFIG, **(SMOKE if a.smoke else {}), 'smoke': a.smoke}
+    if a.n_images is not None:
+        cfg['n_images'] = a.n_images
+    if a.cooldown_s is not None:
+        cfg['cooldown_s'] = a.cooldown_s
     cfg['seg_weights_sha256'] = seg_weight_sha(cfg)
     if a.worker:
         worker(run_dir, cfg)
@@ -199,7 +207,9 @@ def main():
     from sponge_sim import manifest
     manifest.write(run_dir / 'manifest.json', manifest.build(cfg))
     t0 = time.time()
-    cmd = [sys.executable, '-X', 'utf8', __file__, '--run-dir', str(run_dir), '--worker'] + (['--smoke'] if a.smoke else [])
+    extra = (['--smoke'] if a.smoke else []) + (['--n-images', str(a.n_images)] if a.n_images is not None else []) \
+        + (['--cooldown-s', str(a.cooldown_s)] if a.cooldown_s is not None else [])
+    cmd = [sys.executable, '-X', 'utf8', __file__, '--run-dir', str(run_dir), '--worker'] + extra
     subprocess.run(cmd, check=True)
     print(f'[M1] xong sau {time.time() - t0:.1f}s', flush=True)
     print('[M1] DONE', flush=True)

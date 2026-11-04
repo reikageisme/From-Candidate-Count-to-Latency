@@ -543,3 +543,9 @@ Ultralytics time_limit: trong E1 khong o ultra_native nao vuot (trung vi lon nha
 - Mô hình ngân sách R≈1+Δt_mask/t_total: đạt ở K thấp, hụt ở cực trị (retinaFalse K300 log_err 0,025>MDE; retinaTrue K300 đạt) — mô hình xấp xỉ.
 - CHẤT LƯỢNG: 15/26 điểm tham chiếu bị cờ, throttle từ block 18 → TRƯỢT tiêu chí PREREG_M1. Số vững qua kiểm độ nhạy nhưng KHÔNG dùng làm bảng chính.
 - Bước sau: M1b sạch (nghỉ giữa block + ~30 ảnh hoặc chia phiên). Chờ người dùng quyết.
+
+### M1b chuẩn bị 04/11/2026 (chưa tag)
+- Thêm vào `m1_mask_positive/run.py`: `--cooldown-s` (nghỉ giữa block, ngoài vùng đo) và `--n-images`; `analyze.py`: `--exclude-flagged`.
+- Độ nhạy M1 (bỏ 15 block cờ, còn 22 ảnh): K* y hệt — retinaFalse 300, retinaTrue 50 (`results/m1/.../summary_excl.json`).
+- `prereg/PREREG_M1b_clean_rerun.md`: lệnh `--n-images 30 --cooldown-s 25`, tiêu chí ≤2 cờ, checklist để máy nguội 10–15 phút trước.
+- Bước sau: để máy nguội → tag `prereg-m1b-<ngày>` → chạy (~37–45 phút).
