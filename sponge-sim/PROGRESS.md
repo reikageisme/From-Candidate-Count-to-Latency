@@ -578,3 +578,12 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
   hard-fail verify ghim host; GPU box không có profile thì dùng affinity hiện có. Đường CPU mặc định KHÔNG đổi.
 - `analyze.py` ghi `device` vào summary. `prereg/PREREG_M2_device_axis.md`: CPU/GPU/ARM, dùng lại mã M1 chỉ đổi cờ.
 - 9/9 test pass. Máy GPU về: cài torch+cuda+ultralytics, đặt SPONGE_REPO_ROOT, chép dataset+yolov8n-seg.pt, chạy --device cuda.
+
+### M3 code (tấn công PGD đẩy K) chuẩn bị 06/11/2026 (chưa tag, chưa chạy — CẦN GPU)
+- `studies/m3_attack/{run,analyze}.py` + `tests/test_m3_attack.py` (13 test tổng M0/M1/M3 pass, không cần trọng số/GPU).
+- PGD hộp trắng L∞, hàm mục tiêu PROXY khả vi = Σ sigmoid((max_điểm_lớp−τ)/T); K kết luận là số ĐẾM THẬT bằng non_max_suppression.
+  Mỗi eval_every vòng đếm K thật, giữ nhiễu K lớn nhất; tuỳ chọn --save-deltas để đưa nhiễu vào M1/M2 đo toàn trình.
+- `prereg/PREREG_M3_pgd_attack.md`: endpoint K_best vs K_clean, đạt nếu K_best ≥ K*(M1) ở ≥ nửa số ảnh; chuyển giao YOLO26-seg; EOT để sau.
+- CẢNH BÁO: proxy đơn giản (không phân tán IoU) CÓ THỂ chưa đẩy đủ K thật — chỉ biết khi chạy GPU. Nếu không đạt: thử proxy phân tán
+  hoặc ghi kết quả âm (song song GA cũ). Test chỉ xác nhận cơ chế (khả vi, đơn điệu, đếm K), KHÔNG xác nhận hiệu lực.
+- Bộ đã sẵn cho máy GPU: M2 (trục thiết bị, --device cuda) + M3 (tấn công). Chờ máy thuê.
