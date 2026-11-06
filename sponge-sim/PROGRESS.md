@@ -597,3 +597,11 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - **M3 (tấn công PGD THẬT đẩy K):** bus.jpg 6→248, zidane.jpg 3→**300** (chạm trần max_det). Quỹ đạo tăng đều. Proxy đơn giản ĐỦ, không cần phân tán IoU.
 - Ý nghĩa: (1) lỗ hổng mask chuyển sang GPU, (2) tấn công thật đẩy được K tới trần → hiện thực hoá lỗ hổng. NMS vẫn rẻ.
 - CÒN THIẾU cho bài: A/A+MDE trên GPU; M3 trên ≥20–100 ảnh thật (cần dataset lên máy); YOLO26-seg; bảng phòng thủ mAP. Tất cả chạy được trên máy thuê.
+
+### GPU bộ đầy đủ GĐ1 06/11/2026 — M1-GPU chặt (A/A+MDE+K*) + M3 30 ảnh, 2 model. results/m_gpu_full_20261106/
+- GPU ỔN ĐỊNH (khác laptop drift): CI tỷ số rất hẹp. torch 2.11+cu128, RTX 5060 Ti.
+- M1-GPU (full-res mask, K*=50 cả hai model): yolov8n-seg K=300 ratio **2,039** [2,033;2,044] (MDE 0,28%); yolo11n-seg **1,773** [1,765;1,787].
+  Proto-res: K*=300; K=300 ratio 1,049 (v8n) / 1,123 (11n), đều vượt MDE. Forward ~5,4 ms; mask full-res K=300 ~6,5 ms ≈ forward.
+- M3 (PGD, 30 ảnh coco128, 2 model): K_clean trung vị 3 → K_best trung vị **272,5 (v8n) / 300 (11n)**; 100% ảnh đạt ≥100; chạm trần 33%/70%.
+  Proxy đơn giản đủ (không cần phân tán IoU). Có cảnh báo NMS time-limit 2,05 s khi K rất cao (ghi chú: tấn công còn ép cả giới hạn thời gian NMS).
+- GĐ2 (đang chạy): bảng chi phí mAP phòng thủ trên coco128-seg.
