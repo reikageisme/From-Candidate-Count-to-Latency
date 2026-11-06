@@ -55,8 +55,8 @@ if __name__ == '__main__':
         '|---:|---|---|---:|---:|']
     tex = [r'\subsection{Nested cohorts and target-specific attacks on an NMS-free model}',
         r'\label{sec:nested1500}',
-        'We recomputed a nested 1,000/1,500-image COCO-val cohort with five starts per image and four attack paths (30,000 image--start attacks). The prefixes are not independent replications. All paths use 100 PGD steps, $\epsilon=16/255$, $\alpha=2/255$, FP32 unfused evaluation, and the final iterate. A zero start and four image-keyed uniform random starts were fixed prospectively. The two target-specific objectives share the same initial perturbation for each image and start.',
-        r'\begin{table}[ht]\centering\small',
+        r'We recomputed a nested 1,000/1,500-image COCO-val cohort with five starts per image and four attack paths (30,000 image--start attacks). The prefixes are not independent replications. All paths use 100 PGD steps, $\epsilon=16/255$, $\alpha=2/255$, FP32 unfused evaluation, and the final iterate. A zero start and four image-keyed uniform random starts were fixed prospectively. The two target-specific objectives share the same initial perturbation for each image and start.',
+        r'\begin{table*}[t]\centering\small',
         r'\caption{Nested cohort count endpoints. K is averaged over five starts per image before taking the median. Reach is the average image--start fraction; hierarchical 95\% intervals resample images then starts within each sampled image (20,000 draws). Native outputs use score column 4 above 0.25 and no NMS.}',
         r'\label{tab:nested1500}\begin{tabular}{rlrr}\hline',
         r'Images & Objective/evaluation & Median K & Reach $K\geq50$ (\%)\\\hline']
@@ -68,10 +68,10 @@ if __name__ == '__main__':
             lines.append(f'| {n} | {label} | {evaluation} | {s["clean_median_image_mean"]:.2f} → {s["attacked_median_image_mean"]:.2f} | {pct(reach)} [{pct(ci[0])}, {pct(ci[1])}] |')
             short = {'v8':'v8', 'v11':'11', 'y26_many':'26-many', 'y26_native':'26-native'}[task]+'/'+('native26' if variant == 'native26' else 'own')
             tex.append(f'{n} & {short} & {s["attacked_median_image_mean"]:.2f} & {100*reach:.2f} [{100*ci[0]:.2f}, {100*ci[1]:.2f}]'+r'\\')
-    tex += [r'\hline\end{tabular}\end{table}',
+    tex += [r'\hline\end{tabular}\end{table*}',
         'The earlier zero-of-500 transfer result concerns perturbations optimized on YOLOv8 and evaluated on the native one-to-one YOLO26 head. It does not establish immunity to a target-specific attack. Installed-source inspection and a separately registered four-image diagnostic found finite, nonzero input gradients for both target heads; backbone features are detached only in training mode. The larger study distinguishes source transfer, target one-to-many optimization, and native-score optimization while always evaluating native outputs directly.',
-        'The primary count endpoint is the image-level mean across starts, with hierarchical image--start uncertainty. Per-start Wilson intervals use the image count as the denominator. Any-start success is secondary and spends up to 500 gradient steps per image; it is not an equal-cost comparison with one 100-step start. The shared native $K\geq50$ cutoff is a count threshold, not an empirically established latency threshold for YOLO26.',
-        r'\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{segmentation_extension/nested1500_native.pdf}\caption{Native YOLO26 count distributions under both transfer sources and both target-specific objectives. Each image contributes its mean count over five starts.}\label{fig:nested1500}\end{figure}',
+        r'The primary count endpoint is the image-level mean across starts, with hierarchical image--start uncertainty. Per-start Wilson intervals use the image count as the denominator. Any-start success is secondary and spends up to 500 gradient steps per image; it is not an equal-cost comparison with one 100-step start. The shared native $K\geq50$ cutoff is a count threshold, not an empirically established latency threshold for YOLO26.',
+        r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{segmentation_extension/nested1500_native.pdf}\caption{Native YOLO26 count distributions under both transfer sources and both target-specific objectives. Each image contributes its mean count over five starts.}\label{fig:nested1500}\end{figure*}',
         'Every case retains candidate-score vectors, detections, and native outputs. Exact adversarial inputs are retained only for the prospectively selected 64-image audit subset across all objectives and starts; the remaining cases have input hashes and saved-output verification, not full input replay. These count results do not repair the failed timing quality gates and do not establish an end-to-end denial of service.']
     lines += ['', '## Phát hiện cần biết', '',
         '- Kết quả 0/500 trước đó là chuyển nhiễu v8 → YOLO26 native ở ngân sách cụ thể. Thí nghiệm cũ có K lớn trên YOLO26 lại tự tối ưu chính model đích và dùng nhánh one-to-many. Hai câu hỏi khác nhau.',
@@ -97,7 +97,7 @@ if __name__ == '__main__':
         '- Dữ liệu cũ 500 ảnh, kết quả âm và mọi phiên timing trượt cổng được giữ nguyên.']
     with (reports/'NESTED1500_CODEX_20261106.md').open('x', encoding='utf-8') as f: f.write('\n'.join(lines)+'\n')
     extension = a.repo/'paper_en/segmentation_extension'
-    with (extension/'nested1500.tex').open('x', encoding='utf-8') as f: f.write('\n\n'.join(tex)+'\n')
+    with (extension/'nested1500.tex').open('x', encoding='utf-8') as f: f.write('\n'.join(tex)+'\n')
     (extension/'nested1500_native.pdf').write_bytes((reports/'NESTED1500_CODEX_20261106_native.pdf').read_bytes())
     (extension/'nested1500_sources.json').write_text(json.dumps(sources, indent=2))
     print('Generated final nested1500 report, figures and standalone paper subsection')
