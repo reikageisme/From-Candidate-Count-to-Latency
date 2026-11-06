@@ -635,3 +635,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - CẢNH BÁO: độ lớn NMS 126 ms đặc thù cho non_max_suppression của ultralytics ở ~3000 ứng viên (chạm time-limit 2,05 s); nhân NMS nhanh hơn (torchvision) sẽ nhỏ hơn
   -> đúng với kết luận cũ "chi phí NMS phụ thuộc mạnh cách cài đặt". Cần đo thêm với backend NMS khác trước khi chốt con số.
 - HỆ QUẢ KHUNG BÀI: câu chuyện hợp nhất -> NMS-flood + mask dưới cùng mô hình ngân sách, khác nhau theo thiết bị. Mask là phần chuyển giao được sang model không-NMS.
+
+### Codex 06/11/2026 — M4 chuẩn bị chốt cơ chế chọn backend NMS
+- Đã đọc handoff; nhánh harness/step1. Không thay dữ liệu cũ.
+- Đọc mã Ultralytics 8.4.203 trên máy thuê: `use_torchvision = prediction.device.type != "xpu" and "torchvision" in sys.modules`; nếu false gọi TorchNMS.nms. Script diag/decomp không import torchvision, gpu_mechanism có import. Đây là cơ chế chọn backend đã xác nhận từ source; tỷ số thực nghiệm cùng tensor CHƯA đo.
+- PREREG_M4_nms_dispatch.md + studies/m4_nms_dispatch/{run,analyze}.py: 20 ảnh cố định; smoke 2 ảnh; explicit kernel, cùng tiền xử lý; phân rã mask/NMS/forward và total thật; A/A, raw ns, input snapshots, source/weights/config hashes.
+- Test tổng hợp test_m4_analysis.py: 1 pass (ratio và gate thiếu phép lặp). Sẽ commit+tag trước smoke; theo skill sponge-research, full run đợi duyệt sau smoke.
+- Chưa làm CPU đa luồng/COCO val/YOLO26/paper; chưa thay claim 16–20x bằng số mới.
