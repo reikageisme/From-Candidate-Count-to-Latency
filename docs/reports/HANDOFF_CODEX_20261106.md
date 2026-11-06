@@ -1,0 +1,56 @@
+# Bàn giao cho Codex — tiếp tục đề tài Sponge Patch (hướng phân đoạn), 06/11/2026
+
+Đọc `CLAUDE.md` và `sponge-sim/PROGRESS.md` (mục cuối) TRƯỚC. Quy tắc cứng: không bịa số, mọi số trong bài truy được tới raw,
+PREREG + `git tag` TRƯỚC khi đo, giữ nguyên `outputs/**` và mọi run cũ, kết quả âm giữ nguyên, báo cáo theo khuôn 4 mục trong CLAUDE.md.
+Nhánh: `harness/step1`. Commit nhỏ.
+
+## 1. Bối cảnh và trạng thái khoa học
+Đề tài gốc: tấn công cạn kiệt tài nguyên qua NMS có làm chậm bộ phát hiện không. Kết quả cũ (CPU, detection): NMS rẻ, N_τ không
+dự đoán độ trễ (forward chiếm ưu thế). Pivot (theo yêu cầu GVHD): chuyển sang **hậu xử lý mask từng đối tượng** trong model phân đoạn.
+
+**ĐÃ XÁC LẬP (đáng tin, lặp lại được):**
+- M0 (cổng, CPU laptop, tag `prereg-m0-20261104`): mask proto-res K=300 ~8% total; full-res ~78%. GO.
+- M1/M1b (CPU laptop, tag `prereg-m1*`): K*=50 (full-res), K=300 ~4,2×. HAI phiên TRƯỢT cổng chất lượng vì laptop throttle; kết luận
+  vẫn vững qua 3 cách xem. Xem DEVIATIONS. Cần chạy lại trên môi trường ổn định (GPU box hoặc CPU i7 thuê).
+- **GPU (RTX 5060 Ti thuê), `sponge-sim/results/m_gpu_full_20261106/` — ĐÁNG TIN:** M1-GPU chặt (A/A+MDE+K*), CI hẹp: full-res K*=50,
+  K=300 ratio **2,04 (v8n) / 1,77 (11n)**; proto-res K*=300. Mask là chi phí theo-K ổn định (mask_full ~6,5 ms ở K=300 vs ~0,3 ms clean).
+- **Tấn công PGD (M3) đẩy được K tới trần**: 30 ảnh coco128, K_clean~3 → K_best 272–300, 100% ảnh đạt ≥100. Proxy đơn giản
+  `Σ sigmoid((max_class_conf−τ)/T)` là đủ, KHÔNG cần phân tán IoU. Chuyển giao YOLO26-seg (không NMS): K 3–5 → 244–300 (đếm K cần làm đúng cho model không-NMS).
+- Phòng thủ (coco128-seg, chỉ báo): `max_det=50` gần như không mất mAP nhưng chặn K ở 50 → chặn chi phí MASK; `imgsz=320` mất ~8–10% mAP.
+
+**CÒN MỞ / CẢNH BÁO QUAN TRỌNG (xem DEVIATIONS mục 06/11 cuối):**
+- "Toàn trình chậm 16–20×" (gpu_extra/gpu_decomp) là do **bệnh lý chi phí NMS của ultralytics** ở một số cấu hình hộp đối kháng
+  (`non_max_suppression` lúc 0,8 ms lúc 162–175 ms với CÙNG ~3000 ứng viên; `torchvision.ops.batched_nms` chỉ 0,45 ms). **BỎ khỏi claim chính**
+  cho tới khi đo với backend NMS CỐ ĐỊNH (torchvision vs ultralytics vs vòng-lặp thuần) trên NHIỀU ảnh và đặc tả rõ vì sao biến động.
+- Phòng thủ `max_det` chỉ chặn MASK, KHÔNG chặn chi phí NMS (vốn ở ứng viên TRƯỚC NMS). Phòng thủ đúng cho NMS = **chặn ứng viên trước NMS**
+  (top-k / `max_nms` / nâng conf). Chưa đo đầy đủ.
+- Bảng phòng thủ mới chạy coco128 (128 ảnh, chỉ báo) — cần **COCO val đầy đủ**.
+- Các run GPU chạy bằng script tự chứa, CHƯA gắn tag PREREG_M2/M3 chính thức. Khi dùng cho bài phải chạy lại dưới tag + manifest.
+
+## 2. Việc cần làm tiếp (ưu tiên)
+1. **Chốt cơ chế NMS (quan trọng nhất):** vì sao ultralytics NMS biến động 0,8–175 ms trên cùng ~3000 ứng viên? Đo với
+   backend cố định (torchvision), nhiều ảnh, báo phân bố. Tách rõ phần slowdown do MASK (ổn định) vs do NMS (biến động, phụ thuộc cài đặt).
+2. **Trục CPU đa luồng** trên i7-12700K thuê (và chạy lại M1 CPU sạch để thay 2 phiên laptop trượt cổng). So CPU-1lõi (laptop) vs CPU-đa-luồng vs GPU.
+3. **COCO val đầy đủ** cho bảng phòng thủ, thêm phòng thủ chặn-tiền-NMS.
+4. **Đếm K đúng cho YOLO26-seg** (không NMS, đếm detection cuối trực tiếp, không áp NMS).
+5. Hợp thức hoá: viết PREREG_M2 (đã có nháp `sponge-sim/prereg/PREREG_M2_device_axis.md`) + PREREG_M3, tag, chạy lại dưới tag, lấy manifest.
+6. Viết kết quả vào bài (`paper_en/`, hoặc `paper/vi/`). Khung hợp nhất: NMS-flood + mask dưới mô hình ngân sách, khác nhau theo thiết bị;
+   mask là phần chuyển giao sang model không-NMS.
+
+## 3. Truy cập máy thuê (GPU + CPU, Windows 10, i7-12700K + RTX 5060 Ti)
+- Qua **Tailscale** (máy local đã ở tailnet `reikageisme@`). IP máy thuê: **100.73.214.21** (tên `desktop-g35h521`). SSH cổng 22 (OpenSSH for Windows).
+- KHÔNG SSH trực tiếp được bằng OpenSSH-password (không có sshpass); dùng **plink/pscp (PuTTY)** với `-hostkey` + `-batch` + `-pw <MẬT_KHẨU>`.
+  Host keys:
+  `SHA256:ZeFMvvBveGTxNFolnaPryP5EUNNca0C7/KEXEfOMZx0` `SHA256:t1ITZk1pcikRvAHmRxleV0B74g2xJXqFLno4UJnFRw8` `SHA256:1+1AMFVgmePaI8E6BImzsSSgERHd2fhphhoE7JCqCUU`
+  Mật khẩu: NGƯỜI DÙNG cung cấp (máy thuê tạm; đừng commit vào repo).
+- Shell mặc định là cmd.exe; chạy PowerShell bằng `powershell -NoProfile -Command ...`. DataLoader ultralytics trên Windows: dùng `workers=0`
+  và bọc `if __name__=='__main__'` (nếu không sẽ treo do spawn). Tiến trình tách qua SSH bị chết khi phiên đóng → chạy ĐỒNG BỘ hoặc dùng wait-loop trên máy.
+- Môi trường đã cài: Python 3.12 (per-user `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`), **torch 2.11.0+cu128 (CUDA chạy thật)**,
+  torchvision cu128, ultralytics 8.4.203, scipy. Dataset coco128-seg + trọng số yolov8n/11n/26n-seg đã tải ở `C:\sponge`.
+- Scripts GPU đã dùng nằm trong `sponge-sim/results/m_gpu_full_20261106/*.py` (gpu_full, gpu_defense, gpu_extra, gpu_decomp, gpu_mechanism, diag).
+- Khi xong việc máy thuê: tắt sshd / dọn, báo người dùng để họ trả máy (đồng hồ tính tiền).
+
+## 4. Lưu ý đo thời gian
+- GPU: PHẢI `torch.cuda.synchronize()` trước và sau vùng đo (kernel bất đồng bộ). GPU ổn định hơn laptop nhiều (CI hẹp).
+- Dọn tiến trình python cũ trước khi đo (`taskkill /F /IM python.exe`) để tránh chiếm GPU.
+- Mọi phép đo thời gian: chạy một mình (quy tắc 9 CLAUDE.md), không làm việc khác song song.

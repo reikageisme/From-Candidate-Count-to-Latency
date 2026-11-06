@@ -122,3 +122,11 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 - Kết luận vận hành: laptop i5-1335U KHÔNG ổn định cho phiên đo đơn-lõi ~40 phút (drift tái diễn, đã ghi ở quy tắc 9).
   Bảng chính sạch nên lấy từ môi trường ổn định (GPU/Linux thuê — vốn là trục thiết bị M2) hoặc phiên RẤT ngắn (≤15 ảnh) chạy
   trước khi throttle; KHÔNG dùng cooldown dài. Giữ nguyên cả hai run (quy tắc 1).
+
+## GPU 06/11/2026 — SỬA: "16–20×" là biến động NMS của ultralytics, KHÔNG đáng tin làm số chốt
+- Chẩn đoán (diag.py, GPU sạch, N_tau=3625): non_max_suppression của ultralytics trên ảnh tấn công = **162–175 ms lặp lại ổn định**.
+  NHƯNG gpu_mechanism.py gọi HÀM Y HỆT, ~3000 ứng viên, lại ra **0,8 ms**. torchvision.ops.batched_nms cùng ứng viên = **0,45 ms**.
+- Kết luận: chi phí NMS ultralytics trên cấu hình hộp đối kháng **cực kỳ biến động (0,8–175 ms)** và phụ thuộc cài đặt; torchvision nhanh ổn định.
+  => Con số "toàn trình chậm 16–20×" (gpu_extra/gpu_decomp) là do bệnh lý NMS ultralytics ở một số cấu hình, KHÔNG phải tính chất thiết bị. BỎ khỏi claim chính.
+- SỐ ĐÁNG TIN (lặp lại, CI hẹp): **chi phí MASK theo K** — M1-GPU full-res K=300 ~2,0× (tight CI); mask_full ~6,5 ms ở K=300 vs ~0,3 ms clean.
+  Và **tấn công đẩy K tới trần** (3→300). Đây là phần nên dùng cho bài; phần NMS cần đo với backend cố định + nhiều ảnh trước khi kết luận.
