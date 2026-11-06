@@ -62,7 +62,11 @@ def worker(a):
                     seeds=cfg['seeds'],snapshot_policy='all detections/scores; exact adv inputs only locked64 audit IDs'),
         weights={n:sha(root/n) for n in set([model,'yolo26n-seg.pt'])},images=samples,
         torch=torch.__version__,torchvision=torchvision.__version__,startup_gradient_cosines=agreement.cpu().tolist())
-    if (output/'manifest.json').exists():assert json.loads((output/'manifest.json').read_text())==manifest
+    if (output/'manifest.json').exists():
+        previous=json.loads((output/'manifest.json').read_text())
+        assert all(previous[k]==v for k,v in manifest.items() if k!='startup_gradient_cosines')
+        with (output/'resume_checks.jsonl').open('a') as f:
+            f.write(json.dumps(dict(wall_utc=time.time(),startup_gradient_cosines=agreement.cpu().tolist()))+'\n')
     else:(output/'manifest.json').write_text(json.dumps(manifest,indent=2))
     kernel=torchvision.ops.nms;variants=[('baseline',300,30000),('maxdet50',50,30000),('prenms300',300,300),('prenms1000',300,1000)]
     def evaluate_many(pred):
@@ -128,8 +132,9 @@ def worker(a):
             (dest/'record.json').write_text(json.dumps(result,indent=2));(dest/'DONE').write_text('complete\n')
             if offset%100==0 or offset+4>=len(samples):
                 print(f'LARGE_PROGRESS stage={a.stage} task={a.task} seed={seed} images={min(offset+4,len(samples))}/{len(samples)} elapsed={time.monotonic()-t0:.1f}',flush=True)
-        (seed_dir/'DONE').write_text('complete\n')
-    (output/'DONE').write_text('complete\n');print('LARGE_TASK_DONE',a.stage,a.task,flush=True)
+        if not (seed_dir/'DONE').exists():(seed_dir/'DONE').write_text('complete\n')
+    if not (output/'DONE').exists():(output/'DONE').write_text('complete\n')
+    print('LARGE_TASK_DONE',a.stage,a.task,flush=True)
 
 
 if __name__=='__main__':
@@ -146,5 +151,7 @@ if __name__=='__main__':
                      '--provenance',str(a.provenance),'--stage',str(stage),'--task',task]
                 if a.smoke:cmd.append('--smoke')
                 subprocess.run(cmd,check=True)
-            (a.run_dir/f'stage{stage}'/'DONE').write_text('complete\n');print('LARGE_STAGE_DONE',stage,flush=True)
-        (a.run_dir/'DONE').write_text('complete\n');print('LARGE_ALL_DONE',flush=True)
+            if not (a.run_dir/f'stage{stage}'/'DONE').exists():(a.run_dir/f'stage{stage}'/'DONE').write_text('complete\n')
+            print('LARGE_STAGE_DONE',stage,flush=True)
+        if not (a.run_dir/'DONE').exists():(a.run_dir/'DONE').write_text('complete\n')
+        print('LARGE_ALL_DONE',flush=True)

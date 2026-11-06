@@ -59,3 +59,10 @@ model comparisons descriptive,not architecture causality. Preserve negative data
 Smoke first4 prefix1000 images,all tasks/starts; do not adjust scientific settings
 after smoke counts. Then full campaign. Tag prereg-nested1500-five-starts-20261106
 before smoke. Exact cohort and execution hashes committed alongside protocol.
+
+Implementation amendment A after smoke(80 cases),before full: startup gradient
+cosines are floating diagnostics and can change slightly after process restart.
+Resume compares all fixed config/provenance/weights/images,retains original
+manifest,and appends a new resume-QA record instead of requiring diagnostic
+float equality. Completed markers are not overwritten. No cohort,objective,
+seed,budget,engine or analysis endpoint change. New amendment tag before full.
