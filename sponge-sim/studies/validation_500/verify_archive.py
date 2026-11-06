@@ -4,7 +4,7 @@ import hashlib
 import io
 import json
 import zipfile
-from pathlib import Path
+from pathlib import Path,PureWindowsPath
 import numpy as np
 
 
@@ -24,7 +24,8 @@ if __name__=='__main__':
         covered={name:[] for name in mf['config']['models']};native=[];hashes=0;maxdelta=0.
         for r in rows:
             if r['kind'] not in ['snapshot','native_snapshot']:continue
-            content=z.read(prefix+r['file']);assert hashlib.sha256(content).hexdigest()==r['sha256'];hashes+=1
+            archive_name=prefix+PureWindowsPath(r['file']).as_posix()
+            content=z.read(archive_name);assert hashlib.sha256(content).hexdigest()==r['sha256'];hashes+=1
             data=np.load(io.BytesIO(content),allow_pickle=False);names=[str(n) for n in data['image_names']]
             if r['kind']=='snapshot':
                 d=data['delta'];assert d.shape==(len(names),3,640,640) and d.dtype==np.float32 and np.isfinite(d).all()

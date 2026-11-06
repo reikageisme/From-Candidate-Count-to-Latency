@@ -45,11 +45,22 @@ if __name__=='__main__':
       'A. Rà khung bài với dữ liệu lớn hơn → gõ: “Rà bản thảo theo cohort500 mới.”',
       '', '## Đang chờ gì ở tôi',
       'Không cần duyệt thêm cho nghiên cứu mở rộng này. Xem receipt replay/backup cùng run để biết trạng thái tái kiểm số đếm và lưu dữ liệu.']
+    replay_path=run/'replay_receipt.json'
+    verify_path=run.parent/'local_archive_verification.json'
+    if replay_path.exists() and verify_path.exists():
+        replay=json.loads(replay_path.read_text());verify=json.loads(verify_path.read_text())
+        lines += ['', '### Receipt kiểm dữ liệu',
+          f"- Artifact hashes: {replay['artifact_hashes_checked']}; native clean/attacked count checks: {replay['native_counts_verified']}; source-case budget checks: {replay['images_budget_verified']}.",
+          f"- Source count replay: {replay['source_count_replays']} records, {replay['mismatch_count']} mismatch. Không ghi đè raw; không tái tối ưu PGD trong replay.",
+          f"- ZIP local: {verify['n_files']} tệp, SHA256 `{verify['archive_sha256']}`, CRC pass={verify['zip_crc_pass']}. Deltas/native arrays lưu trong `codex_val500_evidence_20261106.zip` cùng thư mục cha của run.",
+          '- Đã sinh phần bổ sung500 và hình trong paper_en/segmentation_extension. Kiểm cấu trúc LaTeX mở rộng inputs không thiếu references/labels hoặc trích dẫn; chưa build PDF toàn bài vì không có TeX engine.',
+          '- Máy thuê không còn tiến trình đo/PGD sau hoàn tất. SSH giữ mở theo yêu cầu tiếp tục của người dùng; nếu không làm tiếp cần trả máy trên dịch vụ để dừng8k/giờ.']
     (out/'VAL500_CODEX_20261106.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     fig,(ax,kernel)=plt.subplots(1,2,figsize=(10,3.8),layout='constrained')
     for model,color in [('yolov8n-seg.pt','tab:blue'),('yolo11n-seg.pt','tab:orange')]:
         values=np.sort([counts[model,i,'attacked','baseline']['k'] for i in images])
-        ax.step(values,np.arange(1,501)/500,where='post',label=model.replace('.pt','')+' attacked',color=color)
+        capped=s['models'][model]['baseline']['reach']['300']['fraction']*100
+        ax.step(values,np.arange(1,501)/500,where='post',label=model.replace('.pt','')+f' attacked (cap: {capped:.1f}%)',color=color)
         values=np.sort([counts[model,i,'clean','baseline']['k'] for i in images])
         ax.step(values,np.arange(1,501)/500,where='post',linestyle='--',color=color,alpha=.6)
     ax.step(np.sort(adv),np.arange(1,501)/500,where='post',label='YOLO26 native transfer',color='tab:green')
@@ -63,4 +74,7 @@ if __name__=='__main__':
     kernel.set(xticks=x,xticklabels=['Baseline','Output cap50','Pre-NMS300','Pre-NMS1000'],ylabel='Median kernel input count',title='Candidate workload, attacked images')
     kernel.tick_params(axis='x',labelsize=8);kernel.legend(fontsize=8,frameon=False);kernel.grid(axis='y',alpha=.2)
     fig.savefig(out/'val500_counts_20261106.pdf');fig.savefig(out/'val500_counts_20261106.png',dpi=180);plt.close(fig)
+    paper=repo/'paper_en/segmentation_extension'
+    for ext in ['pdf','png']:
+        (paper/f'val500_counts.{ext}').write_bytes((out/f'val500_counts_20261106.{ext}').read_bytes())
     print('Generated val500 report and figures')

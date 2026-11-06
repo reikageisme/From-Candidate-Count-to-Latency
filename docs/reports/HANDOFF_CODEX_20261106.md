@@ -1,6 +1,6 @@
 # Bàn giao cho Codex — tiếp tục đề tài Sponge Patch (hướng phân đoạn), 06/11/2026
 
-> **Cập nhật cuối phiên Codex 06/11:** đọc `FULL_SEGMENTATION_CODEX_20261106.md` cùng thư mục trước khi dùng trạng thái bên dưới. Đã chạy M2/M3/COCO đầy đủ và sao lưu; native YOLO26 không tái hiện chuyển giao K cao. CPU4/GPU synthetic đạt cổng, CPU1 và timing tấn công thật trượt drift. SSH máy thuê đã tắt; người dùng cần trả máy trên dịch vụ. Các mục dưới giữ làm hồ sơ bàn giao lịch sử.
+> **Cập nhật mới nhất Codex 06/11:** đọc `VAL500_CODEX_20261106.md`, `STABILITY_CODEX_20261106.md` và cuối `sponge-sim/PROGRESS.md` trước phần lịch sử dưới. Đã hoàn tất500 ảnh COCO val mới ×2 source models, native YOLO26 và các cap; replay8.000 số đếm khớp0 mismatch, backup421files đã kiểm hash/CRC. Các chiến dịch timing mới vẫn không đạt gate và giữ nguyên failures. Paper đã thêm cohort500 riêng. Người dùng vẫn thuê máy; SSH đã bật lại và giữ mở để làm tiếp, không có run đang chạy. Báo cáo FULL_SEGMENTATION_CODEX_20261106.md giữ kết quả giai đoạn trước.
 
 Đọc `CLAUDE.md` và `sponge-sim/PROGRESS.md` (mục cuối) TRƯỚC. Quy tắc cứng: không bịa số, mọi số trong bài truy được tới raw,
 PREREG + `git tag` TRƯỚC khi đo, giữ nguyên `outputs/**` và mọi run cũ, kết quả âm giữ nguyên, báo cáo theo khuôn 4 mục trong CLAUDE.md.

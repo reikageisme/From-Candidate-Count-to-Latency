@@ -43,8 +43,8 @@ if __name__=='__main__':
       '- Không ghi đè các run trước; không nới cổng3%/2flags, không chọn số theo độ lớn hiệu ứng. Giữ nguyên giới hạn timing trong paper.',
       '- Người dùng yêu cầu tăng số ảnh: cohort COCO-val500 đã khóa riêng bằng seed20261106, không giao với20 ảnh COCO128 cũ. Nghiên cứu mở rộng là counts/transfer/caps, không suy latency từ thời gian xử lý PGD.',
       '', '## Việc tiếp theo — chọn 1 trong các cách sau',
-      'A. Hoàn thành và phân tích cohort val500 trên hai model → đang thực hiện theo yêu cầu người dùng.',
+      'A. Xem cohort500 mở rộng trên hai model trong VAL500_CODEX_20261106.md; không trộn nó với các timing failures trong báo cáo này.',
       '', '## Đang chờ gì ở tôi',
-      'Không cần duyệt thêm. Máy thuê còn được dùng cho val500; không chạy thêm absolute-timing campaign khi chưa có thay đổi môi trường cụ thể.']
+      'Không cần duyệt thêm cho diagnostic này. Không chạy thêm absolute-timing campaign khi chưa có thay đổi môi trường cụ thể; trạng thái máy hiện hành nằm ở cuối PROGRESS.md.']
     (out/'STABILITY_CODEX_20261106.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('Wrote honest stability diagnostic and plots')
