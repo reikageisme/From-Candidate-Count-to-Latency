@@ -12,9 +12,11 @@ def expand_inputs(path, stack=()):
         raise ValueError(f'cyclic LaTeX input: {path}')
     source = path.read_text(encoding='utf-8')
     def replace(match):
-        child = path.parent / match.group(1)
+        child = Path(match.group(1))
         if not child.suffix:
             child = child.with_suffix('.tex')
+        # TeX input paths resolve from the build directory, including nested inputs.
+        child = D / child if (D / child).exists() else path.parent / child
         return expand_inputs(child, (*stack, path))
     return re.sub(r'\\input\{([^}]+)\}', replace, source)
 

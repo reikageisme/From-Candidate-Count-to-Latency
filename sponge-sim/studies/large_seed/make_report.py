@@ -18,7 +18,8 @@ def interval(values): return f'[{values[0]:.2f}, {values[1]:.2f}]'
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('folder', type=Path); ap.add_argument('--repo', type=Path, required=True)
-    a = ap.parse_args(); cohort_path = a.repo/'sponge-sim/studies/large_seed/cohort1500.json'
+    a = ap.parse_args(); a.folder = a.folder.resolve(); a.repo = a.repo.resolve()
+    cohort_path = a.repo/'sponge-sim/studies/large_seed/cohort1500.json'
     cohort = json.loads(cohort_path.read_text()); sources = {}
     summaries = {}
     for n in [1000, 1500]:
@@ -30,6 +31,9 @@ if __name__ == '__main__':
     audit_path = a.folder.parent/'audit_replay/receipt.json'
     audit = json.loads(audit_path.read_text()); assert audit['audit_cases'] == 1280
     sources[str(audit_path.relative_to(a.repo)).replace('\\', '/')] = hashlib.sha256(audit_path.read_bytes()).hexdigest()
+    sensitivity_path = a.folder/'bootstrap_sensitivity.json'
+    sensitivity = json.loads(sensitivity_path.read_text())['cohorts']['1500']['y26_many:native26']
+    sources[str(sensitivity_path.relative_to(a.repo)).replace('\\', '/')] = hashlib.sha256(sensitivity_path.read_bytes()).hexdigest()
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4), constrained_layout=True)
     for ax, n in zip(axes, [1000, 1500]):
         clean, attacked, _ = load(a.folder, cohort, [1000] if n == 1000 else [1000, 1500])
@@ -56,7 +60,7 @@ if __name__ == '__main__':
     lines = ['# Nested 1.000/1.500 ảnh, năm khởi tạo — 06/11/2026', '', '## Đã xong', '',
         '- Hoàn tất 30.000 trường hợp: 1.500 ảnh × 5 khởi tạo × 4 hướng tấn công. Mốc 1.000 là tập con của 1.500; đo lại cả 500 ảnh cũ với cấu hình đồng nhất.',
         '- PGD toàn ảnh 100 bước, eps=16/255, alpha=2/255, FP32, không fuse, CUDA Graph batch4. Một khởi tạo bằng 0 và bốn khởi tạo ngẫu nhiên thực sự. Đây chưa phải patch cục bộ hay phép thử camera.',
-        f'- Kiểm tra hash/CRC và saved-output counts đã qua; forward replay trên1.280 auditcases có{audit["count_comparisons"]} so sánh K,{audit["count_mismatches"]} sai khác. Sai khác nếu có vẫn được giữ nguyên trong raw.',
+        f'- Đã kiểm tra hash/CRC và số đếm từ tensor lưu. Chạy lại mô hình trên 1.280 trường hợp audit: {audit["count_comparisons"]:,} so sánh K, {audit["count_mismatches"]} sai khác. Mọi kết quả gốc được giữ nguyên.',
         '- Nguồn số: `sponge-sim/results/large_seed_20261106/export/stage*_records.jsonl`, selectors task/seed/images/clean_variants/attacked_variants/*native_k; tổng hợp `summary1000.json`, `summary1500.json`.', '',
         '| Ảnh | Hướng tối ưu | Đầu ra đánh giá | Trung vị K sạch → nhiễu (trung bình 5 khởi tạo mỗi ảnh) | Tỷ lệ K≥50 trung bình qua khởi tạo [CI95%] |',
         '|---:|---|---|---:|---:|']
@@ -79,6 +83,7 @@ if __name__ == '__main__':
         'The earlier zero-of-500 transfer result concerns perturbations optimized on YOLOv8 and evaluated on the native one-to-one YOLO26 head. It does not establish immunity to a target-specific attack. Installed-source inspection and a separately registered four-image diagnostic found finite, nonzero input gradients for both target heads; backbone features are detached only in training mode. The larger study distinguishes source transfer, target one-to-many optimization, and native-score optimization while always evaluating native outputs directly.',
         r'The primary count endpoint is the image-level mean across starts, with hierarchical image--start uncertainty. Per-start Wilson intervals use the image count as the denominator. Any-start success is secondary and spends up to 500 gradient steps per image; it is not an equal-cost comparison with one 100-step start. The shared native $K\geq50$ cutoff is a count threshold, not an empirically established latency threshold for YOLO26.',
         'Empirical bootstrap intervals can collapse at all-zero or all-one endpoints. Such a boundary interval is not population certainty; per-start Wilson bounds are retained in the evidence report. Inference is conditional on the prospectively fixed mixture of one zero and four random starts.',
+        f'The registered hierarchical percentile interval for the 1,500-image target-many median is {interval(sensitivity["registered_hierarchical_ci95"])}, whereas its point estimate is {sensitivity["point"]:.1f}. We retain this shift rather than correcting the registered interval after seeing outcomes. An exploratory audit reproduces every registered median interval exactly; an image-only sensitivity interval, conditional on the five observed starts, is {interval(sensitivity["conditional_image_only_ci95"])}. It does not replace uncertainty over both images and starts. The nonlinear median interval is therefore treated cautiously; the paired mean-gain and reach endpoints remain separately reported.',
         r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{segmentation_extension/nested1500_native.pdf}\caption{Native YOLO26 count distributions under both transfer sources and both target-specific objectives. Each image contributes its mean count over five starts.}\label{fig:nested1500}\end{figure*}',
         'Every case retains candidate-score vectors, detections, and native outputs. Exact adversarial inputs are retained only for the prospectively selected 64-image audit subset across all objectives and starts; the remaining cases have input hashes and saved-output verification, not full input replay. These count results do not repair the failed timing quality gates and do not establish an end-to-end denial of service.']
     lines += ['', '| Ảnh | Hướng / đầu ra | Tăng K trung bình ghép cặp [CI95%] | Tỷ lệ sạch K≥50 | Tỷ lệ mới vượt50 (thăm dò) |',
@@ -92,7 +97,8 @@ if __name__ == '__main__':
         '- Mã installed chỉ detach đặc trưng backbone khi training; eval có gradient đầu vào ở cả hai nhánh. Diagnostic 4 ảnh giữ vai trò thăm dò, không thay thế 1.500 ảnh.',
         '- Native K≥50 chỉ là mốc đếm chung, chưa phải ngưỡng chậm được đo trên YOLO26. Kết quả timing thất bại vẫn giữ nhãn thất bại; không suy ra DoS từ K.',
         '- Mỗi seed dùng Wilson với n=ảnh. “Có ít nhất một trong năm khởi tạo thành công” tốn tối đa 500 bước, không so ngang ngân sách 100 bước. CI có điều kiện trên hỗn hợp một zero và bốn random starts đã khóa.',
-        '- Bootstrap thực nghiệm có thể cho CI rộng0 ở tỷ lệ toàn0/toàn1; không diễn giải là chắc chắn cho quần thể. Wilson từng seed bên dưới vẫn có độ rộng ở biên.', '',
+        '- Bootstrap thực nghiệm có thể cho khoảng rộng bằng 0 ở tỷ lệ toàn 0/toàn 1; không diễn giải là chắc chắn cho quần thể. Wilson từng seed bên dưới vẫn có độ rộng ở biên.', '',
+        f'- CI trung vị 26-many ở 1.500 ảnh = {interval(sensitivity["registered_hierarchical_ci95"])} không chứa ước lượng điểm {sensitivity["point"]:.1f}; giữ nguyên kết quả đã đăng ký. Kiểm tra thăm dò sau kết quả tái tạo chính xác 12 CI; trung tâm bootstrap lệch {sensitivity["hierarchical_median_shift"]:.1f} K. Image-only CI = {interval(sensitivity["conditional_image_only_ci95"])} chỉ có điều kiện trên năm khởi tạo, không thay thế CI hai tầng. Nguồn: `export/bootstrap_sensitivity.json`.', '',
         '| Hướng | Confidence native hạng50 sạch → nhiễu, trung vị của trung bình 5 starts (thăm dò) |', '|---|---:|']
     for task in TASKS:
         r = summaries[1500]['tasks'][task]['exploratory_native_confidence']
@@ -114,7 +120,8 @@ if __name__ == '__main__':
         '- Ngẫu nhiên/bootstrap: 20.000 lần, RNG20261106; lấy lại ảnh rồi năm khởi tạo trong từng ảnh; cùng chỉ số lấy mẫu cho các endpoint ghép cặp.',
         '- Hash, CRC và coverage: `export/stage{1000,1500}_{receipt,local_verification}.json`. Forward replay riêng: `audit_replay/receipt.json`. Exact input chỉ 64 ảnh đã khóa, không tuyên bố replay toàn bộ 30.000 case.',
         '- Archive giữ mọi attempt, chọn attempt hoàn tất đầu tiên theo quy tắc trước chạy; không chọn theo hiệu ứng.',
-        '- Hình minh họa `NESTED1500_CODEX_20261106_examples.png` lấy các vị trí0/21/42/63 trong64audit IDs theo thứ tựcohort,seed0,đủ4hướng;không chọn ảnh theo kết quả. Selector/hashes ở file `_examples_sources.json`.',
+        '- Hình `NESTED1500_CODEX_20261106_examples.png` dùng vị trí 0/21/42/63 trong 64 audit IDs theo thứ tự cohort, seed 0 và đủ bốn hướng; không chọn ảnh theo kết quả. Selector/hash ở file `_examples_sources.json`.',
+        '- Đã bổ sung `paper_en/segmentation_extension/nested1500.tex`; kiểm cấu trúc LaTeX, trích dẫn và nhãn qua. Chưa biên dịch PDF toàn bài vì máy local thiếu TeX. Main.tex có thay đổi của người dùng từ trước, không được commit toàn bộ.',
         '- Dữ liệu cũ 500 ảnh, kết quả âm và mọi phiên timing trượt cổng được giữ nguyên.']
     with (reports/'NESTED1500_CODEX_20261106.md').open('x', encoding='utf-8') as f: f.write('\n'.join(lines)+'\n')
     extension = a.repo/'paper_en/segmentation_extension'
