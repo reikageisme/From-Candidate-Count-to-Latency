@@ -114,6 +114,7 @@ if __name__ == '__main__':
         '- Ngẫu nhiên/bootstrap: 20.000 lần, RNG20261106; lấy lại ảnh rồi năm khởi tạo trong từng ảnh; cùng chỉ số lấy mẫu cho các endpoint ghép cặp.',
         '- Hash, CRC và coverage: `export/stage{1000,1500}_{receipt,local_verification}.json`. Forward replay riêng: `audit_replay/receipt.json`. Exact input chỉ 64 ảnh đã khóa, không tuyên bố replay toàn bộ 30.000 case.',
         '- Archive giữ mọi attempt, chọn attempt hoàn tất đầu tiên theo quy tắc trước chạy; không chọn theo hiệu ứng.',
+        '- Hình minh họa `NESTED1500_CODEX_20261106_examples.png` lấy các vị trí0/21/42/63 trong64audit IDs theo thứ tựcohort,seed0,đủ4hướng;không chọn ảnh theo kết quả. Selector/hashes ở file `_examples_sources.json`.',
         '- Dữ liệu cũ 500 ảnh, kết quả âm và mọi phiên timing trượt cổng được giữ nguyên.']
     with (reports/'NESTED1500_CODEX_20261106.md').open('x', encoding='utf-8') as f: f.write('\n'.join(lines)+'\n')
     extension = a.repo/'paper_en/segmentation_extension'
