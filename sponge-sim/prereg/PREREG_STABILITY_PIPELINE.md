@@ -50,3 +50,11 @@ host-visible full latency is not renamed device kernel time to improve a gate.
 
 Pending: populate exact calibration selection SHA, affinity, source hashes and
 full tag before starting this confirmation.
+
+## Exact lock before full timing — 06/11/2026
+- Calibration tag prereg-stability-calibration-20261106; selected profile all.
+- Selection SHA256: 5750c9c16cb97edfe0d7cc2f852d3a2db036e453fca914587e9fe7b9199c7761
+- Host affinity: logical CPUs [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]. No physical/P/E identity claim.
+- Selection used clean controls only: all flags1/MDE0.3605%; one flags3; four flags3. All calibration raw retained.
+- Full tag: prereg-stability-full-20261106. Smoke first2 then exactly three full20 sessions under this same lock, seeds20261106+100000*session+100*image_index.
+- Full runner studies/stability_pipeline/run.py; no full latency observations seen at locking time.
