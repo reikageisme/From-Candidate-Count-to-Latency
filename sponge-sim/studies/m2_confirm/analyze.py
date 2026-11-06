@@ -20,7 +20,7 @@ def analyze(run, exclude_flagged=False):
             cells[r['image'],r['k'],r['retina']].append(r)
             if r['k']==0: copies[r['image'],r['retina'],r['copy']].append(r['total_ns'])
     meds={k:{s:float(np.median([r[s] for r in rs])) for s in ('total_ns','mask_ns')} for k,rs in cells.items()}
-    complete=(rows[-1]['kind']=='done' and all(len(cells[i,k,r])==cfg['repeats']*(2 if k==0 else 1)
+    complete=(rows[-1]['kind']=='done' and len(refs)==cfg['n_images']+2 and all(len(cells[i,k,r])==cfg['repeats']*(2 if k==0 else 1)
               for i in images for k in cfg['K'] for r in cfg['retinas']))
     out=dict(config=cfg,complete=complete,n_images=len(images),exclude_flagged=exclude_flagged,
              raw_sha256=hashlib.sha256((run/'raw.jsonl').read_bytes()).hexdigest(),mde={},ratios={},budget={},k_star={})

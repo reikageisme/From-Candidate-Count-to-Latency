@@ -649,3 +649,13 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Đã ghi DEVIATIONS và báo cáo docs/reports/M4_NMS_DISPATCH_SMOKE_20261106.md; không sửa paper_en hay raw cũ.
 - FULL CHƯA CHẠY: theo skill sponge-research §1.4 dừng chờ duyệt sau smoke. 20 ảnh/15 lặp đã định trước ở PREREG; remote C:/sponge/m4_run.py + m4_provenance.json sẵn; run-dir full mới C:/sponge/m4_full_20261106. Ước tính vài phút, ~190 MiB snapshots.
 - CPU đa luồng/M1 sạch, COCO val+pre-NMS cap, YOLO26 đếm detection cuối, M2/M3 prospective và paper còn chờ. Máy thuê vẫn tính tiền; nếu dừng tại đây cần người dùng trả máy. SSH command đã kết thúc, không có run đang chạy.
+
+### CHỐT phiên Codex 06/11/2026 — full runs xong, máy thuê đã kết thúc sử dụng
+- Báo cáo hiện hành: docs/reports/FULL_SEGMENTATION_CODEX_20261106.md (nguồn raw và giới hạn chi tiết); handoff đã gắn banner cập nhật.
+- PASS: M2 CPU4 và GPU synthetic; full-res K*=50, K300/K10=3,9505 và1,9256. FAIL: CPU1(10 drift), M4(4), M4B(3). Không dùng fail làm bảng timing chính, không loop đến pass.
+- M3 prospective full20: YOLOv8n-seg finalK median270,20/20≥100; cùng nhiễu trên YOLO26 native end2end=True median3,0/20≥50. Kết quả âm sửa claim transfer cũ. Chưa tấn công trực tiếp YOLO26.
+- COCO val đầy đủ8 tổ hợp×5000: segmAP baseline30,23/31,88%; preNMS300 mất0,22/0,25 điểm%; output50 mất0,38/0,40 điểm%. Raw metric inputs replay8/8 khớp0. Candidate cap probe20ảnh xác nhận outputcap không chặn số vàoNMS.
+- Bản thảo: paper_en/segmentation_extension/{extension.tex,make_extension.py,sources.json,mask_dose_response.pdf,png}; tích hợp appendix vào main.tex, giữ main.tex unstaged vì đã dirty từ trước. Chưa TeX engine nên chưa build PDF; structural check expanded inputs pass, tests2 pass.
+- Backup cục bộ đủ: sponge-sim/results/confirmation_20261106/codex_evidence_20261106.zip,183files,261796399bytes,SHA256128ac014a6f7e41fa27c9acc3a6569cf01d3f908c268047ad5eef30e081b4fd6. Receipt hash/CRC/input/weights; metadata extract _provenance/codex_gpu_20261106. Tensor và weights nằm trong ZIP.
+- Không còn Python đo đạc theo final readback. Đã Stop-Service sshd, tool xác nhận Status=Stopped. Người dùng cần TRẢ MÁY trên dịch vụ để dừng8k/giờ; Codex không tự trả hay tắt máy. Không có phép đo chạy dở cần theo dõi.
+- Việc còn nếu tiếp: review hợp nhất bài+biên dịch PDF; chưa có phiên timing tấn công thật đủ sạch, chưa native-target-specific attack, chưa print-camera/ARM. Không dùng thêm máy thuê chỉ để tìm phiên pass.
