@@ -78,6 +78,7 @@ if __name__ == '__main__':
     tex += [r'\hline\end{tabular}\end{table*}',
         'The earlier zero-of-500 transfer result concerns perturbations optimized on YOLOv8 and evaluated on the native one-to-one YOLO26 head. It does not establish immunity to a target-specific attack. Installed-source inspection and a separately registered four-image diagnostic found finite, nonzero input gradients for both target heads; backbone features are detached only in training mode. The larger study distinguishes source transfer, target one-to-many optimization, and native-score optimization while always evaluating native outputs directly.',
         r'The primary count endpoint is the image-level mean across starts, with hierarchical image--start uncertainty. Per-start Wilson intervals use the image count as the denominator. Any-start success is secondary and spends up to 500 gradient steps per image; it is not an equal-cost comparison with one 100-step start. The shared native $K\geq50$ cutoff is a count threshold, not an empirically established latency threshold for YOLO26.',
+        'Empirical bootstrap intervals can collapse at all-zero or all-one endpoints. Such a boundary interval is not population certainty; per-start Wilson bounds are retained in the evidence report. Inference is conditional on the prospectively fixed mixture of one zero and four random starts.',
         r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{segmentation_extension/nested1500_native.pdf}\caption{Native YOLO26 count distributions under both transfer sources and both target-specific objectives. Each image contributes its mean count over five starts.}\label{fig:nested1500}\end{figure*}',
         'Every case retains candidate-score vectors, detections, and native outputs. Exact adversarial inputs are retained only for the prospectively selected 64-image audit subset across all objectives and starts; the remaining cases have input hashes and saved-output verification, not full input replay. These count results do not repair the failed timing quality gates and do not establish an end-to-end denial of service.']
     lines += ['', '| Ảnh | Hướng / đầu ra | Tăng K trung bình ghép cặp [CI95%] | Tỷ lệ sạch K≥50 | Tỷ lệ mới vượt50 (thăm dò) |',
@@ -90,7 +91,13 @@ if __name__ == '__main__':
         '- Kết quả 0/500 trước đó là chuyển nhiễu v8 → YOLO26 native ở ngân sách cụ thể. Thí nghiệm cũ có K lớn trên YOLO26 lại tự tối ưu chính model đích và dùng nhánh one-to-many. Hai câu hỏi khác nhau.',
         '- Mã installed chỉ detach đặc trưng backbone khi training; eval có gradient đầu vào ở cả hai nhánh. Diagnostic 4 ảnh giữ vai trò thăm dò, không thay thế 1.500 ảnh.',
         '- Native K≥50 chỉ là mốc đếm chung, chưa phải ngưỡng chậm được đo trên YOLO26. Kết quả timing thất bại vẫn giữ nhãn thất bại; không suy ra DoS từ K.',
-        '- Mỗi seed dùng Wilson với n=ảnh. “Có ít nhất một trong năm khởi tạo thành công” tốn tối đa 500 bước, không so ngang ngân sách 100 bước. CI có điều kiện trên hỗn hợp một zero và bốn random starts đã khóa.', '',
+        '- Mỗi seed dùng Wilson với n=ảnh. “Có ít nhất một trong năm khởi tạo thành công” tốn tối đa 500 bước, không so ngang ngân sách 100 bước. CI có điều kiện trên hỗn hợp một zero và bốn random starts đã khóa.',
+        '- Bootstrap thực nghiệm có thể cho CI rộng0 ở tỷ lệ toàn0/toàn1; không diễn giải là chắc chắn cho quần thể. Wilson từng seed bên dưới vẫn có độ rộng ở biên.', '',
+        '| Hướng | Confidence native hạng50 sạch → nhiễu, trung vị của trung bình 5 starts (thăm dò) |', '|---|---:|']
+    for task in TASKS:
+        r = summaries[1500]['tasks'][task]['exploratory_native_confidence']
+        lines.append(f'| {LABELS[task]} | {r["clean_median_image_mean_ranks_1_50_100_300"][1]:.6f} → {r["attacked_median_image_mean_ranks_1_50_100_300"][1]:.6f} |')
+    lines += ['',
         '| Hướng | Seed | Native K≥50 / 1.500 | Wilson95% |', '|---|---:|---:|---:|']
     for task in TASKS:
         s = summaries[1500]['tasks'][task]['native26']
