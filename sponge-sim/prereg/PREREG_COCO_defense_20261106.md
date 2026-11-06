@@ -41,3 +41,9 @@ completed but rented Python CA store rejected GitHub certificate. Fetch SAME
 official label URL with local Windows curl (TLS verified), transfer archive via
 pscp, record hash. Setup resumes only verified ZIPs and byte-compares existing
 extracted files, never overwrites differing evidence. Network reads timeout60s.
+
+Implementation amendment C: first smoke baseline16 completed metric calculation
+but bookkeeping failed because model.val does not expose model.validator in this
+version. Capture the constructed RawValidator instance directly to read seen and
+save_dir. One baseline smoke result seen; no full or defense results seen. Keep
+failed smoke directory, rerun in smoke_v2, unchanged metric/caps/data.

@@ -77,7 +77,11 @@ def evaluate(run,smoke):
     for model_name in manifest['config']['models']:
         for name,maxdet,cap in configs:
             outdir=run/f'{model_name}_{name}'
+            holder=[]
             class RawValidator(SegmentationValidator):
+                def __init__(self,*args,**kwargs):
+                    super().__init__(*args,**kwargs)
+                    holder.append(self)
                 def get_stats(self):
                     # Preserve detection-level metric inputs before metrics.process clears them.
                     raw={k:np.concatenate(v,axis=0) if len(v) else np.array([]) for k,v in self.metrics.stats.items()}
@@ -90,9 +94,10 @@ def evaluate(run,smoke):
                 result=model.val(validator=RawValidator,data=dataset,imgsz=640,batch=8,device=0,workers=0,
                                  conf=.001,iou=.7,max_det=maxdet,plots=False,save_json=False,save_txt=False,
                                  project=str(run),name=outdir.name,exist_ok=False,verbose=False)
-                assert model.validator.seen==(16 if smoke else 5000),model.validator.seen
-                record=dict(model=model_name,variant=name,max_det=maxdet,max_nms=cap,seen=model.validator.seen,
-                            results=result.results_dict,metric_inputs_sha256=sha(model.validator.save_dir/'metric_inputs.npz'))
+                validator=holder[-1]
+                assert validator.seen==(16 if smoke else 5000),validator.seen
+                record=dict(model=model_name,variant=name,max_det=maxdet,max_nms=cap,seen=validator.seen,
+                            results=result.results_dict,metric_inputs_sha256=sha(validator.save_dir/'metric_inputs.npz'))
                 with (run/'results.jsonl').open('a') as f: f.write(json.dumps(record)+'\n')
                 print('COCO_VARIANT_DONE',model_name,name,record['results'],flush=True)
             finally: nms.non_max_suppression=original
