@@ -659,3 +659,11 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Backup cục bộ đủ: sponge-sim/results/confirmation_20261106/codex_evidence_20261106.zip,183files,261796399bytes,SHA256128ac014a6f7e41fa27c9acc3a6569cf01d3f908c268047ad5eef30e081b4fd6. Receipt hash/CRC/input/weights; metadata extract _provenance/codex_gpu_20261106. Tensor và weights nằm trong ZIP.
 - Không còn Python đo đạc theo final readback. Đã Stop-Service sshd, tool xác nhận Status=Stopped. Người dùng cần TRẢ MÁY trên dịch vụ để dừng8k/giờ; Codex không tự trả hay tắt máy. Không có phép đo chạy dở cần theo dõi.
 - Việc còn nếu tiếp: review hợp nhất bài+biên dịch PDF; chưa có phiên timing tấn công thật đủ sạch, chưa native-target-specific attack, chưa print-camera/ARM. Không dùng thêm máy thuê chỉ để tìm phiên pass.
+
+### 06/11/2026 — tiếp tục tối ưu độ ổn định theo yêu cầu người dùng; đang chờ mở lại SSH
+- Người dùng giữ máy thuê và cho tiếp tục tối ưu. Mục tiêu là ổn định/độ tin cậy, không tăng hiệu ứng bằng chọn lọc dữ liệu.
+- SSH đã Stop-Service cuối phiên trước. Hai lần kết nối lại hiện timeout; đã gửi câu hỏi async yêu cầu người dùng chạy Start-Service sshd trên PowerShell Administrator máy thuê. Không có phép đo mới đang chạy.
+- Đã commit f89a81f và tag prereg-stability-calibration-20261106: 1 campaign chỉ ảnh sạch ID9, ba host affinities all/CPU2/CPU2–5,20 block31 A/A,31 reference, CUDA-event diagnostic riêng. Không đổi power/turbo/cài gói. Chọn profile bằng flags và MDE controls-only, không đọc attacked inputs.
+- Giao thức full draft PREREG_STABILITY_PIPELINE.md + runner/analyzer đã chuẩn bị: khóa SHA selection trước tag full, buffered raw ngoài vùng đo, paired balanced Latin16 lặp, warmup200,31 reference, ba phiên full20 cùng input M3 khóa. Đăng ký all3 phải đạt cổng mới gọi stable, không chọn phiên đẹp và không chạy lặp tới khi pass.
+- Tests selection/order/pooling:3 passed. Chưa upload hoặc đo vì chưa kết nối SSH. Sau khi bật: kiểm key+host cũ, upload cal source/provenance, chạy campaign một mình; analyze chọn profile. Nếu không profile eligible thì dừng báo thất bại; nếu có thì commit selection+tag full trước smoke/full3 phiên.
+- Không sửa số liệu/bảng kết quả hiện có trong paper_en. Bản full trước và backup183files giữ nguyên.

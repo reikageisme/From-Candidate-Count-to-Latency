@@ -43,6 +43,8 @@ def analyze(root):
             and all(summary['mde'][arm]['mde_frac'] is not None and summary['mde'][arm]['mde_frac']<=.01
                     for arm in ('clean','attacked')))
         sessions.append(summary)
+        if not summary['complete']:
+            continue
         clean=summary['stages']['clean|total_tv_True']['image_medians_ms']
         attacked=summary['stages']['attacked|total_tv_True']['image_medians_ms']
         matrix.append(np.log(np.asarray(attacked)/np.asarray(clean)))
