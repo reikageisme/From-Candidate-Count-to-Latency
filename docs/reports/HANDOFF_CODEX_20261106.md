@@ -1,6 +1,8 @@
 # Bàn giao cho Codex — tiếp tục đề tài Sponge Patch (hướng phân đoạn), 06/11/2026
 
-> **Cập nhật mới nhất Codex 06/11:** đọc `VAL500_CODEX_20261106.md`, `STABILITY_CODEX_20261106.md` và cuối `sponge-sim/PROGRESS.md` trước phần lịch sử dưới. Đã hoàn tất500 ảnh COCO val mới ×2 source models, native YOLO26 và các cap; replay8.000 số đếm khớp0 mismatch, backup421files đã kiểm hash/CRC. Các chiến dịch timing mới vẫn không đạt gate và giữ nguyên failures. Paper đã thêm cohort500 riêng. Người dùng vẫn thuê máy; SSH đã bật lại và giữ mở để làm tiếp, không có run đang chạy. Báo cáo FULL_SEGMENTATION_CODEX_20261106.md giữ kết quả giai đoạn trước.
+> **Cập nhật hiện hành Codex 06/11 — ĐANG CHẠY:** người dùng xác nhận còn5–6 giờ và yêu cầu1.000/1.500 ảnh,nhiều seed,giải thíchYOLO26. Full `C:/sponge/nested1500_full_20261106` đang chạy đồng bộ qua unified exec session49308; không khởi động worker thứhai cùngroot. Protocol `PREREG_NESTED1500_SEEDS_20261106.md`, tag full `prereg-nested1500-resume-amendment-a-20261106` (e3222a2). 1.500×5starts×4tasks=30.000cases,stage1000 trước rồi added500. Đọc CUỐI `sponge-sim/PROGRESS.md` để tiếp tục. SSH giữmở,không tựStop-Service. Bộ export/analyze/audit/backup ở `sponge-sim/studies/large_seed/`; phải theo dõi đếnDONE,backup,phân tích,paper rồi mới kết thúc. Diagnostic4ảnh đã tách transfer với tự tối ưu26;chưa có kết quảfull1500.
+>
+> **Giai đoạn đã hoàn tất:** `VAL500_CODEX_20261106.md`, `STABILITY_CODEX_20261106.md`:500 ảnh×2source,replay8.000counts khớp0mismatch,backup421fileshash/CRC. Timing mới vẫnFAILgiữ nguyên. `FULL_SEGMENTATION_CODEX_20261106.md` giữ kết quảtrước. Phần bên dưới là lịch sử,bị thay thế bởi các cập nhật hiện hành ở đây vàPROGRESS.
 
 Đọc `CLAUDE.md` và `sponge-sim/PROGRESS.md` (mục cuối) TRƯỚC. Quy tắc cứng: không bịa số, mọi số trong bài truy được tới raw,
 PREREG + `git tag` TRƯỚC khi đo, giữ nguyên `outputs/**` và mọi run cũ, kết quả âm giữ nguyên, báo cáo theo khuôn 4 mục trong CLAUDE.md.

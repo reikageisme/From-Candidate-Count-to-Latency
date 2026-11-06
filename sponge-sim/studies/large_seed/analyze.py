@@ -31,16 +31,21 @@ def descriptive(clean, attacked):
                mean_paired_gain=float((attacked-clean).mean()),
                median_image_mean_gain=float(np.median((attacked-clean).mean(1))),
                mean_start_reach50=float((attacked >= 50).mean()),
+               exploratory_clean_mean_start_reach50=float((clean >= 50).mean()),
+               exploratory_new_crossing50_fraction=float(((attacked >= 50) & (clean < 50)).mean()),
                per_start={}, any_start={}, mean_start_reach={})
     for j, seed in enumerate(SEEDS):
         a = attacked[:, j]; c = clean[:, j]
         out['per_start'][str(seed)] = dict(clean_median=float(np.median(c)), attacked_median=float(np.median(a)),
             median_gain=float(np.median(a-c)), mean_gain=float((a-c).mean()),
             attacked_quantiles=np.quantile(a, [0, .05, .25, .5, .75, .95, 1]).tolist(),
+            exploratory_clean_reach50=wilson(c >= 50),
+            exploratory_new_crossing50=wilson((a >= 50) & (c < 50)),
             reach={str(k): wilson(a >= k) for k in [50, 100, 300]})
     for k in [50, 100, 300]:
         out['any_start'][str(k)] = wilson((attacked >= k).any(1))
         out['mean_start_reach'][str(k)] = float((attacked >= k).mean())
+    out['exploratory_any_start_new_crossing50'] = wilson(((attacked >= 50) & (clean < 50)).any(1))
     return out
 
 
