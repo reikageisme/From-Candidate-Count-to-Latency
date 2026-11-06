@@ -605,3 +605,12 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - M3 (PGD, 30 ảnh coco128, 2 model): K_clean trung vị 3 → K_best trung vị **272,5 (v8n) / 300 (11n)**; 100% ảnh đạt ≥100; chạm trần 33%/70%.
   Proxy đơn giản đủ (không cần phân tán IoU). Có cảnh báo NMS time-limit 2,05 s khi K rất cao (ghi chú: tấn công còn ép cả giới hạn thời gian NMS).
 - GĐ2 (đang chạy): bảng chi phí mAP phòng thủ trên coco128-seg.
+
+### GPU bộ đầy đủ GĐ2 06/11/2026 — bảng chi phí phòng thủ (mAP, coco128-seg). results/m_gpu_full_20261106/gpu_defense.json
+- (seg mAP@50-95, v8n / 11n): baseline 0,3639 / 0,3990.
+- **max_det=50: 0,3599 / 0,3944 — gần như KHÔNG mất mAP** (ảnh sạch hiếm khi >50 vật), nhưng chặn K ở 50 → vô hiệu tấn công (cần K→300). Phòng thủ khuyến nghị.
+- max_det=10: 0,3296 / 0,3694 (mất ~3% abs, quá chặt với ảnh đông vật).
+- retina_masks=True: y hệt baseline (0,3639 / 0,3990) → mask full-res KHÔNG tăng mAP@50-95 ở đây mà chỉ tốn thời gian → thêm lý do dùng proto-res.
+- imgsz=320: 0,2844 / 0,3017 (mất ~8–10% abs) — phòng thủ đắt.
+- LƯU Ý: coco128 (128 ảnh) là CHỈ BÁO; bài cần chạy lại trên COCO val đầy đủ. workers=0 + guard __main__ (Windows).
+- CÒN MỞ: chuyển giao YOLO26-seg (không NMS) — mới chạy v8n/11n (đều có NMS). Cần kiểm YOLO26-seg có trong ultralytics không.
