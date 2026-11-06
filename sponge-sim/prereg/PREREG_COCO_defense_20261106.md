@@ -35,3 +35,9 @@ No timing claims from validator-reported speeds; this is accuracy evaluation.
 Implementation amendment A before dataset download/any accuracy result:
 PyYAML is absent; use installed Ultralytics YAML.load/save rather than install
 new packages. No dataset, metric, cap or threshold changes.
+
+Implementation amendment B before any accuracy result: official images download
+completed but rented Python CA store rejected GitHub certificate. Fetch SAME
+official label URL with local Windows curl (TLS verified), transfer archive via
+pscp, record hash. Setup resumes only verified ZIPs and byte-compares existing
+extracted files, never overwrites differing evidence. Network reads timeout60s.

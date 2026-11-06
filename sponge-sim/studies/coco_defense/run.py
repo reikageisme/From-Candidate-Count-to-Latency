@@ -18,12 +18,14 @@ def sha(p):
 def setup():
     from ultralytics.utils import ASSETS_URL, YAML
     import ultralytics
-    root=Path('C:/sponge/coco_val_confirm'); root.mkdir(exist_ok=False)
+    root=Path('C:/sponge/coco_val_confirm'); root.mkdir(exist_ok=True)
     urls=dict(images='http://images.cocodataset.org/zips/val2017.zip',labels=ASSETS_URL+'/coco2017labels-segments.zip')
     downloads={}
     for key,url in urls.items():
         path=root/f'{key}.zip'; print('DOWNLOAD',url,flush=True)
-        urllib.request.urlretrieve(url,path)
+        if not zipfile.is_zipfile(path):
+            with urllib.request.urlopen(url,timeout=60) as src, path.open('xb') as dst:
+                while chunk:=src.read(1<<20): dst.write(chunk)
         downloads[key]=dict(url=url,sha256=sha(path),bytes=path.stat().st_size)
         with zipfile.ZipFile(path) as z:
             bad=z.testzip(); assert bad is None,bad
@@ -35,7 +37,11 @@ def setup():
                     dest=root/'labels/val2017'/Path(name).name
                 else: continue
                 dest.parent.mkdir(parents=True,exist_ok=True)
-                with dest.open('xb') as f: f.write(z.read(name))
+                content=z.read(name)
+                if dest.exists():
+                    assert dest.read_bytes()==content, f'existing file mismatch: {dest}'
+                else:
+                    with dest.open('xb') as f: f.write(content)
     images=sorted((root/'images/val2017').glob('*.jpg')); assert len(images)==5000,len(images)
     names=YAML.load(Path(ultralytics.__file__).parent/'cfg/datasets/coco.yaml')['names']
     cfg=dict(path=str(root),train='images/val2017',val='images/val2017',names=names)
