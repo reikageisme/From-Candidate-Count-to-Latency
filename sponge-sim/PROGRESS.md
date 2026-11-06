@@ -642,3 +642,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - PREREG_M4_nms_dispatch.md + studies/m4_nms_dispatch/{run,analyze}.py: 20 ảnh cố định; smoke 2 ảnh; explicit kernel, cùng tiền xử lý; phân rã mask/NMS/forward và total thật; A/A, raw ns, input snapshots, source/weights/config hashes.
 - Test tổng hợp test_m4_analysis.py: 1 pass (ratio và gate thiếu phép lặp). Sẽ commit+tag trước smoke; theo skill sponge-research, full run đợi duyệt sau smoke.
 - Chưa làm CPU đa luồng/COCO val/YOLO26/paper; chưa thay claim 16–20x bằng số mới.
+
+### Codex M4 smoke 06/11/2026 — hoàn tất, chờ duyệt full
+- Tag prereg-m4-nms-dispatch-20261106, commit e16f9ed đặt trước smoke. Smoke 2 ảnh/3 lặp đã xong, 119 raw rows; snapshot input/code/manifest đã lấy về results/m4_nms_dispatch/m4_smoke_20261106.
+- Cơ chế import-dependent dispatch đã thấy trong source; cùng tensor/same wrapper: pure 97–111 ms vs tv 0,83–0,91 ms, outputs khớp. Fixed-tv total full-mask ~1,86x nhưng chỉ smoke. A/A MDE 25%/55% quá bất ổn, không đưa bài.
+- Đã ghi DEVIATIONS và báo cáo docs/reports/M4_NMS_DISPATCH_SMOKE_20261106.md; không sửa paper_en hay raw cũ.
+- FULL CHƯA CHẠY: theo skill sponge-research §1.4 dừng chờ duyệt sau smoke. 20 ảnh/15 lặp đã định trước ở PREREG; remote C:/sponge/m4_run.py + m4_provenance.json sẵn; run-dir full mới C:/sponge/m4_full_20261106. Ước tính vài phút, ~190 MiB snapshots.
+- CPU đa luồng/M1 sạch, COCO val+pre-NMS cap, YOLO26 đếm detection cuối, M2/M3 prospective và paper còn chờ. Máy thuê vẫn tính tiền; nếu dừng tại đây cần người dùng trả máy. SSH command đã kết thúc, không có run đang chạy.

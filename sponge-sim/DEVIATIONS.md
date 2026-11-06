@@ -130,3 +130,9 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
   => Con số "toàn trình chậm 16–20×" (gpu_extra/gpu_decomp) là do bệnh lý NMS ultralytics ở một số cấu hình, KHÔNG phải tính chất thiết bị. BỎ khỏi claim chính.
 - SỐ ĐÁNG TIN (lặp lại, CI hẹp): **chi phí MASK theo K** — M1-GPU full-res K=300 ~2,0× (tight CI); mask_full ~6,5 ms ở K=300 vs ~0,3 ms clean.
   Và **tấn công đẩy K tới trần** (3→300). Đây là phần nên dùng cho bài; phần NMS cần đo với backend cố định + nhiều ảnh trước khi kết luận.
+
+## 06/11/2026 — M4 smoke prospective: khác biệt NMS có cơ chế chọn kernel theo import
+- Tag prereg-m4-nms-dispatch-20261106 (e16f9ed) trước smoke; run mới results/m4_nms_dispatch/m4_smoke_20261106. Không sửa run cũ.
+- Source Ultralytics thực chọn torchvision.ops.nms nếu torchvision có trong sys.modules, ngược lại TorchNMS.nms. diag/decomp cũ không import torchvision, mechanism có import. M4 ép cùng wrapper chỉ đổi kernel trên cùng prediction tensor: đầu ra khớp 4/4 clean/attacked records; attacked pure ~97–111 ms, tv ~0,83–0,91 ms trên 2 ảnh. Đây là SMOKE, không phải bằng chứng đa ảnh đầy đủ.
+- Sửa cách diễn giải trước: chênh lệch giữa script có thể giải thích bởi backend ẩn khác nhau, không tiếp tục gọi là dao động ngẫu nhiên cùng backend. Chưa chứng minh mọi chênh lệch lịch sử đều do một nguyên nhân này.
+- Reference 2 cờ, A/A MDE smoke rất lớn vì n=2 (25%/55%); không đưa số smoke vào paper hoặc thay CPU M1 trượt cổng. Chờ duyệt full 20 ảnh theo sponge-research §1.4. Báo cáo docs/reports/M4_NMS_DISPATCH_SMOKE_20261106.md.
