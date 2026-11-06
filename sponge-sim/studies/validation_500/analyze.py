@@ -30,7 +30,8 @@ if __name__=='__main__':
     counts={(r['model'],r['image'],r['arm'],r['variant']):r for r in rows if r['kind']=='counts'}
     target={(r['image'],r['arm']):r for r in rows if r['kind']=='native26'}
     expected=n*2*2*4
-    complete=rows[-1]['kind']=='done' and len(counts)==expected and len(target)==n*2
+    complete=(rows[-1]['kind']=='done' and len(counts)==expected and len(target)==n*2
+              and sum(r['kind']=='counts' for r in rows)==expected and sum(r['kind']=='native26' for r in rows)==n*2)
     assert complete,'incomplete count coverage'
     out=dict(complete=complete,smoke=mf['config']['smoke'],n_images=n,models={},native26=None,
              raw_sha256=hashlib.sha256((a.run/'raw.jsonl').read_bytes()).hexdigest())
