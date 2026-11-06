@@ -614,3 +614,13 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - imgsz=320: 0,2844 / 0,3017 (mất ~8–10% abs) — phòng thủ đắt.
 - LƯU Ý: coco128 (128 ảnh) là CHỈ BÁO; bài cần chạy lại trên COCO val đầy đủ. workers=0 + guard __main__ (Windows).
 - CÒN MỞ: chuyển giao YOLO26-seg (không NMS) — mới chạy v8n/11n (đều có NMS). Cần kiểm YOLO26-seg có trong ultralytics không.
+
+### GPU phần còn lại 06/11/2026 — khép vòng attack->latency + YOLO26-seg (không NMS). results/m_gpu_full_20261106/gpu_extra.json
+- **Khép vòng (toàn trình THẬT clean vs ảnh bị tấn công, yolov8n-seg):** bus.jpg 9,2 ms(K=6) -> **144 ms(K=300)**, ratio **15,7×**;
+  zidane.jpg 7,8 ms(K=3) -> **151 ms(K=300)**, ratio **19,4×**. Tức tấn công PGD thật làm toàn trình chậm ~16–20 lần trên GPU (8->150 ms).
+- **CẦN PHÂN TÍCH (quan trọng, chưa chốt cơ chế):** retina off vs on gần BẰNG nhau (144 vs 153 ms) -> phần chậm KHÔNG chủ yếu do mask,
+  mà do dòng ứng viên khổng lồ (chi phí NMS/forward trên ảnh tấn công; có cảnh báo NMS time-limit 2,05 s). Nghĩa là tấn công seg kiểu này
+  gần với Overload/Phantom (ngập ứng viên -> NMS) HƠN là thuần mask. PHẢI phân rã forward/NMS/mask trên ảnh tấn công trước khi kết luận.
+- **Chuyển giao YOLO26-seg (KHÔNG NMS) — có sẵn trong ultralytics 8.4.203, tấn công VẪN đẩy K:** bus 5->244, zidane 3->300.
+  Lưu ý: đo K bằng NMS áp lên model không-NMS, cần đổi sang đếm detection cuối trực tiếp cho chuẩn.
+- Việc tiếp: (1) phân rã forward/NMS/mask trên ảnh tấn công; (2) COCO val đầy đủ cho bảng phòng thủ.
