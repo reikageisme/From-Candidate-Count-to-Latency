@@ -16,9 +16,8 @@ def sha(p):
 
 
 def setup():
-    from ultralytics.utils import ASSETS_URL
+    from ultralytics.utils import ASSETS_URL, YAML
     import ultralytics
-    import yaml
     root=Path('C:/sponge/coco_val_confirm'); root.mkdir(exist_ok=False)
     urls=dict(images='http://images.cocodataset.org/zips/val2017.zip',labels=ASSETS_URL+'/coco2017labels-segments.zip')
     downloads={}
@@ -38,9 +37,9 @@ def setup():
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 with dest.open('xb') as f: f.write(z.read(name))
     images=sorted((root/'images/val2017').glob('*.jpg')); assert len(images)==5000,len(images)
-    names=yaml.safe_load((Path(ultralytics.__file__).parent/'cfg/datasets/coco.yaml').read_text(encoding='utf-8'))['names']
+    names=YAML.load(Path(ultralytics.__file__).parent/'cfg/datasets/coco.yaml')['names']
     cfg=dict(path=str(root),train='images/val2017',val='images/val2017',names=names)
-    (root/'val.yaml').write_text(yaml.safe_dump(cfg),encoding='utf-8')
+    YAML.save(root/'val.yaml',cfg)
     manifest=dict(downloads=downloads,images={p.name:sha(p) for p in images},
                   labels={p.name:sha(p) for p in sorted((root/'labels/val2017').glob('*.txt'))})
     (root/'dataset_manifest.json').write_text(json.dumps(manifest,indent=2))
@@ -64,10 +63,10 @@ def evaluate(run,smoke):
     (run/'manifest.json').write_text(json.dumps(manifest,indent=2))
     dataset=str(data/'val.yaml')
     if smoke:
-        import yaml
-        ys=yaml.safe_load((data/'val.yaml').read_text()); paths=sorted((data/'images/val2017').glob('*.jpg'))[:16]
+        from ultralytics.utils import YAML
+        ys=YAML.load(data/'val.yaml'); paths=sorted((data/'images/val2017').glob('*.jpg'))[:16]
         (run/'smoke_images.txt').write_text('\n'.join(map(str,paths)))
-        ys['val']=str((run/'smoke_images.txt').resolve()); (run/'smoke.yaml').write_text(yaml.safe_dump(ys)); dataset=str(run/'smoke.yaml')
+        ys['val']=str((run/'smoke_images.txt').resolve()); YAML.save(run/'smoke.yaml',ys); dataset=str(run/'smoke.yaml')
     original=nms.non_max_suppression
     for model_name in manifest['config']['models']:
         for name,maxdet,cap in configs:

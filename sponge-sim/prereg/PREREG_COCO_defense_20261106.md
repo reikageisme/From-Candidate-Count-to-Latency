@@ -31,3 +31,7 @@ then full all5000 as user authorized. Exact seen count required. Incomplete
 download/missing labels/API mismatch: stop affected stage and keep artifacts;
 log diagnosis, fix before full under explicit amendment if implementation changes.
 No timing claims from validator-reported speeds; this is accuracy evaluation.
+
+Implementation amendment A before dataset download/any accuracy result:
+PyYAML is absent; use installed Ultralytics YAML.load/save rather than install
+new packages. No dataset, metric, cap or threshold changes.
