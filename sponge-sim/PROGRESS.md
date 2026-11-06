@@ -587,3 +587,13 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - CẢNH BÁO: proxy đơn giản (không phân tán IoU) CÓ THỂ chưa đẩy đủ K thật — chỉ biết khi chạy GPU. Nếu không đạt: thử proxy phân tán
   hoặc ghi kết quả âm (song song GA cũ). Test chỉ xác nhận cơ chế (khả vi, đơn điệu, đếm K), KHÔNG xác nhận hiệu lực.
 - Bộ đã sẵn cho máy GPU: M2 (trục thiết bị, --device cuda) + M3 (tấn công). Chờ máy thuê.
+
+### GPU THẬT 06/11/2026 — chạy được trên RTX 5060 Ti thuê (SƠ BỘ, chưa A/A/MDE). results/m_gpu_prelim_20261106/
+- Môi trường: máy Windows thuê qua Tailscale+SSH; torch 2.11.0+cu128, CUDA chạy thật trên RTX 5060 Ti 16GB (Blackwell).
+- Script tự chứa `gpu_run.py` (logic khớp m1/m3 đã test CPU). KHÔNG qua harness đầy đủ; ảnh forward tổng hợp, ảnh M3 = 2 ảnh mẫu ultralytics.
+- **M1-GPU (trục thiết bị):** mask full-res vẫn áp đảo trên GPU — total_ratio K=300 = **1,999** (gấp đôi); frac_mask K=300 = 0,538.
+  Mask proto-res: ratio K=300 = 1,061; frac 0,098. (So CPU M1: full-res ~4,17; proto-res ~1,15 → hiệu ứng CÓ trên cả hai thiết bị, GPU nhỏ hơn.)
+  Forward ~5,3–5,5 ms ổn định; mask full-res K=300 = 6,55 ms ≈ bằng forward.
+- **M3 (tấn công PGD THẬT đẩy K):** bus.jpg 6→248, zidane.jpg 3→**300** (chạm trần max_det). Quỹ đạo tăng đều. Proxy đơn giản ĐỦ, không cần phân tán IoU.
+- Ý nghĩa: (1) lỗ hổng mask chuyển sang GPU, (2) tấn công thật đẩy được K tới trần → hiện thực hoá lỗ hổng. NMS vẫn rẻ.
+- CÒN THIẾU cho bài: A/A+MDE trên GPU; M3 trên ≥20–100 ảnh thật (cần dataset lên máy); YOLO26-seg; bảng phòng thủ mAP. Tất cả chạy được trên máy thuê.
