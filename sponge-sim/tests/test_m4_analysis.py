@@ -9,7 +9,7 @@ spec.loader.exec_module(mod)
 
 
 def test_paired_ratios_and_incomplete_gate(tmp_path):
-    manifest = dict(config=dict(smoke=True,n_images=2,repeats=3), images={'a.jpg':'a','b.jpg':'b'})
+    manifest = dict(config=dict(experiment='M4',smoke=True,n_images=2,repeats=3), images={'a.jpg':'a','b.jpg':'b'})
     (tmp_path/'manifest.json').write_text(json.dumps(manifest))
     rows = []
     for image in manifest['images']:

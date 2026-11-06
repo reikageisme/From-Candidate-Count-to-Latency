@@ -20,6 +20,8 @@ def analyze(run):
     images = sorted({k[0] for k in meds})
     def paired(stage_a, stage_b, arm_a='attacked', arm_b='attacked', ids=None):
         ids = images if ids is None else ids
+        if not all((i,arm_a,stage_a) in meds and (i,arm_b,stage_b) in meds for i in ids):
+            return None
         logs = np.array([np.log(meds[i, arm_a, stage_a]/meds[i, arm_b, stage_b]) for i in ids])
         if not len(logs):
             return None
@@ -30,8 +32,9 @@ def analyze(run):
     flagged = [r for r in rows if r['kind'] == 'reference' and r['flagged']]
     flagged_blocks = {r['block'] for r in flagged}
     valid_ids = [name for ix, name in enumerate(manifest['images']) if ix not in flagged_blocks and name in images]
-    expected_stages = {'nms_tv','nms_pure','mask_False','mask_True','total_tv_False',
+    expected_stages = {'nms_tv','mask_False','mask_True','total_tv_False',
                        'total_tv_True','forward','aa_total_tv_A','aa_total_tv_B'}
+    if manifest['config']['experiment']=='M4': expected_stages.add('nms_pure')
     complete = (rows[-1]['kind'] == 'done' and len(images) == manifest['config']['n_images']
                 and all(len(groups[i,arm,s]) == manifest['config']['repeats']
                         for i in manifest['images'] for arm in ('clean','attacked') for s in expected_stages))
@@ -53,6 +56,7 @@ def analyze(run):
             out['stages'][f'{arm}|{stage}'] = dict(image_medians_ms=vs,
                 raw_p50_p90_max_ms=[float(np.median(raw)),float(np.quantile(raw,.9)),float(max(raw))])
     for stage in ('forward','nms_tv','nms_pure','mask_False','mask_True','total_tv_False','total_tv_True'):
+        if not all((i,'attacked',stage) in meds and (i,'clean',stage) in meds for i in images): continue
         out['contrasts'][stage] = paired(stage, stage, arm_a='attacked', arm_b='clean')
         out['contrasts'][stage]['paired_delta_ms'] = [meds[i,'attacked',stage]-meds[i,'clean',stage] for i in images]
     return out
