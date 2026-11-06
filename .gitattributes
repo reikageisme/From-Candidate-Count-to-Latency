@@ -15,4 +15,8 @@ experiments/extended_evaluation.py -text
 experiments/prepare_extended_validation.py -text
 experiments/test_extended_validation.py -text
 experiments/test_extended_evaluation.py -text
+# New nested-cohort raw files and source maps carry byte-level SHA-256 receipts.
+sponge-sim/results/large_seed_20261106/** -text
+paper_en/segmentation_extension/nested1500.tex -text
+paper_en/segmentation_extension/nested1500_sources.json -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
