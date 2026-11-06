@@ -624,3 +624,14 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - **Chuyển giao YOLO26-seg (KHÔNG NMS) — có sẵn trong ultralytics 8.4.203, tấn công VẪN đẩy K:** bus 5->244, zidane 3->300.
   Lưu ý: đo K bằng NMS áp lên model không-NMS, cần đổi sang đếm detection cuối trực tiếp cho chuẩn.
 - Việc tiếp: (1) phân rã forward/NMS/mask trên ảnh tấn công; (2) COCO val đầy đủ cho bảng phòng thủ.
+
+### GPU PHÂN RÃ cơ chế 06/11/2026 — SỬA KHUNG: phần chậm do NMS (ngập ứng viên), không chủ yếu do mask. gpu_decomp.json
+- yolov8n-seg, clean vs ảnh bị tấn công (ms, trên GPU):
+  - bus.jpg CLEAN: N_tau=51, K=6, forward 5,3 / NMS 3,2 / mask_full 0,32. ATTACKED: **N_tau=2938**, K=288, forward 5,8 / **NMS 125,9** / mask_full 6,25.
+  - zidane CLEAN: N_tau=21, K=3, NMS 1,9. ATTACKED: **N_tau=3010**, K=300, **NMS 133,0**, mask_full 6,5.
+- CƠ CHẾ: tấn công đẩy ứng viên trước NMS từ ~20–50 lên **~3000** -> **NMS thành nút cổ chai (126–133 ms)**; mask tăng nhưng THỨ YẾU (6,5 ms).
+- KHỚP MÔ HÌNH NGÂN SÁCH của bài cũ: trên GPU forward rất nhỏ (~5 ms) nên công đoạn NMS bị bơm trở thành phần lớn -> tấn công ngập ứng viên
+  (kiểu Overload/Phantom) THÀNH CÔNG trên GPU, dù trên CPU nó thất bại (forward chiếm ưu thế). Đây là dự đoán của mô hình ngân sách được hiện thực.
+- CẢNH BÁO: độ lớn NMS 126 ms đặc thù cho non_max_suppression của ultralytics ở ~3000 ứng viên (chạm time-limit 2,05 s); nhân NMS nhanh hơn (torchvision) sẽ nhỏ hơn
+  -> đúng với kết luận cũ "chi phí NMS phụ thuộc mạnh cách cài đặt". Cần đo thêm với backend NMS khác trước khi chốt con số.
+- HỆ QUẢ KHUNG BÀI: câu chuyện hợp nhất -> NMS-flood + mask dưới cùng mô hình ngân sách, khác nhau theo thiết bị. Mask là phần chuyển giao được sang model không-NMS.
