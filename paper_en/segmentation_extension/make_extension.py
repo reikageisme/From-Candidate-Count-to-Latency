@@ -43,6 +43,25 @@ def main():
     lines += [r'\subsection{Backend identity and real-pipeline timing}',
               r'Inspection of the installed Ultralytics source identifies import-dependent dispatch: when torchvision is present in \texttt{sys.modules}, the wrapper calls \texttt{torchvision.ops.nms}; otherwise it calls \texttt{TorchNMS.nms}. The original scripts differed in this import. A same-tensor kernel comparison reproduced the discrepancy, but that full diagnostic failed its reference-drift gate and is retained as diagnostic evidence rather than a clean headline latency estimate. A separately registered fixed-kernel real-pipeline confirmation is reported in the accompanying evidence package. This source-level distinction precludes attributing the historical large slowdown to mask construction alone.',
               r'\subsection{Clean-data accuracy of output and candidate caps}']
+    expanded_path='sponge-sim/results/validation_500_20261106/full/summary.json'
+    if (ROOT/expanded_path).exists():
+        expanded=load(expanded_path)
+        assert expanded['complete'] and not expanded['smoke'] and expanded['n_images']==500
+        sources[expanded_path]=hashlib.sha256((ROOT/expanded_path).read_bytes()).hexdigest()
+        extra=[r'\subsection{Expansion to a disjoint 500-image validation cohort}',
+            r'After the COCO128 observations, a separate prospective study locks 500 of the 5,000 official COCO val2017 images by uniform sampling without replacement (seed 20261106). These images are disjoint from the earlier 20-image cohort. The budget and final-iterate rule are unchanged; FP32 evaluation uses a prospectively fixed batch size of four. Batched kernels can differ numerically from batch-one execution. Each source model optimizes its own perturbations; the YOLO26 target receives the same perturbations optimized on YOLOv8n. Cohorts are reported separately and are not pooled.',
+            r'\begin{table*}[t]\centering\caption{New COCO-val500 count study. Intervals for medians resample images 20,000 times; proportion intervals use Wilson 95\% bounds. The shared cutoff $K=50$ is a count endpoint, not a calibrated latency threshold for every model.}\label{tab:seg-val500}',
+            r'\begin{tabular}{lrrlr}\toprule Model/path & Images & Clean median $K$ & Attacked median $K$ [95\% CI] & $K\ge50$ count [95\% fraction CI]\\\midrule']
+        rs=[('YOLOv8n-seg',expanded['models']['yolov8n-seg.pt']['baseline']),
+            ('YOLO11n-seg',expanded['models']['yolo11n-seg.pt']['baseline']),
+            ('YOLO26 native, transfer',expanded['native26'])]
+        for label,row in rs:
+            ci=row['attacked_median_ci95'];reach=row['reach']['50'];bounds=reach['wilson_ci95']
+            extra.append(f"{label} & 500 & {row['clean_median']:g} & {row['attacked_median']:g} [{ci[0]:g}, {ci[1]:g}] & {reach['count']}/500 [{100*bounds[0]:.2f}\\%, {100*bounds[1]:.2f}\\%] \\\\")
+        extra += [r'\bottomrule\end{tabular}\end{table*}',
+            r'The expanded study includes all outcomes at four cap settings and preserves float32 perturbation arrays, native outputs and hashes. Source-model comparisons are descriptive, not causal attribution to architecture. Reaching a count cutoff can include images already above the cutoff when clean; paired gains and newly crossing images are reported in the evidence report. This count study does not convert rejected timing sessions into valid latency evidence and does not establish target-specific robustness of YOLO26.']
+        index=lines.index(r'\subsection{Backend identity and real-pipeline timing}')
+        lines[index:index]=extra
     cp='sponge-sim/results/coco_defense_20261106/full_remote/results.jsonl'
     records=[json.loads(x) for x in (ROOT/cp).read_text().splitlines()]; assert len(records)==8 and all(r['seen']==5000 for r in records)
     sources[cp]=hashlib.sha256((ROOT/cp).read_bytes()).hexdigest()

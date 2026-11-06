@@ -52,6 +52,7 @@ if __name__=='__main__':
         values=np.sort([counts[model,i,'clean','baseline']['k'] for i in images])
         ax.step(values,np.arange(1,501)/500,where='post',linestyle='--',color=color,alpha=.6)
     ax.step(np.sort(adv),np.arange(1,501)/500,where='post',label='YOLO26 native transfer',color='tab:green')
+    ax.plot([],[],linestyle='--',color='gray',label='Clean source inputs (dashed)')
     ax.set(xlabel='Retained count K',ylabel='Empirical cumulative probability',xlim=(0,305),ylim=(0,1.02),title='New COCO-val500 cohort')
     ax.legend(fontsize=7,frameon=False);ax.grid(alpha=.2)
     variants=['baseline','maxdet50','prenms300','prenms1000'];x=np.arange(4)
