@@ -22,13 +22,15 @@ def main():
     prov=json.loads((root/'confirm_provenance.json').read_text(encoding='utf-8-sig')); assert sha(__file__)==prov['m3_sha256']
     source=YOLO(str(root/'yolov8n-seg.pt')).model.eval().float().cuda()
     target=YOLO(str(root/'yolo26n-seg.pt')).model.eval().float().cuda()
+    assert getattr(target.model[-1],'one2one_cv2',None) is not None, 'missing native one-to-one head'
+    target.model[-1].end2end=True
     assert bool(target.model[-1].end2end), 'not an end-to-end model'
     for p in source.parameters(): p.requires_grad_(False)
     a.run_dir.mkdir(parents=True,exist_ok=False)
     manifest=dict(provenance=prov,smoke=a.smoke,images={p.name:sha(p) for p in paths},
                   weights={p:sha(root/p) for p in ['yolov8n-seg.pt','yolo26n-seg.pt']},
                   historical_sha256=sha(root/'gpu_mechanism.py'),torch=torch.__version__,torchvision=torchvision.__version__,
-                  config=dict(steps=100,eps=16/255,alpha=2/255,conf=.25,iou=.45,canvas=640,max_det=300,seed=20261106))
+                  config=dict(steps=100,eps=16/255,alpha=2/255,conf=.25,iou=.45,canvas=640,max_det=300,seed=20261106,target_end2end=True))
     (a.run_dir/'manifest.json').write_text(json.dumps(manifest,indent=2))
     with (a.run_dir/'raw.jsonl').open('x') as f:
         for ix,path in enumerate(paths):

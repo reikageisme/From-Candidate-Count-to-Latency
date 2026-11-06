@@ -59,3 +59,11 @@ This run contains no latency measurement; timing follows M4 fixed backend.
 Smoke then full sequential, as authorized by user 06/11; no other work while timing.
 Run M2 CPU1, CPU4, GPU as separate runs; run M3 native-target smoke/full.
 Use new run directories always. Tag prereg-m2-m3-confirmation-20261106.
+
+## Implementation amendment A (before any M3 count results)
+Initial smoke stopped at end2end assertion BEFORE creating run directory or
+forwarding images. Installed checkpoint has one2one_cv2 but _end2end unset,
+so direct model default is one-to-many. Explicitly set target head.end2end=True
+and assert it. This is the intended NMS-free intervention, not a change to
+threshold/endpoint/subset/attack. Record target_end2end=True in manifest.
+Tag prereg-m3-native-amendment-a-20261106 before rerun. No count data observed.
