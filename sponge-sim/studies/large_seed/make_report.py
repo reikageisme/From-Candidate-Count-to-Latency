@@ -24,6 +24,12 @@ if __name__ == '__main__':
     for n in [1000, 1500]:
         p = a.folder/f'summary{n}.json'; summaries[n] = json.loads(p.read_text()); assert summaries[n]['complete']
         sources[str(p.relative_to(a.repo)).replace('\\', '/')] = hashlib.sha256(p.read_bytes()).hexdigest()
+        verified = a.folder/f'stage{n}_local_verification.json'
+        verification = json.loads(verified.read_text()); assert verification['zip_crc_pass']
+        sources[str(verified.relative_to(a.repo)).replace('\\', '/')] = hashlib.sha256(verified.read_bytes()).hexdigest()
+    audit_path = a.folder.parent/'audit_replay/receipt.json'
+    audit = json.loads(audit_path.read_text()); assert audit['audit_cases'] == 1280
+    sources[str(audit_path.relative_to(a.repo)).replace('\\', '/')] = hashlib.sha256(audit_path.read_bytes()).hexdigest()
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4), constrained_layout=True)
     for ax, n in zip(axes, [1000, 1500]):
         clean, attacked, _ = load(a.folder, cohort, [1000] if n == 1000 else [1000, 1500])
@@ -49,7 +55,8 @@ if __name__ == '__main__':
     fig.savefig(str(stem)+'_starts.pdf'); fig.savefig(str(stem)+'_starts.png', dpi=180); plt.close(fig)
     lines = ['# Nested 1.000/1.500 ảnh, năm khởi tạo — 06/11/2026', '', '## Đã xong', '',
         '- Hoàn tất 30.000 trường hợp: 1.500 ảnh × 5 khởi tạo × 4 hướng tấn công. Mốc 1.000 là tập con của 1.500; đo lại cả 500 ảnh cũ với cấu hình đồng nhất.',
-        '- PGD 100 bước, eps=16/255, alpha=2/255, FP32, không fuse, CUDA Graph batch4. Một khởi tạo bằng 0 và bốn khởi tạo ngẫu nhiên thực sự.',
+        '- PGD toàn ảnh 100 bước, eps=16/255, alpha=2/255, FP32, không fuse, CUDA Graph batch4. Một khởi tạo bằng 0 và bốn khởi tạo ngẫu nhiên thực sự. Đây chưa phải patch cục bộ hay phép thử camera.',
+        f'- Kiểm tra hash/CRC và saved-output counts đã qua; forward replay trên1.280 auditcases có{audit["count_comparisons"]} so sánh K,{audit["count_mismatches"]} sai khác. Sai khác nếu có vẫn được giữ nguyên trong raw.',
         '- Nguồn số: `sponge-sim/results/large_seed_20261106/export/stage*_records.jsonl`, selectors task/seed/images/clean_variants/attacked_variants/*native_k; tổng hợp `summary1000.json`, `summary1500.json`.', '',
         '| Ảnh | Hướng tối ưu | Đầu ra đánh giá | Trung vị K sạch → nhiễu (trung bình 5 khởi tạo mỗi ảnh) | Tỷ lệ K≥50 trung bình qua khởi tạo [CI95%] |',
         '|---:|---|---|---:|---:|']
@@ -59,7 +66,7 @@ if __name__ == '__main__':
         r'\begin{table*}[t]\centering\small',
         r'\caption{Nested cohort count endpoints. K is averaged over five starts per image before taking the median. Reach is the average image--start fraction; hierarchical 95\% intervals resample images then starts within each sampled image (20,000 draws). Native outputs use score column 4 above 0.25 and no NMS.}',
         r'\label{tab:nested1500}\begin{tabular}{rlrr}\hline',
-        r'Images & Objective/evaluation & Median K & Reach $K\geq50$ (\%)\\\hline']
+        r'Images & Objective/evaluation & Median K [95\% CI] & Reach $K\geq50$ (\%)\\\hline']
     for n in [1000, 1500]:
         for task, variant in [('v8','baseline'), ('v11','baseline'), ('v8','native26'), ('v11','native26'), ('y26_many','native26'), ('y26_native','native26')]:
             s = summaries[n]['tasks'][task][variant]
@@ -67,17 +74,23 @@ if __name__ == '__main__':
             label = LABELS[task]; evaluation = 'native26' if variant == 'native26' else 'many + torchvision NMS'
             lines.append(f'| {n} | {label} | {evaluation} | {s["clean_median_image_mean"]:.2f} → {s["attacked_median_image_mean"]:.2f} | {pct(reach)} [{pct(ci[0])}, {pct(ci[1])}] |')
             short = {'v8':'v8', 'v11':'11', 'y26_many':'26-many', 'y26_native':'26-native'}[task]+'/'+('native26' if variant == 'native26' else 'own')
-            tex.append(f'{n} & {short} & {s["attacked_median_image_mean"]:.2f} & {100*reach:.2f} [{100*ci[0]:.2f}, {100*ci[1]:.2f}]'+r'\\')
+            tex.append(f'{n} & {short} & {s["attacked_median_image_mean"]:.2f} {interval(s["attacked_median_image_mean_ci95"])} & {100*reach:.2f} [{100*ci[0]:.2f}, {100*ci[1]:.2f}]'+r'\\')
     tex += [r'\hline\end{tabular}\end{table*}',
         'The earlier zero-of-500 transfer result concerns perturbations optimized on YOLOv8 and evaluated on the native one-to-one YOLO26 head. It does not establish immunity to a target-specific attack. Installed-source inspection and a separately registered four-image diagnostic found finite, nonzero input gradients for both target heads; backbone features are detached only in training mode. The larger study distinguishes source transfer, target one-to-many optimization, and native-score optimization while always evaluating native outputs directly.',
         r'The primary count endpoint is the image-level mean across starts, with hierarchical image--start uncertainty. Per-start Wilson intervals use the image count as the denominator. Any-start success is secondary and spends up to 500 gradient steps per image; it is not an equal-cost comparison with one 100-step start. The shared native $K\geq50$ cutoff is a count threshold, not an empirically established latency threshold for YOLO26.',
         r'\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{segmentation_extension/nested1500_native.pdf}\caption{Native YOLO26 count distributions under both transfer sources and both target-specific objectives. Each image contributes its mean count over five starts.}\label{fig:nested1500}\end{figure*}',
         'Every case retains candidate-score vectors, detections, and native outputs. Exact adversarial inputs are retained only for the prospectively selected 64-image audit subset across all objectives and starts; the remaining cases have input hashes and saved-output verification, not full input replay. These count results do not repair the failed timing quality gates and do not establish an end-to-end denial of service.']
+    lines += ['', '| Ảnh | Hướng / đầu ra | Tăng K trung bình ghép cặp [CI95%] | Tỷ lệ sạch K≥50 | Tỷ lệ mới vượt50 (thăm dò) |',
+        '|---:|---|---:|---:|---:|']
+    for n in [1000, 1500]:
+        for task, variant in [('v8','baseline'), ('v11','baseline'), ('v8','native26'), ('v11','native26'), ('y26_many','native26'), ('y26_native','native26')]:
+            s = summaries[n]['tasks'][task][variant]
+            lines.append(f'| {n} | {task}/{variant} | {s["mean_paired_gain"]:.2f} {interval(s["mean_paired_gain_ci95"])} | {pct(s["exploratory_clean_mean_start_reach50"])} | {pct(s["exploratory_new_crossing50_fraction"])} |')
     lines += ['', '## Phát hiện cần biết', '',
         '- Kết quả 0/500 trước đó là chuyển nhiễu v8 → YOLO26 native ở ngân sách cụ thể. Thí nghiệm cũ có K lớn trên YOLO26 lại tự tối ưu chính model đích và dùng nhánh one-to-many. Hai câu hỏi khác nhau.',
         '- Mã installed chỉ detach đặc trưng backbone khi training; eval có gradient đầu vào ở cả hai nhánh. Diagnostic 4 ảnh giữ vai trò thăm dò, không thay thế 1.500 ảnh.',
         '- Native K≥50 chỉ là mốc đếm chung, chưa phải ngưỡng chậm được đo trên YOLO26. Kết quả timing thất bại vẫn giữ nhãn thất bại; không suy ra DoS từ K.',
-        '- Mỗi seed dùng Wilson với n=ảnh. “Có ít nhất một trong năm khởi tạo thành công” tốn tối đa 500 bước, không so ngang ngân sách 100 bước.', '',
+        '- Mỗi seed dùng Wilson với n=ảnh. “Có ít nhất một trong năm khởi tạo thành công” tốn tối đa 500 bước, không so ngang ngân sách 100 bước. CI có điều kiện trên hỗn hợp một zero và bốn random starts đã khóa.', '',
         '| Hướng | Seed | Native K≥50 / 1.500 | Wilson95% |', '|---|---:|---:|---:|']
     for task in TASKS:
         s = summaries[1500]['tasks'][task]['native26']

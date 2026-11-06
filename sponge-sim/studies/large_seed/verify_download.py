@@ -17,7 +17,7 @@ if __name__ == '__main__':
     raw = a.folder/f'stage{a.stage}_records.jsonl'
     assert sha(archive) == receipt['archive_sha256'] and sha(raw) == receipt['raw_sha256']
     rows = [json.loads(line) for line in raw.read_text().splitlines()]
-    cases = audits = count_checks = 0
+    cases = audits = count_checks = native_checks = 0
     with zipfile.ZipFile(archive) as z:
         assert len(z.namelist()) == receipt['files'] and z.testzip() is None
         assert f'stage{a.stage}/DONE' in z.namelist()
@@ -33,6 +33,7 @@ if __name__ == '__main__':
                 assert data['image_names'].tolist() == r['images']
                 for arm in ['clean', 'attacked']:
                     assert np.array_equal((data[f'{arm}_native'][:, :, 4] > .25).sum(1), r[f'{arm}_native_k'])
+                    native_checks += 4
                     for v in range(4):
                         assert np.array_equal((data[f'{arm}_detections'][:, v, :, 4] > .25).sum(1), r[f'{arm}_variants'][v]['k'])
                         count_checks += 4
@@ -44,9 +45,9 @@ if __name__ == '__main__':
                     for name, adv in zip(data['image_names'].tolist(), data['adv']):
                         assert hashlib.sha256(adv.tobytes()).hexdigest() == r['input_sha256'][r['images'].index(name)]
                         audits += 1
-    assert cases == receipt['cases'] and audits == receipt['audit_cases'] and count_checks == receipt['count_checks']
+    assert cases == receipt['cases'] and audits == receipt['audit_cases'] and count_checks == receipt['count_checks'] and native_checks == receipt['native_count_checks']
     result = dict(stage=a.stage, archive_sha256=receipt['archive_sha256'], zip_crc_pass=True,
-                  cases=cases, audit_cases=audits, saved_count_checks=count_checks,
+                  cases=cases, audit_cases=audits, saved_count_checks=count_checks, native_count_checks=native_checks,
                   note='Verifies downloaded saved artifacts; forward replay is separately reported on locked64 audit subset.')
     with (a.folder/f'stage{a.stage}_local_verification.json').open('x') as f: json.dump(result, f, indent=2)
     print(json.dumps(result), flush=True)

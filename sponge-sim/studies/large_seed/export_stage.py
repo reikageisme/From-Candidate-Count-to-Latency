@@ -27,7 +27,7 @@ def export(root, stage, cohort, output):
     audit_ids = {r['file_name'] for r in images if r['audit']}
     output.mkdir(parents=True, exist_ok=True)
     rows = []
-    audit_cases = checks = 0
+    audit_cases = checks = native_checks = 0
     for task in ['y26_many', 'y26_native', 'v8', 'v11']:
         task_dir = folder / task
         assert (task_dir / 'DONE').exists()
@@ -58,6 +58,7 @@ def export(root, stage, cohort, output):
                         assert ((native[:, :, 4] >= 0) & (native[:, :, 4] <= 1)).all()
                         assert (native[:, :, 5] == np.floor(native[:, :, 5])).all()
                         assert np.array_equal((native[:, :, 4] > .25).sum(1), r[f'{arm}_native_k'])
+                        native_checks += 4
                         ordered = np.sort(native[:, :, 4], axis=1)[:, ::-1]
                         r[f'{arm}_native_confidence_ranks_1_50_100_300'] = ordered[:, [0, 49, 99, 299]].tolist()
                         for j, (variant, cap, maxdet) in enumerate([('baseline', 30000, 300), ('maxdet50', 30000, 50), ('prenms300', 300, 300), ('prenms1000', 1000, 300)]):
@@ -88,7 +89,7 @@ def export(root, stage, cohort, output):
     with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_STORED, allowZip64=True) as z:
         for p in files:
             z.write(p, p.relative_to(root).as_posix())
-    receipt = dict(stage=stage, n_images=len(images), cases=len(rows) * 4, batches=len(rows), count_checks=checks,
+    receipt = dict(stage=stage, n_images=len(images), cases=len(rows) * 4, batches=len(rows), count_checks=checks, native_count_checks=native_checks,
                    audit_cases=audit_cases, expected_audit_cases=len(audit_ids) * 20, files=len(files),
                    cohort_sha256=sha(cohort), raw_sha256=sha(raw), archive_sha256=sha(archive), archive_bytes=archive.stat().st_size)
     assert audit_cases == receipt['expected_audit_cases']

@@ -108,6 +108,20 @@ def analyze(folder, cohort_path, stages, repetitions=20000):
         out['tasks'][task] = {v: descriptive(clean[:, :, t, j], attacked[:, :, t, j]) for j, v in enumerate(VARIANTS)}
     for (t, v), ci in zip(primary, cis):
         out['tasks'][TASKS[t]][VARIANTS[v]].update(ci)
+    # Exploratory confidence-rank diagnostics, linked to the same saved tensors.
+    name_index = {r['file_name']: i for i, r in enumerate(cohort['images'][:n])}
+    confidence = {arm: np.full((n, 5, 4, 4), np.nan) for arm in ['clean', 'attacked']}
+    for stage in stages:
+        for line in (folder/f'stage{stage}_records.jsonl').read_text().splitlines():
+            r = json.loads(line); t = TASKS.index(r['task']); s = SEEDS.index(r['seed'])
+            for b, name in enumerate(r['images']):
+                for arm in confidence:
+                    confidence[arm][name_index[name], s, t] = r[f'{arm}_native_confidence_ranks_1_50_100_300'][b]
+    for t, task in enumerate(TASKS):
+        out['tasks'][task]['exploratory_native_confidence'] = {
+            arm+'_median_image_mean_ranks_1_50_100_300': np.median(values[:, :, t].mean(1), axis=0).tolist()
+            for arm, values in confidence.items()}
+    assert all(np.isfinite(v).all() for v in confidence.values())
     # Paired descriptive objective difference, with identical image/start keys.
     difference = attacked[:, :, 0, 4] - attacked[:, :, 1, 4]
     out['paired_target26_many_minus_native'] = dict(mean_native_k_difference=float(difference.mean()),
