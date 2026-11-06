@@ -40,6 +40,7 @@ if __name__=='__main__':
     lines += ['', '- Mẫu500 mới không được gộp với20/30 ảnh cũ. Kết quả giữa hai model nguồn là mô tả, không quy nguyên nhân cho kiến trúc. Negative transfer không đồng nghĩa miễn nhiễm với tấn công tối ưu riêng trên YOLO26.',
       '- Nghiên cứu này không đo latency: elapsed_s là thời gian xử lý PGD để lập kế hoạch tài nguyên. Các timing campaign thất bại vẫn giữ quality=false trong STABILITY_CODEX_20261106.md; không dùng counts500 để làm chúng thành pass.',
       '- Chi phí accuracy của cap vẫn lấy riêng từ full COCO val5000 ở FULL_SEGMENTATION_CODEX_20261106.md; threshold mAP0,001 khác threshold count0,25.',
+      '- Count/attack dùng resize640 vuông trực tiếp; full mAP sạch dùng letterbox640. Hai phép đo không tạo thành đường trade-off accuracy–latency cùng preprocessing. Chưa có AP trên ảnh tấn công trong nghiên cứu500 này.',
       '', '## Việc tiếp theo — chọn 1 trong các cách sau',
       'A. Rà khung bài với dữ liệu lớn hơn → gõ: “Rà bản thảo theo cohort500 mới.”',
       '', '## Đang chờ gì ở tôi',
