@@ -77,8 +77,12 @@ giới hạn cooldown an toàn đã đăng ký cũ. Ước lượng controls-onl
 thực, stable-charging window, bộ nhớ, burst/repeats, thứ tự và tiêu chí coverage.
 Mọi phép đo QA/smoke cũng cần protocol/tag trước và điều kiện máy rảnh/mạng.
 
-`checks.py` mới chỉ là pure logic + own-child contract, đã có kiểm thử giả lập.
-Chưa có adapter cảm biến/process-group Android hay coordinator segmentation;
+`checks.py` có pure logic + own-child contract. Đã bổ sung `linux_observe.py`
+và `posix_runtime.py`, 52 local mock tests và sáu Linux/WSL engineering checks
+(không model/tải benchmark/phone). Các adapter chưa được kiểm trên Android;
+bounded sensor reader chưa thay cho stream lưu toàn bộ telemetry. Chưa có
+coordinator nghỉ/baseline/stable-charging hoàn chỉnh hoặc descendant QA/proot.
+Không coi các kiểm local này là giấy phép triển khai hay mở full;
 không triển khai hoặc chạy file cũ. Kết thúc burst dở không tự retry cùng block.
 Giữ partial raw và accounting theo intention-to-measure; không chỉ phân tích
 các block mát hoàn tất rồi gọi là hiệu ứng toàn bộ.

@@ -169,6 +169,8 @@ def supervise_once(guard, spawn, read, emit, clock, wait):
             wait(1)  # adapter poll/telemetry contract, not a measurement boundary
     except BaseException:
         guard.state = 'END'
-        if child is not None and child.poll() is None:
+        if child is not None:
+            # A failed poll/logger must not prevent cleanup. The owned-child
+            # adapter makes stopping an already-finished group idempotent.
             stop(child)
         raise
