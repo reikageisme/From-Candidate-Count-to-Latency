@@ -105,4 +105,7 @@ sponge-sim/studies/arm_preflight_v2/arm_hardware_metadata.sh -text
 sponge-sim/studies/arm_preflight_v2/hardware_a0d_lock.json -text
 sponge-sim/prereg/PREREG_ARM_HARDWARE_A0D_20261107.md -text
 sponge-sim/results/phone_a36/hardware_a0d_20261107_01/** -text
+sponge-sim/studies/arm_preflight_v2/guard_a0e_lock.json -text
+sponge-sim/prereg/PREREG_ARM_GUARD_A0E_20261107.md -text
+sponge-sim/results/phone_a36/guard_a0e_20261107_01/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
