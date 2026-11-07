@@ -1,6 +1,6 @@
 # Offline audit and draft ARM checks
 
-These files do not replace `e5_phone/run.py`. Separate metadata-only A0/A0B
+These files do not replace `e5_phone/run.py`. Separate metadata-only A0/A0B/A0C
 phone readouts are documented below; no v2 phone Torch workload, affinity QA
 or research timing measurement has been performed.
 Local Ubuntu/WSL engineering checks use own-process metadata, sensor fixtures
@@ -53,6 +53,22 @@ and a sleeping child; their success does not qualify Android/proot.
 - `metadata_only.py` and `battery_paths_only.py` are registered read-only A0
   tools, not load launchers. Phone readouts are documented in
   `docs/reports/A36_TAILSCALE_A0_20261107.md`. Sensor/battery gates remain closed.
+- `termux_power_metadata.sh` performed one separately tagged A0C native-Termux
+  read after the user installed the CLI and invited SSH. All 14 captured files
+  match remote byte hashes; `power_a0c_20261107_01/capture/battery.raw.json`
+  reports 24%, DISCHARGING/UNPLUGGED and temperature35.7. This is saved metadata,
+  not live supervisor telemetry. The main app reports googleplay.2026.10.09;
+  CLI0.59.1 is not the companion APK version. Current Google Play source handles
+  BatteryStatus inside the main app, so API success does not establish that
+  the newly installed companion was necessary or used. No migration is needed.
+- `termux_power.py` parses raw bytes without creating a timestamp. The draft
+  pure joiner requires explicit same-clock query/thermal acquisition intervals,
+  exact registered zone IDs and freshness of BOTH sources. Numeric Celsius is
+  never divided again; plugged alone/FULL/NOT_CHARGING is not charging. Missing,
+  duplicate, contradictory, nonfinite and malformed input rejects. GOOD health
+  is a NEW prospective adapter eligibility condition, not a historical gate.
+  This is not yet wired into a device collector or included in old bundles.
+  See `docs/reports/A36_TERMUX_POWER_A0C_20261107.md` for raw/source limitations.
 - `build_draft_bundle.py` exports source hashes and four unresolved templates
   to a NEW directory. `artifacts/arm_preflight_draft_20261107/bundle_01` is
   DRAFT/UNRUN and refuses load validation. Do not overwrite it or equate DIST
@@ -79,6 +95,7 @@ Tests, without device/load:
 
 ```powershell
 python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_arm_pin_worker.py sponge-sim/tests/test_arm_qa_session.py sponge-sim/tests/test_arm_metadata_only.py sponge-sim/tests/test_arm_draft_bundle.py -q -p no:cacheprovider
+python -m pytest sponge-sim/tests/test_arm_termux_power.py -q -p no:cacheprovider
 ```
 
 Audit, using an output path that does not exist:
@@ -126,5 +143,7 @@ The matched-clock worker and callable session/spawn core are implemented but
 not run under real Torch or on A36. A registered device entry and physical guard QA remain
 missing; fixture PASS is not a profile PASS. A/A/MDE/reference gates still
 belong to the later model study. A0/A0B found no verified live SOC/charging
-source, unreviewed thermal raw scales and CPU raw above the conservative
-70C interpretation. Do not run load or silently discard a hot/ambiguous node.
+source. A0C now captures a working API battery response but supplies no monotonic
+live join or device-qualified collector. Earlier thermal raw scales remain
+unreviewed; earlier CPU raw exceeded the conservative 70C interpretation.
+Do not run load or silently discard a hot/ambiguous node.
