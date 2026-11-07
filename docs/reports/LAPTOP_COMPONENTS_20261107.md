@@ -18,6 +18,8 @@ Cả ba lượt có dữ liệu đầy đủ, đầu vào không thay đổi, s�
 
 ## Phát hiện cần biết
 
+Rà offline sau đó phát hiện bảng PDH theo tên công đoạn bị bỏ sót ở bộ tổng hợp cũ. Counter vẫn có trong raw; đã tạo bản chẩn đoán riêng, không sửa summary hoặc cổng FAIL. Xem `docs/reports/LAPTOP_COMPONENT_DRIFT_20261107.md`.
+
 NMS full có A/A MDE sạch **0,3407300540545993%**, bị tấn công **0,09585090875208305%**, đều dưới ngưỡng 1%. Tuy nhiên 20/22 cờ tham chiếu vẫn khiến lượt này FAIL theo đúng quy tắc đã khóa. Không đổi ngưỡng hoặc bỏ tham chiếu sau khi thấy số liệu.
 
 Trong 20 cờ đó, **19 khối nhanh hơn mốc đầu**, một khối chậm hơn. Trung vị forward tham chiếu đầu là 225,8709 ms, cuối là 210,5462 ms; tỷ số cuối/đầu 0,9321528359784284. Đây là quan sát drift hai chiều; chưa xác định nguyên nhân vật lý. Không đủ căn cứ gọi là quá nhiệt, lỗi turbo, tác động hypervisor hay tiến trình cụ thể. Nguồn: `nms_kernel/full_01/P1_cpu2/raw.jsonl:kind=reference`, trung vị `samples_ns` chia 1e6 và trường `ratio,flagged`; bảng tổng hợp giữ các selector tương ứng.
