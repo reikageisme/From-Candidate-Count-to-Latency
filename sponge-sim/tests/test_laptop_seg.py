@@ -219,3 +219,73 @@ def test_output_release_finishes_computation_and_prevents_cross_call_retention()
         result=m.measure(fn,capture_cpu=True,keep_output=False)
         assert result[2] is None and alive[-1]() is None
         assert result[0]>0 and result[3]>=0
+
+
+def test_defense_kernel_probe_restores_original_on_exception():
+    from types import SimpleNamespace
+    m=load('defense_replay')
+    original=lambda *a:None
+    tv=SimpleNamespace(ops=SimpleNamespace(nms=original))
+    class Pred:
+        def clone(self):return self
+    def broken(pred,**kwargs):raise ValueError('probe failure')
+    with pytest.raises(ValueError):m.observed_suppression(Pred(),broken,tv,{})
+    assert tv.ops.nms is original
+
+
+@pytest.mark.parametrize('setting',[dict(max_det=300,max_nms=300),dict(max_det=50,max_nms=30000)])
+def test_defense_jobs_share_input_but_count_different_boundaries(setting):
+    from types import SimpleNamespace
+    import numpy as np
+    m=load('defense_replay')
+    class Tensor(np.ndarray):
+        def numpy(self):return np.asarray(self)
+        def clone(self):return self.copy()
+        def amax(self,axis):return self.max(axis=axis)
+    pred=np.zeros((1,116,700),dtype=np.float32).view(Tensor);pred[:,4:84]=.5
+    original=lambda boxes,scores,iou:np.arange(len(scores))
+    tv=SimpleNamespace(ops=SimpleNamespace(nms=original))
+    def suppress(p,max_det,max_nms):
+        kernel=min(700,max_nms)
+        tv.ops.nms(np.zeros((kernel,4)),np.zeros(kernel),.45)
+        return np.zeros((min(max_det,kernel//4),38),dtype=np.float32).view(Tensor)
+    calls=[];rows=[];attacked=object()
+    def full(image,**kwargs):calls.append((image,kwargs));return None
+    jobs=m.jobs(lambda x:pred,attacked,lambda p:(p,None),suppress,full,tv,
+                lambda **r:rows.append(r),'image',setting)
+    assert tv.ops.nms is original
+    assert jobs[0][2] is jobs[1][2] and jobs[2][2] is jobs[3][2]
+    assert rows[0]['prediction_sha256']==rows[1]['prediction_sha256']
+    assert rows[0]['kernel_n']==700 and rows[0]['k']==175
+    assert rows[1]['kernel_n']==min(700,setting['max_nms'])
+    assert rows[1]['k']==min(setting['max_det'],rows[1]['kernel_n']//4)
+    for job in jobs:job[2]()
+    assert all(c[0] is attacked for c in calls)
+    assert calls[0][1]==dict(max_det=300,max_nms=30000) and calls[-1][1]==setting
+
+
+def test_defense_analysis_ratio_is_defended_over_same_attacked_baseline(tmp_path):
+    m=load('analyze_attack')
+    cfg=dict(n_images=20,repeats=48,total_only=True,smoke=False,max_reference_flags=2,
+             max_mde_fraction=.01,arms=['baseline','defended'],defense_comparison={'max_det':300,'max_nms':300})
+    (tmp_path/'manifest.json').write_text(json.dumps({'config':cfg}))
+    rows=[dict(kind='reference',flagged=False) for _ in range(22)]
+    rows += [dict(kind='timing',image=f'i{i}',arm=a,stage=s,rep=rep,ns=(100+i)*(2 if a=='baseline' else 1))
+             for i in range(20) for a in cfg['arms'] for s in ('aa_A','aa_B') for rep in range(48)]
+    rows += [dict(kind='pin_start',verify={'passed':True}),dict(kind='pin_end',verify={'passed':True}),dict(kind='done')]
+    save(tmp_path,rows);r=m.analyze(tmp_path)
+    assert r['quality_pass'] and r['contrasts']['total']['geometric_ratio']==.5
+    assert r['contrasts']['total']['ci95']==[.5,.5]
+    assert 'baseline_medians_ms' in r['contrasts']['total'] and 'clean_medians_ms' not in r['contrasts']['total']
+    assert r['aa']['baseline']['mde_fraction']==r['aa']['defended']['mde_fraction']==0
+    rows.pop(22);save(tmp_path,rows)
+    assert not m.analyze(tmp_path)['quality_pass']
+
+
+def test_prespecified_defense_signflip_and_holm():
+    m=load('defense_stats')
+    assert m.exact_signflip([1,2,3])==.25
+    assert m.exact_signflip([1,1,-1])==1
+    assert m.exact_signflip([0,0,0])==1
+    assert m.holm([.03,.04])==[.06,.06]
+    assert m.holm([1,.001])==[1,.002]

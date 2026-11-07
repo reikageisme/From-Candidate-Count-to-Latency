@@ -185,12 +185,12 @@ def worker(args):
         pred = next(t for t in ts if t.ndim == 3 and t.shape[1] == 116)
         proto = next(t for t in ts if t.ndim == 4 and t.shape[1] == 32)
         return pred, proto[0]
-    def suppress(pred):
+    def suppress(pred, max_det=300, max_nms=30000):
         return nms.non_max_suppression(pred, conf_thres=.25, iou_thres=.45,
-                                       nc=80, max_det=300, max_nms=30000)[0]
-    def full(image):
+                                       nc=80, max_det=max_det, max_nms=max_nms)[0]
+    def full(image, max_det=300, max_nms=30000):
         pred, proto = pred_proto(net(image))
-        det = suppress(pred)
+        det = suppress(pred, max_det=max_det, max_nms=max_nms)
         if not len(det):
             return None
         return ops.process_mask_native(proto, det[:, 6:], det[:, :4], (640, 640))
@@ -216,6 +216,9 @@ def worker(args):
             for _ in range(cfg['global_warmup']):
                 if attacked is None:
                     net(images[0])
+                elif cfg.get('defense_comparison'):
+                    setting=cfg['defense_comparison']
+                    full(attacked[0]);full(attacked[0],max_det=setting['max_det'],max_nms=setting['max_nms'])
                 else:
                     full(images[0]);full(attacked[0])
             if pdh is not None:
@@ -237,7 +240,12 @@ def worker(args):
                 if attacked is not None:
                     from attack_replay import jobs,balanced_orders,total_orders,carryover_orders
                     total_only=cfg.get('total_only',False)
-                    work=jobs(net,image,attacked[ix],pred_proto,suppress,full,ops,write,path.stem,total_only)
+                    if cfg.get('defense_comparison'):
+                        from defense_replay import jobs as defense_jobs
+                        work=defense_jobs(net,attacked[ix],pred_proto,suppress,full,torchvision,
+                                          write,path.stem,cfg['defense_comparison'])
+                    else:
+                        work=jobs(net,image,attacked[ix],pred_proto,suppress,full,ops,write,path.stem,total_only)
                     for _,_,fn,setup in work:
                         for _ in range(cfg['warmup_per_image']):fn(*setup())
                     if cfg.get('balance_carryover',False):
