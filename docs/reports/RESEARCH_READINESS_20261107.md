@@ -34,6 +34,8 @@ Lệnh xác nhận **12 bảng và 815 mục số/nguồn** khớp một lần s
 
 Các trạng thái trên được đọc từ gate hiện hành: hai `attack_summary.json` của CPU đạt; hai `summary_verified.json` của mask CPU4/GPU đạt; `stability_full_20261106/confirmation_summary.json:stable=false`; nhánh phòng thủ và công đoạn giữ nguyên FAIL. Không đánh giá lại các gate bằng bộ tiêu chí mới.
 
+Cập nhật sau audit: đã chạy một smoke mới trên hai P-core với worker toàn trình đã sửa; kiểm ghim đạt nhưng 2/4 tham chiếu bị cờ, full bị hủy. Xem `LAPTOP_PCORES_20261107.md`. Đã có thêm raw chẩn đoán nhiều core, còn yêu cầu timing nhiều core đạt chất lượng vẫn chưa hoàn tất. Generator hiện giữ bắt buộc thêm phần âm này, tổng cộng sáu phần phụ lục.
+
 Manifest `sponge-sim/results/e7_gpu/final/runs/e7/manifest.json:train_images` có đúng 100 ảnh. Đó là track patch lịch sử; không nhầm với năm khởi tạo của nghiên cứu phân đoạn. Yêu cầu tăng tập tối ưu đã có bằng chứng ở track này, nên không cần chạy lại chỉ vì review cũ nói bốn ảnh.
 
 ### Đã kiểm cutoff bằng từng lượt raw

@@ -84,4 +84,6 @@ docs/reports/research_readiness_20261107_01/** -text
 sponge-sim/prereg/PREREG_LAPTOP_PCORES_20261107.md -text
 sponge-sim/results/laptop_pcores_20261107/** -text
 sponge-sim/tests/test_laptop_pcores.py -text
+paper_en/segmentation_extension/laptop_pcores* -text
+paper_en/segmentation_extension/make_pcores.py -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text

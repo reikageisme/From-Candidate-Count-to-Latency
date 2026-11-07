@@ -12,7 +12,7 @@ import sys
 import pytest
 
 PAPER = Path(__file__).parents[2]/'paper_en'
-SECTIONS = ('nested1500', 'laptop_cpu', 'laptop_defense', 'laptop_components', 'laptop_reference_trace')
+SECTIONS = ('nested1500', 'laptop_cpu', 'laptop_defense', 'laptop_components', 'laptop_reference_trace', 'laptop_pcores')
 
 
 def extension():
