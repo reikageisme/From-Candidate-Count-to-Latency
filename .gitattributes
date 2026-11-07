@@ -19,4 +19,8 @@ experiments/test_extended_evaluation.py -text
 sponge-sim/results/large_seed_20261106/** -text
 paper_en/segmentation_extension/nested1500.tex -text
 paper_en/segmentation_extension/nested1500_sources.json -text
+# New laptop CPU smoke: retain byte identities of locked source/config/raw.
+sponge-sim/studies/laptop_seg/** -text
+sponge-sim/results/laptop_seg_20261107/** -text
+sponge-sim/prereg/PREREG_LAPTOP_SEG_SMOKE_20261107.md -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text

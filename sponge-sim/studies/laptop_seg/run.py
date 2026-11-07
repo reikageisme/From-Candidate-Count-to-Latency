@@ -1,0 +1,259 @@
+"""CPU-only smoke/A-A, fresh process per profile. No attack optimization.
+
+Design derived from studies/stability_pipeline/run.py and m2_confirm/run.py;
+original file SHA256s are bound in lock.json. Old runners/raw are untouched.
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes
+import gc
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import uuid
+
+SIM = Path(__file__).resolve().parents[2]
+REPO = SIM.parent
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def power_mode():
+    out = {}
+    dll = ctypes.WinDLL('powrprof')
+    for name in ('PowerGetUserConfiguredACPowerMode', 'PowerGetEffectiveOverlayScheme'):
+        buf = (ctypes.c_ubyte*16)()
+        fn = getattr(dll, name)
+        fn.argtypes, fn.restype = [ctypes.c_void_p], ctypes.c_ulong
+        code = fn(ctypes.byref(buf))
+        if code:
+            raise RuntimeError(f'{name} failed: {code}')
+        out[name] = str(uuid.UUID(bytes_le=bytes(buf)))
+    return out
+
+
+def aa_order(rep, image_index):
+    stages = ['forward', 'total']
+    if (rep//2+image_index) % 2:
+        stages.reverse()
+    return [(s, label) for s in stages for label in
+            (['A', 'B'] if (rep+image_index+stages.index(s)) % 2 == 0 else ['B', 'A'])]
+
+
+def load_lock(path):
+    lock = json.loads(path.read_text())
+    for p, expected in lock['source_sha256'].items():
+        if sha(REPO/p) != expected:
+            raise RuntimeError(f'locked source changed: {p}')
+    for row in lock['files']:
+        if sha(REPO/row['path']) != row['sha256']:
+            raise RuntimeError(f'locked input changed: {row["path"]}')
+    return lock
+
+
+def worker(args):
+    lock = load_lock(args.lock)
+    cfg = lock['config']
+    cpus = lock['profiles'][args.profile]
+    import psutil
+    proc = psutil.Process()
+    proc.cpu_affinity(cpus)              # before torch imports / thread pools
+    assert sorted(proc.cpu_affinity()) == cpus
+    os.environ['OMP_NUM_THREADS'] = str(len(cpus))
+    os.environ['MKL_NUM_THREADS'] = str(len(cpus))
+    os.environ['OPENBLAS_NUM_THREADS'] = str(len(cpus))
+    import torch
+    torch.manual_seed(20261107)
+    torch.set_num_threads(len(cpus))
+    torch.set_num_interop_threads(1)
+    import torchvision                 # fixed compiled NMS, before Ultralytics
+    import ultralytics
+    from ultralytics import YOLO
+    from ultralytics.utils import nms, ops
+    import numpy as np
+    sys.path.insert(0, str(SIM/'src'))
+    from sponge_sim import hw
+    if (torch.__version__, torchvision.__version__) != tuple(lock['versions'][k] for k in ('torch', 'torchvision')):
+        raise RuntimeError('runtime version changed')
+    if ultralytics.__version__ != lock['versions']['ultralytics']:
+        raise RuntimeError('Ultralytics version changed')
+    if sha(nms.__file__) != lock['nms_source_sha256'] or sha(ops.__file__) != lock['ops_source_sha256']:
+        raise RuntimeError('runtime source changed')
+    assert 'torchvision.ops.nms' in Path(nms.__file__).read_text(encoding='utf-8')
+    args.run_dir.mkdir(parents=True, exist_ok=False)
+    power0 = hw.power_snapshot()
+    if power0['power_plugged'] is not True:
+        raise RuntimeError('AC power required')
+    if power_mode() != lock['power_mode']:
+        raise RuntimeError('power mode changed since lock')
+    manifest = dict(experiment='LAPTOP-SEG-SMOKE', smoke=True, profile=args.profile,
+                    cpu_set=cpus, config=cfg, lock_sha256=sha(args.lock),
+                    tag=args.tag, prereg_commit=args.commit, hardware=hw.cpu_topology(),
+                    power_start=power0, versions=lock['versions'],
+                    power_mode_start=power_mode(),
+                    torch_threads=torch.get_num_threads(), interop_threads=torch.get_num_interop_threads(),
+                    parallel_info=torch.__config__.parallel_info(),
+                    inputs=[r for r in lock['files'] if r['path'].endswith('_inputs.pt')],
+                    thermal_telemetry='unavailable; no inference about actual CPU temperature',
+                    backend='torchvision.ops.nms inside locked Ultralytics wrapper',
+                    omp={k:os.environ[k] for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS')})
+    (args.run_dir/'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    fh = (args.run_dir/'raw.jsonl').open('x', encoding='utf-8')
+    pending = []
+    def write(**row):
+        pending.append(dict(wall_utc=time.time(), **row))
+    def flush():
+        for row in pending:
+            fh.write(json.dumps(row, allow_nan=False)+'\n')
+        fh.flush()
+        pending.clear()
+    def timed(fn):
+        enabled = gc.isenabled()
+        gc.disable()
+        try:
+            t0 = time.perf_counter_ns()
+            result = fn()
+            ns = time.perf_counter_ns()-t0
+            return ns, t0, result
+        finally:
+            if enabled:
+                gc.enable()
+    def verify(label):
+        v = hw.verify_pin(cpus, seconds=cfg['pin_seconds'], threads=2*len(cpus),
+                          min_effective=.5 if len(cpus)==1 else .7*len(cpus))
+        torch.set_num_threads(len(cpus))
+        write(kind=label, verify=v, affinity=proc.cpu_affinity())
+        flush()
+        if not v['passed']:
+            raise RuntimeError('pin load gate failed')
+    net = YOLO(str(REPO/lock['weights_path'])).model.eval().float().cpu()
+    for p in net.parameters():
+        p.requires_grad_(False)
+    paths = [REPO/p for p in lock['input_paths'][:cfg['n_images']]]
+    images = [torch.load(p, map_location='cpu', weights_only=True)['clean'].contiguous() for p in paths]
+    for image in images:
+        assert image.shape == (1, 3, 640, 640) and image.dtype == torch.float32 and torch.isfinite(image).all()
+    def tensors(raw):
+        if torch.is_tensor(raw):
+            yield raw
+        elif isinstance(raw, (tuple, list)):
+            for x in raw:
+                yield from tensors(x)
+        elif isinstance(raw, dict):
+            for x in raw.values():
+                yield from tensors(x)
+    def pred_proto(raw):
+        ts = list(tensors(raw))
+        pred = next(t for t in ts if t.ndim == 3 and t.shape[1] == 116)
+        proto = next(t for t in ts if t.ndim == 4 and t.shape[1] == 32)
+        return pred, proto[0]
+    def suppress(pred):
+        return nms.non_max_suppression(pred, conf_thres=.25, iou_thres=.45,
+                                       nc=80, max_det=300, max_nms=30000)[0]
+    def full(image):
+        pred, proto = pred_proto(net(image))
+        det = suppress(pred)
+        if not len(det):
+            return None
+        return ops.process_mask_native(proto, det[:, 6:], det[:, :4], (640, 640))
+    reference0 = None
+    def reference(block):
+        nonlocal reference0
+        for _ in range(cfg['reference_warmup']):
+            net(images[0])
+        samples = [timed(lambda: net(images[0]))[0] for _ in range(cfg['reference_samples'])]
+        median = float(np.median(samples))
+        reference0 = median if reference0 is None else reference0
+        write(kind='reference', block=block, samples_ns=samples, ratio=median/reference0,
+              flagged=abs(median/reference0-1) > .03)
+    try:
+        with torch.inference_mode():
+            verify('pin_start')
+            for _ in range(cfg['global_warmup']):
+                net(images[0])
+            # Same-input duplicate labels are A/A, not an attack comparison.
+            reference('start')
+            for ix, (path, image) in enumerate(zip(paths, images)):
+                if hw.power_snapshot()['power_plugged'] is not True:
+                    raise RuntimeError('AC power lost')
+                if sorted(proc.cpu_affinity()) != cpus:
+                    raise RuntimeError('affinity changed')
+                if power_mode() != lock['power_mode']:
+                    raise RuntimeError('power mode changed in run')
+                reference(ix)
+                pred, proto = pred_proto(net(image))
+                det = suppress(pred)
+                write(kind='counts', image=path.stem, n_tau=int((pred[:, 4:84].amax(1)>.25).sum()),
+                      k=len(det), proto_shape=list(proto.shape))
+                for _ in range(cfg['warmup_per_image']):
+                    net(image); full(image)
+                for rep in range(cfg['repeats']):
+                    for pos, (stage, label) in enumerate(aa_order(rep, ix)):
+                        fn = (lambda: net(image)) if stage == 'forward' else (lambda: full(image))
+                        ns, start, _ = timed(fn)
+                        write(kind='timing', image=path.stem, block=ix, stage=stage,
+                              label=label, rep=rep, position=pos, ns=ns, t_start_ns=start)
+                flush()
+            reference('end')
+            verify('pin_end')
+        power_end = hw.power_snapshot()
+        if power_end['power_plugged'] is not True or power_mode() != lock['power_mode']:
+            raise RuntimeError('power condition changed at end')
+        write(kind='done', affinity=proc.cpu_affinity(), power_end=power_end, power_mode_end=power_mode())
+    except BaseException as e:
+        write(kind='aborted', error=type(e).__name__, message=str(e))
+        raise
+    finally:
+        flush()
+        fh.close()
+
+
+def campaign(args):
+    lock = load_lock(args.lock)
+    args.run_dir.mkdir(parents=True, exist_ok=False)
+    # One timing worker at a time. Parent blocks without reading progress.
+    with (args.run_dir/'campaign.json').open('x', encoding='utf-8') as f:
+        json.dump(dict(tag=args.tag, commit=args.commit, lock_sha256=sha(args.lock),
+                       user_idle=args.user_idle, smoke=True), f, indent=2)
+    time.sleep(lock['config']['settle_s'])
+    statuses = []
+    for ix, profile in enumerate(lock['profiles']):
+        if ix:
+            time.sleep(lock['config']['between_profiles_s'])
+        cmd = [sys.executable, __file__, '--lock', str(args.lock), '--run-dir', str(args.run_dir/profile),
+               '--tag', args.tag, '--commit', args.commit, '--profile', profile]
+        with (args.run_dir/f'{profile}.log').open('x', encoding='utf-8') as log:
+            try:
+                result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT,
+                                        timeout=lock['config']['worker_timeout_s'])
+                statuses.append(dict(profile=profile, returncode=result.returncode))
+            except subprocess.TimeoutExpired:
+                statuses.append(dict(profile=profile, timeout=True))
+        # Failure is retained; the fixed second profile is not a retry.
+    with (args.run_dir/'campaign_done.json').open('x', encoding='utf-8') as f:
+        json.dump(statuses, f, indent=2)
+    print('SMOKE_CAMPAIGN_FINISHED', json.dumps(statuses), flush=True)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--lock', type=Path, required=True)
+    ap.add_argument('--run-dir', type=Path, required=True)
+    ap.add_argument('--tag', required=True)
+    ap.add_argument('--commit', required=True)
+    ap.add_argument('--profile', choices=['P1_cpu2', 'P2'])
+    ap.add_argument('--user-idle', default='')
+    args = ap.parse_args()
+    if args.profile:
+        worker(args)
+    elif args.user_idle:
+        campaign(args)
+    else:
+        ap.error('user idle declaration required for campaign')
