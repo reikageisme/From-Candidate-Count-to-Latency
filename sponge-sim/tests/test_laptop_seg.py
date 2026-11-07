@@ -120,3 +120,33 @@ def test_pdh_descriptive_correlations_preserve_undefined_and_missing():
     assert m.correlation([(1,None),(2,3)])['n']==1
     assert m.correlation([(1,3),(2,2),(3,1)])['spearman']==-1
     assert m.describe([None,0,200])==dict(valid=2,minimum=0,median=100,maximum=200)
+
+
+def test_app_separation_never_empty_mask():
+    m=load('separate_app')
+    assert m.restricted([0,1,2,3,4])==[0,1,4]
+    with pytest.raises(RuntimeError):m.restricted([2,3])
+
+
+def test_app_restore_handles_new_children_and_preserves_manual_changes(monkeypatch):
+    from types import SimpleNamespace
+    m=load('separate_app')
+    class P:
+        def __init__(self,pid,mask,parent=None):self.pid,self.mask,self.parent=pid,mask,parent
+        def create_time(self):return self.pid*10
+        def name(self):return 'helper'
+        def cpu_affinity(self,mask=None):
+            if mask is not None:self.mask=mask
+            return self.mask
+        def parents(self):return [] if self.parent is None else [self.parent]
+        def children(self,recursive):return [new,changed]
+    root=P(1,[0,1,4]);new=P(2,[0,1,4],root);changed=P(3,[0],root)
+    procs={p.pid:p for p in [root,new,changed]}
+    monkeypatch.setattr(m.psutil,'Process',lambda pid:procs[pid])
+    sep=m.Separation.__new__(m.Separation);sep.root=root;sep.file=SimpleNamespace(close=lambda:None)
+    sep.records={(1,10):dict(pid=1,created=10,old=[0,1,2,3,4],new=[0,1,4]),
+                 (3,30):dict(pid=3,created=30,old=[0,1,2,3,4],new=[0,1,4])}
+    events=[];sep.write=events.append;sep.restore()
+    assert root.mask==new.mask==[0,1,2,3,4]
+    assert changed.mask==[0]
+    assert any(r['kind']=='restore_skipped_changed_mask' for r in events)
