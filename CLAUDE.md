@@ -6,7 +6,7 @@ Nhóm: Phạm Tuấn Anh, Mai Quốc Bảo; GVHD và tác giả liên hệ: Đin
 ## Luận điểm đang theo đuổi (hướng A + C)
 - A: số ứng viên trước NMS (N_tau) là proxy KHÔNG dự đoán được độ trễ/suy giảm dịch vụ; chỉ ra vùng proxy đúng và vùng sai.
 - C: bản đồ điều kiện (backend × class-aware/agnostic × cap top-k × tau × số core CPU × chu kỳ phát) cho biết khi nào tấn công NMS thành lỗ hổng sẵn sàng.
-- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core" và "điện thoại Arm (Galaxy A36)". Có một thiết bị Arm (điện thoại, xem mục dưới), KHÔNG phải board nhúng/edge triển khai thực địa.
+- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core" và "điện thoại Arm (Galaxy A36)". A36 được dùng như thiết bị ARM đại diện để phát triển/kiểm thử cùng pipeline dự kiến chạy trên board nhúng. Kết quả ghi đúng Snapdragon 6 Gen 3/Android/Termux/proot và RAM thực tế; chưa phải số liệu Raspberry Pi hay triển khai thực địa. Người dùng báo RAM8GB, cần đối chiếu khi lấy metadata. Pi4 2GB mới là thiết bị đang cân nhắc mua, chưa có kết quả.
 
 ## Quy tắc cứng (không thương lượng)
 1. KHÔNG xóa, di chuyển, ghi đè dữ liệu thô hay kết quả đã chạy (`outputs/**`). Muốn dọn: đề xuất danh sách, chờ duyệt.
@@ -53,7 +53,8 @@ Bản thảo tiếng Anh: `paper_en/`. Thí nghiệm: E1 (tiêm), E5 (A/A), E5-p
 - Ngoại lệ mạng (đã được người dùng cho phép): cài proot-distro + Ubuntu trong Termux, rồi cài python3, pip, git, torch trong Ubuntu. Ngoại lệ này CHỈ áp dụng trong lúc CÀI ĐẶT. Sau khi cài xong, quy tắc cứng số 7 "không dùng mạng" áp dụng cho cả điện thoại: không tải thêm gói hay dữ liệu.
 - Khi ĐO thật (A/A, E5, smoke có ghi thời gian): người dùng tắt mạng di động trên điện thoại, giữ Wi-Fi ở mức tối thiểu hoặc tắt hẳn nếu SSH không cần giữ liên tục. Nếu phải tắt Wi-Fi, chạy phép đo nền trên điện thoại (log ra file trong `~/sponge-sim`), rồi lấy kết quả sau khi Wi-Fi bật lại. Không đo khi mạng di động đang bật. PREREG_E5_phone phải ghi trạng thái mạng của từng lần đo, và Claude chờ người dùng xác nhận trước khi bắt đầu.
 - Cấm: `rm`/`rmdir` ngoài thư mục `sponge-sim` qua SSH; tắt/khởi động lại máy; đổi cài đặt hệ thống Android.
-- Kết thúc việc: tắt sshd trên điện thoại bằng `ssh ... "pkill sshd"` để không để cổng mở.
+- **Quy tắc mới theo người dùng 07/11/2026:** giữ sshd mở xuyên suốt chiến dịch đo và kiểm thử ARM trên điện thoại. KHÔNG tắt sshd sau từng bước metadata, test, phiên đọc cảm biến, cooldown hay tạm dừng vì pin/nhiệt; chỉ tắt khi đã xong toàn bộ đo/test ARM cần thiết trên điện thoại hoặc người dùng yêu cầu rõ. Quy tắc này thay thế chỉ dẫn tắt SSH sau mỗi phiên trước đây; các log đóng SSH cũ là lịch sử, không phải việc cần lặp lại.
+- Giữ SSH mở không đồng nghĩa chạy tải khi thiếu điều kiện: mọi phép đo vẫn cần PREREG/tag, cảm biến và kiểm tự dừng đã xác minh, pin/sạc và xác nhận máy rảnh/mạng như trên. Không đổi cài đặt Android hoặc mở cổng/đổi xác thực ngoài phạm vi người dùng cho phép.
 - Kết quả đo lấy về `sponge-sim/results/phone_a36/`. Mọi lần đo trên điện thoại phải có PREREG riêng (PREREG_E5_phone.md) và chờ người dùng xác nhận máy rảnh (sạc, không dùng tay, Không làm phiền, tắt tiết kiệm pin) trước khi chạy đầy đủ.
 
 ## Quy ước báo cáo (bắt buộc cho mọi phiên, mọi báo cáo cuối việc)
