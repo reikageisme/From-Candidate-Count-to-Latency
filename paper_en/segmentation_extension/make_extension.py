@@ -97,6 +97,10 @@ def main():
     if laptop.exists():
         sources['paper_en/segmentation_extension/laptop_cpu.tex']=hashlib.sha256(laptop.read_bytes()).hexdigest()
         lines.append(r'\input{segmentation_extension/laptop_cpu}')
+    defense=OUT/'laptop_defense.tex'
+    if defense.exists():
+        sources['paper_en/segmentation_extension/laptop_defense.tex']=hashlib.sha256(defense.read_bytes()).hexdigest()
+        lines.append(r'\input{segmentation_extension/laptop_defense}')
     (OUT/'extension.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     (OUT/'sources.json').write_text(json.dumps(sources,indent=2))
     import matplotlib

@@ -57,7 +57,7 @@ Chưa có bằng chứng về DoS, deadline miss, camera, Pi4/Pi5 hoặc độ �
 
 ## Việc tiếp theo — chọn 1 trong các cách sau
 
-A. Đo phòng thủ giới hạn ứng viên trước NMS so với giới hạn output, trên cùng tensor tấn công → gõ: “Tiếp tục đo phòng thủ”. Đây là hướng đang chuẩn bị theo ủy quyền tiếp tục; phải có protocol/tag/cổng chất lượng riêng trước phép đo mới.
+A. Tiếp tục kiểm cơ chế và CPU nhiều luồng → gõ: “Tiếp tục kiểm cơ chế và nhiều luồng”. Phòng thủ đã hoàn tất theo protocol riêng: pre300 full đạt, out50 smoke không đạt/full hủy; xem `LAPTOP_DEFENSE_20261107.md`.
 
 B. Chuyển sang hoàn thiện supervisor nhiệt/pin và kiểm thread pool điện thoại, chưa chạy tải → gõ: “Tiếp tục hoàn thiện runner A36”.
 

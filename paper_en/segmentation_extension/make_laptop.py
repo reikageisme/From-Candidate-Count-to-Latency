@@ -39,7 +39,11 @@ def main():
               r'The second session was registered after inspecting the first and reused its configuration without searching additional repeats or cores. Similar estimates are descriptive repeatability evidence, not an equivalence test. Neither session isolates NMS from mask work because isolated-stage profiling was omitted from this corrected total-only schedule. The installed native renderer chunks floating-point interpolation and returns uint8 masks; a monolithic full-float mask allocation is not assumed. Legacy shared hardware-helper line-ending differences between Git and executed working bytes are disclosed in the audit receipt; the prospective lock binds the exact executed SHA.',
               r'This result supports increased prepared-tensor computation cost in two sessions on one laptop and one model. It does not establish service denial, deadline misses, camera robustness, universal/localized patch effectiveness, ARM/Pi behavior, or timing validity for the separate 1500-image count cohort. No failed session is pooled into these estimates.']
     (OUT/'laptop_cpu.tex').write_text('\n'.join(lines)+'\n', encoding='utf-8')
-    (OUT/'laptop_cpu_sources.json').write_text(json.dumps(records, indent=2), encoding='utf-8')
+    sources=[dict({k:v for k,v in record.items() if k!='summary'},
+                  selected_values={k:record['summary'][k] for k in
+                                   ('quality_pass','aa','contrasts','flags','n_references')})
+             for record in records]
+    (OUT/'laptop_cpu_sources.json').write_text(json.dumps(sources, indent=2), encoding='utf-8')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

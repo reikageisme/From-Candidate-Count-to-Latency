@@ -44,4 +44,6 @@ paper_en/segmentation_extension/laptop_cpu.tex -text
 paper_en/segmentation_extension/laptop_cpu_sources.json -text
 sponge-sim/prereg/PREREG_LAPTOP_DEFENSE_20261107.md -text
 sponge-sim/results/laptop_defense_20261107/** -text
+paper_en/segmentation_extension/laptop_defense.tex -text
+paper_en/segmentation_extension/laptop_defense_sources.json -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
