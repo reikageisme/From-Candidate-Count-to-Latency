@@ -59,11 +59,33 @@ def test_event_ack_mismatch_and_exclusive_event_sequence(monkeypatch,tmp_path):
 def test_sensor_error_keeps_raw_and_never_reuses_last_good_frame(monkeypatch,tmp_path):
     frames=iter([dict(errors=[],reading=dict(sampled_s=0,zones_c={'cpu':50},battery_c=35,battery_pct=50,charging=True)),
                  dict(errors=[{'error':'PermissionError'}],reading=None,raw={'sensor':'denied'})])
-    monkeypatch.setattr(rt,'helper',lambda *a:next(frames))
-    reader=rt.BoundedSensors(tmp_path/'spec.json','sha',tmp_path,1)
+    def helper(mode,args,payload,*rest):
+        frame=next(frames)
+        return dict(frame=frame,capture_sha256=rt.json_sha(dict(sequence=payload['sequence'],config_sha256='sha',frame=frame)))
+    monkeypatch.setattr(rt,'helper',helper)
+    reader=rt.BoundedSensors(tmp_path/'spec.json','sha',tmp_path,1,tmp_path/'frames')
     assert reader.read().battery_c==35
     with pytest.raises(RuntimeError,match='invalid sensor'):reader.read()
     assert reader.last_frame['reading'] is None and reader.last_frame['raw']['sensor']=='denied'
+    with pytest.raises(RuntimeError,match='new session required'):reader.read()
+
+
+def test_sensor_timeout_clears_latest_and_poison_prevents_retry(monkeypatch,tmp_path):
+    reader=rt.BoundedSensors(tmp_path/'spec.json','sha',tmp_path,1,tmp_path/'frames')
+    reader.last_frame={'old':'good'}
+    def fail(*a):raise rt.subprocess.TimeoutExpired('sensor',1)
+    monkeypatch.setattr(rt,'helper',fail)
+    with pytest.raises(rt.subprocess.TimeoutExpired):reader.read()
+    assert reader.last_frame is None and reader.sequence==1 and reader.failed
+    with pytest.raises(RuntimeError,match='new session'):reader.read()
+    assert reader.sequence==1
+
+
+def test_sensor_capture_bad_ack_is_fatal(monkeypatch,tmp_path):
+    reader=rt.BoundedSensors(tmp_path/'spec.json','sha',tmp_path,1,tmp_path/'frames')
+    monkeypatch.setattr(rt,'helper',lambda *a:dict(frame={'errors':[]},capture_sha256='wrong'))
+    with pytest.raises(RuntimeError,match='capture ACK'):reader.read()
+    assert reader.failed
 
 
 def test_poll_exception_still_terminates_measurement_child():

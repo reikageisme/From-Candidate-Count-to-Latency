@@ -12,9 +12,12 @@ import select
 import signal
 import sys
 import tempfile
+import time
 
 import linux_observe as observe
+from checks import Guard,Policy
 from posix_runtime import BoundedEvents,BoundedSensors,OwnGroup,stop_group
+from session import SessionConfig,run_session
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -24,7 +27,7 @@ def main(root):
     root=root.resolve();root.mkdir(parents=True,exist_ok=False)
     result=dict(status='INCOMPLETE',scope='LOCAL_LINUX_ENGINEERING_ONLY_NOT_A36_NO_LOAD_BENCHMARK',checks={})
     source=Path(__file__).resolve().parent
-    result['source_sha256']={f:sha(source/f) for f in ('checks.py','linux_observe.py','posix_runtime.py','local_linux_check.py')}
+    result['source_sha256']={f:sha(source/f) for f in ('checks.py','linux_observe.py','posix_runtime.py','session.py','local_linux_check.py')}
     try:
         before=observe.collect_threads();assert before['complete']
         allowed=sorted(os.sched_getaffinity(0));chosen=allowed[0]
@@ -43,7 +46,7 @@ def main(root):
                   soc_path=str(root/'soc'),status_path=str(root/'status'),charging_values=['Charging'],
                   known_status_values=['Charging','Discharging'])
         config=root/'sensor_spec.json';config.write_text(json.dumps(spec))
-        reader=BoundedSensors(config,sha(config),root,3)
+        reader=BoundedSensors(config,sha(config),root,3,root/'frames')
         reading=reader.read();assert reading.zones_c=={'fixture_cpu':50} and reading.battery_c==35
         result['checks']['bounded_fixture_sensor_read']=True
         result['fixture_frame']=reader.last_frame
@@ -55,6 +58,11 @@ def main(root):
         try:reader.read()
         except RuntimeError:result['checks']['unknown_power_rejected']=True
         else:raise AssertionError('unknown battery status accepted')
+        captures=[json.loads(p.read_text()) for p in sorted((root/'frames').glob('*.json'))]
+        assert len(captures)==2 and captures[0]['frame']['reading'] is not None
+        assert captures[1]['frame']['errors'] and captures[1]['frame']['reading'] is None
+        assert captures[1]['frame']['raw'][str(root/'status')]=='Unknown'
+        result['checks']['all_valid_and_invalid_frames_captured']=True
         (root/'status').write_text('Charging')
         # FIFO is in a fresh Linux tmp directory: DrvFS may not support FIFOs.
         fifo=Path(tempfile.mkdtemp(prefix='sponge-local-unit-'))/'blocked_sensor'
@@ -62,7 +70,7 @@ def main(root):
         spec['zones'][0]['path']=str(fifo)
         blocked=root/'blocked_spec.json';blocked.write_text(json.dumps(spec))
         import subprocess
-        try:BoundedSensors(blocked,sha(blocked),root,2).read()
+        try:BoundedSensors(blocked,sha(blocked),root,2,root/'blocked_frames').read()
         except subprocess.TimeoutExpired:result['checks']['sensor_helper_timeout_rejected']=True
         else:raise AssertionError('potentially blocked reader did not time out')
         code=('import signal,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);'
@@ -77,6 +85,23 @@ def main(root):
         finally:
             stop_group(child)
             child.process.stdout.close()
+        session_reader=BoundedSensors(config,sha(config),root,3,root/'session_frames')
+        session_events=BoundedEvents(root/'session_events',root,3)
+        guard=Guard(Policy(frozenset({'fixture_cpu'}),worker_timeout_s=10))
+        plan=[('sleeping_fixture',lambda:OwnGroup([sys.executable,'-c','import time;time.sleep(.2)'],root))]
+        controlled=run_session(guard,plan,session_reader.read,session_events.emit,
+                               time.monotonic,time.sleep,SessionConfig(stable_power_s=2,poll_s=1))
+        result['coordinator_result']=controlled
+        assert controlled['status']=='control_flow_completed' and controlled['terminal_journal_ack']
+        assert controlled['study_quality']=='NOT_ASSESSED' and controlled['bursts'][0]['rest']['elapsed_s']>=60
+        result['checks']['session_preload_power_baseline_and_60s_rest']=True
+        files=sorted((root/'session_frames').glob('*.json'))
+        assert [p.name for p in files]==[f'{i:06d}.json' for i in range(1,session_reader.sequence+1)]
+        assert all(json.loads(p.read_text())['config_sha256']==sha(config) for p in files)
+        terminal=json.loads(sorted((root/'session_events').glob('*.json'))[-1].read_text())['event']
+        assert terminal['kind']=='session_terminal' and terminal['result']['status']=='control_flow_completed'
+        assert 'terminal_journal_ack' not in terminal['result']
+        result['checks']['session_all_frames_and_terminal_ACK_retained']=True
         logger.emit(dict(kind='engineering_checks_complete'))
         result['status']='LOCAL_ENGINEERING_CHECKS_PASSED_NOT_DEVICE_QUALIFIED'
     except BaseException as e:

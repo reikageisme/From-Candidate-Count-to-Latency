@@ -94,6 +94,7 @@ class Guard:
         self.state = 'READY'
         self.stops = 0
         self.cooling_since = None
+        self.session_started = False
 
     def observe(self, reading, now):
         if self.state == 'END':
@@ -123,13 +124,15 @@ class Guard:
         self.stops = 0
 
 
-def supervise_once(guard, spawn, read, emit, clock, wait):
+def supervise_once(guard, spawn, read, emit, clock, wait, *, poll_s=1):
     """One own-child burst; adapters MUST bound read/emit latency.
 
-    No OS/device adapter ships here: this is a contract tested with fake child
-    processes, NOT a replacement ready for phone runs. Child adapter must own
+    Candidate OS adapters are separate, NOT a device-qualified phone runner.
+    Child adapter must own
     its process group and expose poll/terminate/wait/kill. Never target by name.
     """
+    if isinstance(poll_s,bool) or not math.isfinite(poll_s) or poll_s<=0:
+        raise ValueError('positive finite polling cadence required')
     def stop(child):
         child.terminate()
         try:
@@ -146,6 +149,7 @@ def supervise_once(guard, spawn, read, emit, clock, wait):
             return reason
         child = spawn()
         start = clock()
+        emit(dict(kind='worker_started', pgid=getattr(child,'pgid',None), started_s=start))
         while True:
             reason = guard.observe(read(), clock())
             if reason != 'ok':
@@ -164,9 +168,10 @@ def supervise_once(guard, spawn, read, emit, clock, wait):
                     emit(dict(kind='completed', code=code))
                     return 'completed'
                 guard.state = 'END'
+                stop(child)
                 emit(dict(kind='aborted', reason='worker_error', code=code))
                 return 'worker_error'
-            wait(1)  # adapter poll/telemetry contract, not a measurement boundary
+            wait(poll_s)  # cadence must be prospectively locked and device-validated
     except BaseException:
         guard.state = 'END'
         if child is not None:

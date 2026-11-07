@@ -24,15 +24,29 @@ and a sleeping child; their success does not qualify Android/proot.
   helper before propagation. Events use exclusive files, fsync and hash ACK;
   an exited worker leader with live group members raises instead of returning
   success. These adapters have local/mock validation only, not phone clearance.
+- `session.py` adds a fixed burst ledger, observed stable charging window,
+  per-sensor baseline BEFORE load, ordinary 60..180s rest and safety cooldown.
+  Interrupted/not-started bursts remain in the ledger and are never retried;
+  successful control flow never promotes a scientific quality result.
+- `pin_analysis.py` is a candidate analyzer for NEW snapshots: exact all-TID
+  masks, stable identities, >=20 active observations, >=99% active last-CPU
+  share, original CPU-time/wall bounds, and process/TID accounting. Tick and
+  endpoint-read uncertainty is explicit; the maximum accounting slack fraction
+  is mandatory and must be fixed before device QA. Incomplete coverage is not
+  silently accepted. This cannot re-score the old phone's four FAIL records.
 - `local_linux_check.py` is an engineering-only Linux integration check. Its
   saved receipt is `results/arm_observer_local_20261107/native_01/receipt.json`.
   It checks no model, load benchmark, CPU-time gate or phone sensor. It rejects
   an existing output directory; preserve the fixtures and receipt.
+  `native_02` adds all-frame capture and one coordinator session with a real
+  60-second rest. Its `executed_source` files match receipt SHA exactly. The
+  subsequent fresh-guard reuse check and pin analyzer have host tests only;
+  do not attribute those changes to this older native checkpoint.
 
 Tests, without device/load:
 
 ```powershell
-python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py -q -p no:cacheprovider
+python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_laptop_seg.py -q -p no:cacheprovider
 ```
 
 Audit, using an output path that does not exist:
@@ -43,13 +57,13 @@ python sponge-sim/studies/arm_preflight_v2/audit_saved.py --output <new-output.j
 
 ## Deliberate limits
 
-No complete coordinator or device-qualified runner ships here. Before phone use
+No device-qualified segmentation/QA worker or phone runner ships here. Before phone use
 it must verify actual sensor IDs/units/permissions, measure reader/logger cost
 and composed detection/termination delays, preserve EVERY sensor frame/partial
 burst, and validate its owned process group INCLUDING descendants on Android.
-The bounded reader retains only its latest frame in memory; a session still
-needs a durable telemetry stream. Event helper writes do not by themselves
-create that stream. The native check validates a direct sleeping child only,
+The bounded reader now saves every COMPLETED valid/invalid frame before ACK,
+with sequence and config SHA. Timeout can leave a gap/partial file; it is kept,
+the reader is poisoned, and the session must end without retry. The native check validates a direct sleeping child only,
 not Android/proot descendants or parent-death recovery. Missing telemetry/log
 ACK must invalidate the session and stop load; no existing raw may be replaced.
 No command here is offered for starting a phone experiment.
@@ -60,8 +74,12 @@ measured feasibility estimates. A cooldown observation does not restart an
 aborted burst. The session coordinator and analysis must preserve partial
 blocks and their reasons; successful completion alone resets the consecutive
 thermal-stop counter. Ordinary 60-second rest and per-sensor baseline+1C/180s
-rest logic and a stable-charging window still belong to the future coordinator.
-The fixed one-second loop is a draft contract; its cadence plus helper deadlines
+rest logic is now implemented in the control coordinator. It also compares
+battery temperature with its own baseline+1C. The stable-power window needs at
+least two valid charging observations spanning its explicit duration; gaps
+beyond freshness reject the session. This is observed stability, not proof
+that charging never changed between samples. An already-used guard cannot be
+reused to create another session. Cadence plus helper deadlines
 and helper/worker TERM/KILL waits must be budgeted together BEFORE any device
 registration. Configured timeouts are not proof of actual hardware reaction
 bounds or safety under a stalled parent/OS scheduler.
@@ -72,3 +90,6 @@ also needs fresh-process pinning, exact masks for all TIDs, sufficient active
 observations, original CPU-time/wall bounds, finite outputs, stable thread
 coverage and the new preregistered acceptance rules. Missing TIDs never silently
 become good samples. No new result changes the historical four FAILs.
+The worker that gathers MATCHED process-clock/snapshot endpoints under actual
+Torch load is not yet implemented or device-tested; fixture PASS is not a
+profile PASS. A/A/MDE/reference gates still belong to the later model study.

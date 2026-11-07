@@ -110,17 +110,38 @@ def helper(mode,arguments,payload,cwd,timeout_s):
 
 
 class BoundedSensors:
-    def __init__(self,config_path,config_sha256,cwd,timeout_s):
+    """Every completed frame (valid or invalid) is durably captured before ACK.
+
+    A timeout can leave a sequence gap/partial file; neither is retried or
+    overwritten. A failed reader is poisoned for the remainder of the session.
+    The read deadline includes capture/fsync, not just reading sensor files.
+    """
+    def __init__(self,config_path,config_sha256,cwd,timeout_s,capture_directory):
         self.config_path=Path(config_path).resolve();self.sha=config_sha256
         self.cwd=Path(cwd).resolve();self.timeout_s=positive(timeout_s)
-        self.last_frame=None
+        self.directory=Path(capture_directory).resolve()
+        if not self.directory.is_relative_to(self.cwd):
+            raise ValueError('capture directory must stay inside work directory')
+        self.directory.mkdir(parents=True,exist_ok=False)
+        self.last_frame=None;self.sequence=0;self.failed=False
 
     def read(self):
-        frame=helper('--sensor',[self.config_path,self.sha],{},self.cwd,self.timeout_s)
-        self.last_frame=frame
-        if frame['errors'] or frame['reading'] is None:
-            raise RuntimeError('invalid sensor frame: '+json.dumps(frame['errors']))
-        return Reading(**frame['reading'])
+        if self.failed:raise RuntimeError('sensor reader invalid after previous failure; new session required')
+        self.sequence+=1;self.last_frame=None
+        target=self.directory/f'{self.sequence:06d}.json'
+        try:
+            response=helper('--sensor',[self.config_path,self.sha,target],dict(sequence=self.sequence),
+                            self.cwd,self.timeout_s)
+            frame=response['frame'];self.last_frame=frame
+            captured=dict(sequence=self.sequence,config_sha256=self.sha,frame=frame)
+            if response['capture_sha256']!=json_sha(captured):
+                raise RuntimeError('sensor capture ACK/hash mismatch')
+            if frame['errors'] or frame['reading'] is None:
+                raise RuntimeError('invalid sensor frame: '+json.dumps(frame['errors']))
+            return Reading(**frame['reading'])
+        except BaseException:
+            self.failed=True
+            raise
 
 
 class BoundedEvents:
@@ -141,9 +162,21 @@ class BoundedEvents:
         target=self.directory/f'{self.sequence:06d}.json'
         expected=dict(sequence=self.sequence,event=event)
         ack=helper('--event',[target],expected,self.cwd,self.timeout_s)
-        encoded=(json.dumps(expected,allow_nan=False)+'\n').encode()
-        if ack!={'sha256':hashlib.sha256(encoded).hexdigest()}:
+        if ack!={'sha256':json_sha(expected)}:
             raise RuntimeError('event ACK/hash mismatch')
+
+
+def json_bytes(value):return (json.dumps(value,allow_nan=False)+'\n').encode()
+
+
+def json_sha(value):return hashlib.sha256(json_bytes(value)).hexdigest()
+
+
+def write_new_json(path,value):
+    data=json_bytes(value)
+    with Path(path).open('xb') as f:
+        f.write(data);f.flush();os.fsync(f.fileno())
+    return hashlib.sha256(data).hexdigest()
 
 
 def bounded_text(path):
@@ -163,12 +196,10 @@ def internal_main():
             raise ValueError('sensor config size/hash changed')
         frame=sensor_frame(json.loads(config),read_text=bounded_text)
         if frame['reading'] is not None:frame['reading']=asdict(frame['reading'])
-        result=frame
+        captured=dict(sequence=payload['sequence'],config_sha256=sys.argv[3],frame=frame)
+        result=dict(frame=frame,capture_sha256=write_new_json(sys.argv[4],captured))
     elif sys.argv[1]=='--event':
-        data=(json.dumps(payload,allow_nan=False)+'\n').encode()
-        with Path(sys.argv[2]).open('xb') as f:
-            f.write(data);f.flush();os.fsync(f.fileno())
-        result=dict(sha256=hashlib.sha256(data).hexdigest())
+        result=dict(sha256=write_new_json(sys.argv[2],payload))
     else:raise ValueError('internal helper mode required')
     print(json.dumps(result,allow_nan=False),flush=True)
 

@@ -77,11 +77,17 @@ giới hạn cooldown an toàn đã đăng ký cũ. Ước lượng controls-onl
 thực, stable-charging window, bộ nhớ, burst/repeats, thứ tự và tiêu chí coverage.
 Mọi phép đo QA/smoke cũng cần protocol/tag trước và điều kiện máy rảnh/mạng.
 
-`checks.py` có pure logic + own-child contract. Đã bổ sung `linux_observe.py`
-và `posix_runtime.py`, 52 local mock tests và sáu Linux/WSL engineering checks
-(không model/tải benchmark/phone). Các adapter chưa được kiểm trên Android;
-bounded sensor reader chưa thay cho stream lưu toàn bộ telemetry. Chưa có
-coordinator nghỉ/baseline/stable-charging hoàn chỉnh hoặc descendant QA/proot.
+`checks.py` có pure logic + own-child contract. Đã bổ sung `linux_observe.py`,
+`posix_runtime.py`, `session.py` và `pin_analysis.py`; 76 ARM/control mock tests
+(104 khi thêm28CPUregression) và checkpoint native_02 có9 Linux/WSL engineering
+checks (không model/tải benchmark/phone). Stream lưu mọi frame hoàn chỉnh đã có,
+kể cả invalid; timeout giữ gap/partial rồi khóa reader. Coordinator có observed
+stable-charging window, baseline riêng trước tải, nghỉ60..180 và safetycooldown,
+ledger khôngretry, terminalACK. Accounting analyzer yêu cầu khóa slackfraction
+trước QA; active-lastCPU không là continuousresidency. Native2 source snapshot
+được giữ theo SHA; fresh-guard check/pinanalysis sau đó chỉ có test host.
+Chưa có worker thu process/TID clocks đúng cửa sổ dưới tải Torch, registry sensor
+thật hoặc descendant QA/proot. Các adapter chưa được kiểm trên Android.
 Không coi các kiểm local này là giấy phép triển khai hay mở full;
 không triển khai hoặc chạy file cũ. Kết thúc burst dở không tự retry cùng block.
 Giữ partial raw và accounting theo intention-to-measure; không chỉ phân tích

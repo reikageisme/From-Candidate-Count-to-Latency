@@ -1,5 +1,7 @@
 # A36: bổ sung adapter, kiểm trên local Linux — chưa chạy điện thoại
 
+> Đây là checkpoint `29962b3`. Phần coordinator/stream/accounting được bổ sung tiếp trong `ARM_COORDINATOR_LOCAL_20261107.md`; các con số và giới hạn bên dưới mô tả checkpoint ban đầu, không được coi là trạng thái code mới nhất.
+
 ## Đã xong
 
 Đã bổ sung trong `sponge-sim/studies/arm_preflight_v2`, không sửa runner điện thoại cũ:
