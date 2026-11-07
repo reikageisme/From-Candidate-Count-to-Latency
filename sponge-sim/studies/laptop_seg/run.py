@@ -93,7 +93,8 @@ def worker(args):
         raise RuntimeError('AC power required')
     if power_mode() != lock['power_mode']:
         raise RuntimeError('power mode changed since lock')
-    manifest = dict(experiment='LAPTOP-SEG-SMOKE', smoke=True, profile=args.profile,
+    manifest = dict(experiment=cfg.get('experiment', 'LAPTOP-SEG-SMOKE'),
+                    smoke=cfg.get('smoke', True), profile=args.profile,
                     cpu_set=cpus, config=cfg, lock_sha256=sha(args.lock),
                     tag=args.tag, prereg_commit=args.commit, hardware=hw.cpu_topology(),
                     power_start=power0, versions=lock['versions'],
@@ -221,7 +222,7 @@ def campaign(args):
     # One timing worker at a time. Parent blocks without reading progress.
     with (args.run_dir/'campaign.json').open('x', encoding='utf-8') as f:
         json.dump(dict(tag=args.tag, commit=args.commit, lock_sha256=sha(args.lock),
-                       user_idle=args.user_idle, smoke=True), f, indent=2)
+                       user_idle=args.user_idle, smoke=lock['config'].get('smoke', True)), f, indent=2)
     time.sleep(lock['config']['settle_s'])
     statuses = []
     for ix, profile in enumerate(lock['profiles']):
@@ -239,7 +240,7 @@ def campaign(args):
         # Failure is retained; the fixed second profile is not a retry.
     with (args.run_dir/'campaign_done.json').open('x', encoding='utf-8') as f:
         json.dump(statuses, f, indent=2)
-    print('SMOKE_CAMPAIGN_FINISHED', json.dumps(statuses), flush=True)
+    print('CAMPAIGN_FINISHED', json.dumps(statuses), flush=True)
 
 
 if __name__ == '__main__':

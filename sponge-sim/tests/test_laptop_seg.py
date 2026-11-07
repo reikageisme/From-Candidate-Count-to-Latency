@@ -28,12 +28,12 @@ def test_order_balances_stage_position_and_labels():
     assert set(counts.values()) == {2}
 
 
-def fixture(path):
-    (path/'manifest.json').write_text(json.dumps({'config':{'n_images':2,'repeats':8}}))
+def fixture(path, n=2):
+    (path/'manifest.json').write_text(json.dumps({'config':{'n_images':n,'repeats':8}}))
     rows = [dict(kind='pin_start',verify={'passed':True})]
-    rows += [dict(kind='reference',flagged=False,ratio=1.0) for _ in range(4)]
+    rows += [dict(kind='reference',flagged=False,ratio=1.0) for _ in range(n+2)]
     rows += [dict(kind='timing',image=i,stage=s,label=l,ns=1000000,rep=r)
-             for i in ('a','b') for s in ('forward','total') for l in ('A','B') for r in range(8)]
+             for i in (str(k) for k in range(n)) for s in ('forward','total') for l in ('A','B') for r in range(8)]
     rows += [dict(kind='pin_end',verify={'passed':True}),dict(kind='done')]
     return rows
 
@@ -65,3 +65,19 @@ def test_faults_cannot_be_promoted(tmp_path,fault):
         rows.pop()
     save(tmp_path,rows)
     assert not load('analyze').analyze(tmp_path)['feasibility_pass']
+
+
+@pytest.mark.parametrize('noisy', [False,True])
+def test_full_controls_require_mde_gate_too(tmp_path,noisy):
+    rows = fixture(tmp_path,20)
+    m = json.loads((tmp_path/'manifest.json').read_text())
+    m['config'].update(smoke=False,max_reference_flags=2,max_mde_fraction=.01)
+    (tmp_path/'manifest.json').write_text(json.dumps(m))
+    if noisy:
+        for row in rows:
+            if row['kind']=='timing' and row['stage']=='total' and row['label']=='A':
+                row['ns'] *= 1.1 if int(row['image'])%2 else .9
+    save(tmp_path,rows)
+    r = load('analyze').analyze(tmp_path)
+    assert r['feasibility_pass'] and r['quality_pass'] is (not noisy)
+    assert not r['inference_allowed']
