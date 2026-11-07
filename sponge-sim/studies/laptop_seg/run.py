@@ -153,7 +153,15 @@ def worker(args):
     for p in net.parameters():
         p.requires_grad_(False)
     paths = [REPO/p for p in lock['input_paths'][:cfg['n_images']]]
-    images = [torch.load(p, map_location='cpu', weights_only=True)['clean'].contiguous() for p in paths]
+    frozen = [torch.load(p, map_location='cpu', weights_only=True) for p in paths]
+    images = [p['clean'].contiguous() for p in frozen]
+    attacked = None
+    if cfg.get('attack_replay',False):
+        attacked=[p['attacked'].contiguous() for p in frozen]
+        for clean,adv in zip(images,attacked):
+            if (adv.shape!=clean.shape or adv.dtype!=torch.float32 or not torch.isfinite(adv).all()
+                    or adv.min()<0 or adv.max()>1 or (adv-clean).abs().max()>16/255+1e-6):
+                raise RuntimeError('frozen input budget/shape/range check failed')
     for image in images:
         assert image.shape == (1, 3, 640, 640) and image.dtype == torch.float32 and torch.isfinite(image).all()
     pdh = None
@@ -203,7 +211,10 @@ def worker(args):
         with torch.inference_mode():
             verify('pin_start')
             for _ in range(cfg['global_warmup']):
-                net(images[0])
+                if attacked is None:
+                    net(images[0])
+                else:
+                    full(images[0]);full(attacked[0])
             if pdh is not None:
                 write(kind='pdh_initial',sample=pdh.collect())
             # Same-input duplicate labels are A/A, not an attack comparison.
@@ -220,6 +231,22 @@ def worker(args):
                 if cfg.get('priority')=='above_normal' and proc.nice()!=psutil.ABOVE_NORMAL_PRIORITY_CLASS:
                     raise RuntimeError('priority changed in run')
                 reference(ix)
+                if attacked is not None:
+                    from attack_replay import jobs,balanced_orders
+                    work=jobs(net,image,attacked[ix],pred_proto,suppress,full,ops,write,path.stem)
+                    for _,_,fn,setup in work:
+                        for _ in range(cfg['warmup_per_image']):fn(*setup())
+                    for rep,order in enumerate(balanced_orders(work,cfg['repeats'],20261107+100*ix)):
+                        for pos,j in enumerate(order):
+                            arm,stage,fn,setup=work[j]
+                            arguments=setup()  # NMS clone outside BOTH clocks
+                            ns,start,_,cpu_ns=timed(lambda f=fn,a=arguments:f(*a))
+                            pdh_sample=None if pdh is None else pdh.collect()
+                            write(kind='timing',image=path.stem,block=ix,arm=arm,stage=stage,label=arm,
+                                  rep=rep,position=pos,ns=ns,t_start_ns=start,process_cpu_ns=cpu_ns,pdh_after=pdh_sample)
+                    write(kind='memory',image=path.stem,info=proc.memory_info()._asdict())
+                    flush()
+                    continue
                 pred, proto = pred_proto(net(image))
                 det = suppress(pred)
                 write(kind='counts', image=path.stem, n_tau=int((pred[:, 4:84].amax(1)>.25).sum()),

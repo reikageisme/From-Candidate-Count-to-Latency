@@ -150,3 +150,30 @@ def test_app_restore_handles_new_children_and_preserves_manual_changes(monkeypat
     assert root.mask==new.mask==[0,1,2,3,4]
     assert changed.mask==[0]
     assert any(r['kind']=='restore_skipped_changed_mask' for r in events)
+
+
+def test_attack_stage_and_arm_positions_balanced():
+    from collections import Counter
+    m=load('attack_replay');jobs=[(a,s) for a in ['clean','attacked'] for s in range(6)]
+    orders=m.balanced_orders(jobs,12,20261107);pos=Counter();first=Counter()
+    for order in orders:
+        assert sorted(order)==list(range(12))
+        for j in range(0,12,2):
+            a,b=jobs[order[j]],jobs[order[j+1]]
+            assert a[1]==b[1] and a[0]!=b[0]
+            pos[a[1],j//2]+=1;first[a]+=1
+    assert set(pos.values())=={2} and set(first.values())=={6}
+
+
+def test_attack_analysis_known_doubling_and_missing_repetition(tmp_path):
+    m=load('analyze_attack')
+    (tmp_path/'manifest.json').write_text(json.dumps({'config':dict(n_images=20,repeats=12,smoke=False,max_reference_flags=2,max_mde_fraction=.01)}))
+    rows=[dict(kind='reference',flagged=False) for _ in range(22)]
+    rows += [dict(kind='timing',image=f'i{i}',arm=a,stage=s,rep=rep,ns=(100+i)*(1 if a=='clean' else 2))
+             for i in range(20) for a in ('clean','attacked') for s in m.STAGES for rep in range(12)]
+    rows += [dict(kind='pin_start',verify={'passed':True}),dict(kind='pin_end',verify={'passed':True}),dict(kind='done')]
+    save(tmp_path,rows);r=m.analyze(tmp_path)
+    assert r['quality_pass'] and r['contrasts']['total']['geometric_ratio']==2
+    assert r['contrasts']['total']['ci95']==[2,2]
+    rows.pop(22);save(tmp_path,rows)
+    assert not m.analyze(tmp_path)['quality_pass']

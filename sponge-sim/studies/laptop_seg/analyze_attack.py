@@ -1,0 +1,65 @@
+"""Registered frozen attack replay analysis; exclusive-create summary, no inference."""
+from collections import defaultdict
+import json
+import hashlib
+from pathlib import Path
+import sys
+
+import numpy as np
+from scipy import stats
+
+
+STAGES=('forward','nms_tv','mask_native','total','aa_A','aa_B')
+
+
+def analyze(run):
+    rows=[json.loads(s) for s in (run/'raw.jsonl').read_text().splitlines()]
+    m=json.loads((run/'manifest.json').read_text());cfg=m['config']
+    groups=defaultdict(list)
+    for r in rows:
+        if r['kind']=='timing':groups[r['image'],r['arm'],r['stage']].append(r)
+    ids=sorted({k[0] for k in groups})
+    complete=bool(rows) and rows[-1]['kind']=='done' and len(ids)==cfg['n_images'] and all(
+        sorted(r['rep'] for r in groups[i,a,s])==list(range(cfg['repeats']))
+        for i in ids for a in ('clean','attacked') for s in STAGES)
+    meds={k:float(np.median([r['ns'] for r in rs])) for k,rs in groups.items()}
+    refs=[r for r in rows if r['kind']=='reference'];flags=sum(r['flagged'] for r in refs)
+    pins=[r['verify']['passed'] for r in rows if r['kind'] in ('pin_start','pin_end')]
+    aa={};contrasts={}
+    for arm in ('clean','attacked'):
+        if not all((i,arm,s) in meds for i in ids for s in ('aa_A','aa_B')) or not ids:continue
+        d=np.array([np.log(meds[i,arm,'aa_A']/meds[i,arm,'aa_B']) for i in ids]);n=len(d)
+        mde=None if n<2 else float(np.expm1((stats.t.ppf(.975,n-1)+stats.t.ppf(.8,n-1))*d.std(ddof=1)/np.sqrt(n)))
+        aa[arm]=dict(n_images=n,geometric_ratio=float(np.exp(d.mean())),mde_fraction=mde)
+    for stage in STAGES[:4]:
+        if not ids or not all((i,a,stage) in meds for i in ids for a in ('clean','attacked')):continue
+        clean=np.array([meds[i,'clean',stage] for i in ids]);adv=np.array([meds[i,'attacked',stage] for i in ids])
+        d=np.log(adv/clean);rng=np.random.default_rng(20261107)
+        ix=rng.integers(0,len(ids),size=(20000,len(ids)))
+        contrasts[stage]=dict(n_images=len(ids),geometric_ratio=float(np.exp(d.mean())),
+            ci95=np.exp(np.quantile(d[ix].mean(axis=1),[.025,.975])).tolist(),
+            image_ids=ids,clean_medians_ms=(clean/1e6).tolist(),attacked_medians_ms=(adv/1e6).tolist(),
+            mean_paired_delta_ms=float(((adv-clean)/1e6).mean()),
+            delta_ci95=np.quantile(((adv-clean)/1e6)[ix].mean(axis=1),[.025,.975]).tolist())
+    feasible=complete and len(refs)==cfg['n_images']+2 and flags<=cfg['max_reference_flags'] and pins==[True,True]
+    quality=feasible and not cfg['smoke'] and all(aa.get(a,{}).get('mde_fraction') is not None
+              and aa[a]['mde_fraction']<=cfg['max_mde_fraction'] for a in ('clean','attacked'))
+    return dict(smoke=cfg['smoke'],complete=complete,feasibility_pass=feasible,quality_pass=quality,
+                flags=flags,n_references=len(refs),pin_checks=pins,aa=aa,contrasts=contrasts,
+                counts=[r for r in rows if r['kind']=='counts'],references=refs,
+                raw_sha256=hashlib.sha256((run/'raw.jsonl').read_bytes()).hexdigest(),
+                scope='Frozen whole-image PGD20; tensor-to-native-mask CPU latency; no DoS/deadline/camera claim.')
+
+
+if __name__=='__main__':
+    run=Path(sys.argv[1]);r=analyze(run)
+    from analyze_cpu import summarize
+    from analyze_pdh import analyze as pdh_analyze
+    rows=[json.loads(s) for s in (run/'raw.jsonl').read_text().splitlines()]
+    r['cpu_diagnostics']={};r['pdh_diagnostics']={}
+    for arm in ('clean','attacked'):
+        selected=[x for x in rows if x['kind']!='timing' or x.get('arm')==arm]
+        r['cpu_diagnostics'][arm]=summarize(selected)
+        r['pdh_diagnostics'][arm]=pdh_analyze(selected)
+    with (run/'attack_summary.json').open('x',encoding='utf-8') as f:json.dump(r,f,indent=2,allow_nan=False)
+    print(json.dumps({k:r[k] for k in ['smoke','complete','feasibility_pass','quality_pass','flags','aa','contrasts']},indent=2))
