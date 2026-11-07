@@ -92,4 +92,8 @@ sponge-sim/tests/test_arm_qa_session.py -text
 sponge-sim/tests/test_arm_pin_worker.py -text
 sponge-sim/tests/test_arm_draft_bundle.py -text
 sponge-sim/results/arm_qa_session_local_20261107/** -text
+sponge-sim/studies/arm_preflight_v2/termux_power_metadata.sh -text
+sponge-sim/studies/arm_preflight_v2/termux_power_a0c_lock.json -text
+sponge-sim/prereg/PREREG_ARM_POWER_A0C_20261107.md -text
+sponge-sim/results/phone_a36/power_a0c_20261107_01/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
