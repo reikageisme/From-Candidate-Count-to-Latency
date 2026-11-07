@@ -61,4 +61,8 @@ sponge-sim/prereg/PREREG_ARM_METADATA_A0_20261107.md -text
 sponge-sim/prereg/DRAFT_ARM_POOL_QA_20261107.md -text
 sponge-sim/artifacts/arm_preflight_draft_20261107/** -text
 sponge-sim/results/phone_a36/metadata_a0_20261107_01/** -text
+sponge-sim/studies/arm_preflight_v2/battery_paths_only.py -text
+sponge-sim/studies/arm_preflight_v2/battery_a0b_lock.json -text
+sponge-sim/prereg/PREREG_ARM_BATTERY_A0B_20261107.md -text
+sponge-sim/results/phone_a36/battery_a0b_20261107_01/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
