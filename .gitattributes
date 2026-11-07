@@ -36,4 +36,6 @@ sponge-sim/prereg/PREREG_LAPTOP_ATTACK_REPLAY_20261107.md -text
 sponge-sim/results/laptop_attack_replay_20261107/** -text
 sponge-sim/prereg/PREREG_LAPTOP_TOTAL_CONFIRMATION_20261107.md -text
 sponge-sim/results/laptop_total_confirmation_20261107/** -text
+sponge-sim/prereg/PREREG_LAPTOP_CARRYOVER_20261107.md -text
+sponge-sim/results/laptop_carryover_20261107/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text

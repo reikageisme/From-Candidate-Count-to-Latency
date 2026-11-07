@@ -129,6 +129,9 @@ def worker(args):
         fh.flush()
         pending.clear()
     def timed(fn):
+        if cfg.get('release_output',False):
+            from output_lifetime import measure
+            return measure(fn,cfg.get('capture_process_cpu',False),keep_output=False)
         enabled = gc.isenabled()
         gc.disable()
         try:
@@ -232,12 +235,18 @@ def worker(args):
                     raise RuntimeError('priority changed in run')
                 reference(ix)
                 if attacked is not None:
-                    from attack_replay import jobs,balanced_orders,total_orders
+                    from attack_replay import jobs,balanced_orders,total_orders,carryover_orders
                     total_only=cfg.get('total_only',False)
                     work=jobs(net,image,attacked[ix],pred_proto,suppress,full,ops,write,path.stem,total_only)
                     for _,_,fn,setup in work:
                         for _ in range(cfg['warmup_per_image']):fn(*setup())
-                    orders=total_orders(cfg['repeats'],ix) if total_only else balanced_orders(work,cfg['repeats'],20261107+100*ix)
+                    if cfg.get('balance_carryover',False):
+                        first_arm_index=0 if ix%2==0 else 2
+                        burn=work[first_arm_index][2]()
+                        del burn
+                        orders=carryover_orders(cfg['repeats'],ix,20261107+100*ix)
+                    else:
+                        orders=total_orders(cfg['repeats'],ix) if total_only else balanced_orders(work,cfg['repeats'],20261107+100*ix)
                     for rep,order in enumerate(orders):
                         for pos,j in enumerate(order):
                             arm,stage,fn,setup=work[j]

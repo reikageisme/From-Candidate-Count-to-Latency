@@ -36,6 +36,35 @@ def total_orders(repeats,image_index):
     return orders
 
 
+def carryover_orders(repeats,image_index,seed):
+    """Balance A/B within previous-arm AND absolute pair-position strata.
+
+    One unmeasured first-arm burn-in initializes the previous-workload state.
+    Labels are randomized using counts alone; no observed timing is consulted.
+    """
+    sequences=[];strata={};previous=0 if image_index%2==0 else 1
+    for rep in range(repeats):
+        arms=[0,1] if (rep//2+image_index)%2==0 else [1,0]
+        sequences.append(arms)
+        for position,arm in enumerate(arms):
+            strata.setdefault((arm,position,previous),[]).append(rep)
+            previous=arm
+    rng=random.Random(seed);afirst={}
+    for (arm,position,previous),reps in sorted(strata.items()):
+        if len(reps)%2:raise ValueError('carryover stratum must be even')
+        shuffled=reps[:];rng.shuffle(shuffled)
+        for rep in reps:afirst[rep,arm]=rep in shuffled[:len(reps)//2]
+    result=[]
+    for rep,arms in enumerate(sequences):
+        order=[]
+        for arm in arms:
+            pair=[2*arm,2*arm+1]
+            if not afirst[rep,arm]:pair.reverse()
+            order.extend(pair)
+        result.append(order)
+    return result
+
+
 def jobs(net,clean,attacked,pred_proto,suppress,full,ops,write,image,total_only=False):
     result=[]
     for arm,im in [('clean',clean),('attacked',attacked)]:
@@ -44,8 +73,9 @@ def jobs(net,clean,attacked,pred_proto,suppress,full,ops,write,image,total_only=
         write(kind='counts',image=image,arm=arm,n_tau=int((pred[:,4:84].amax(1)>.25).sum()),k=len(det),
               prediction_sha256=hashlib.sha256(pred.numpy().tobytes()).hexdigest(),proto_shape=list(proto.shape))
         if total_only:
-            result.extend([(arm,'aa_A',lambda x=im:full(x),lambda:()),
-                           (arm,'aa_B',lambda x=im:full(x),lambda:())])
+            same_function=lambda x=im:full(x)
+            result.extend([(arm,'aa_A',same_function,lambda:()),
+                           (arm,'aa_B',same_function,lambda:())])
             continue
         def mask(pr=proto,d=det):
             return None if not len(d) else ops.process_mask_native(pr,d[:,6:],d[:,:4],(640,640))

@@ -188,3 +188,34 @@ def test_total_only_order_balances_every_position_and_adjacent_duplicates():
         assert order[0]//2==order[1]//2 and order[2]//2==order[3]//2
         for pos,j in enumerate(order):counts[j,pos]+=1
     assert set(counts.values())=={12}
+
+
+@pytest.mark.parametrize('image_index',[0,1])
+def test_carryover_labels_have_identical_contexts_and_positions(image_index):
+    m=load('attack_replay');orders=m.carryover_orders(48,image_index,20261107)
+    previous=0 if image_index%2==0 else 1;contexts=Counter();positions=Counter()
+    for order in orders:
+        assert sorted(order)==[0,1,2,3]
+        for pos,j in enumerate(order):
+            arm=j//2;label=j%2
+            contexts[arm,label,previous]+=1;positions[j,pos]+=1;previous=arm
+    for arm in (0,1):
+        for prev in (0,1):assert contexts[arm,0,prev]==contexts[arm,1,prev]
+    assert set(positions.values())=={12}
+    assert orders==m.carryover_orders(48,image_index,20261107)
+
+
+def test_output_release_finishes_computation_and_prevents_cross_call_retention():
+    import weakref
+    m=load('output_lifetime');alive=[]
+    class Buffer:pass
+    def fn():
+        obj=Buffer();alive.append(weakref.ref(obj));return obj
+    old=m.measure(fn,capture_cpu=True,keep_output=True)
+    assert alive[-1]() is old[2]
+    del old
+    assert alive[-1]() is None
+    for _ in range(3):
+        result=m.measure(fn,capture_cpu=True,keep_output=False)
+        assert result[2] is None and alive[-1]() is None
+        assert result[0]>0 and result[3]>=0
