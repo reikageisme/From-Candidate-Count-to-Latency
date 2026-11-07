@@ -66,6 +66,11 @@ def worker(args):
     proc = psutil.Process()
     proc.cpu_affinity(cpus)              # before torch imports / thread pools
     assert sorted(proc.cpu_affinity()) == cpus
+    priority_before = int(proc.nice())
+    if cfg.get('priority') == 'above_normal':
+        proc.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
+        if proc.nice() != psutil.ABOVE_NORMAL_PRIORITY_CLASS:
+            raise RuntimeError('Above-normal priority readback failed')
     qos = None
     qos_change = None
     if cfg.get('qos') == 'high':
@@ -101,6 +106,7 @@ def worker(args):
     manifest = dict(experiment=cfg.get('experiment', 'LAPTOP-SEG-SMOKE'),
                     smoke=cfg.get('smoke', True), profile=args.profile,
                     cpu_set=cpus, config=cfg, lock_sha256=sha(args.lock),
+                    priority_before=priority_before,priority_start=int(proc.nice()),
                     tag=args.tag, prereg_commit=args.commit, hardware=hw.cpu_topology(),
                     power_start=power0, versions=lock['versions'],
                     power_mode_start=power_mode(),
@@ -211,6 +217,8 @@ def worker(args):
                     raise RuntimeError('power mode changed in run')
                 if qos is not None and not qos.high_readback_ok(qos.snapshot()):
                     raise RuntimeError('process QoS changed in run')
+                if cfg.get('priority')=='above_normal' and proc.nice()!=psutil.ABOVE_NORMAL_PRIORITY_CLASS:
+                    raise RuntimeError('priority changed in run')
                 reference(ix)
                 pred, proto = pred_proto(net(image))
                 det = suppress(pred)
@@ -235,6 +243,8 @@ def worker(args):
         qos_end = None if qos is None else qos.snapshot()
         if qos is not None and not qos.high_readback_ok(qos_end):
             raise RuntimeError('process QoS changed at end')
+        if cfg.get('priority')=='above_normal' and proc.nice()!=psutil.ABOVE_NORMAL_PRIORITY_CLASS:
+            raise RuntimeError('priority changed at end')
         write(kind='done', affinity=proc.cpu_affinity(), power_end=power_end,
               power_mode_end=power_mode(), qos_end=qos_end)
     except BaseException as e:

@@ -16,16 +16,17 @@ def load(name):
     return m
 
 
-def test_order_balances_stage_position_and_labels():
+@pytest.mark.parametrize('repeats',[8,16])
+def test_order_balances_stage_position_and_labels(repeats):
     run = load('run')
     counts = Counter()
     for image in (0,1):
-        for rep in range(8):
+        for rep in range(repeats):
             order = run.aa_order(rep,image)
             assert sorted(order) == [('forward','A'),('forward','B'),('total','A'),('total','B')]
             for pos, (s,l) in enumerate(order):
                 counts[image,s,l,pos] += 1
-    assert set(counts.values()) == {2}
+    assert set(counts.values()) == {repeats//4}
 
 
 def fixture(path, n=2):

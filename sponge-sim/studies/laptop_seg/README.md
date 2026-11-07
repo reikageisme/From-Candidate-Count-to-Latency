@@ -66,6 +66,15 @@ passes, the user's standing instruction authorizes the already locked full20;
 report smoke first and proceed without another permission round. Full keeps
 max2flags and both MDE<=1%. Failure stops, no retry or relaxed gate.
 
+HighQoS smoke has now FAILED2/4flags; full was cancelled. A separately tagged
+PDH diagnostic completed and found several off-CPU dominated stalls. It does
+not qualify attack timing despite0/4referenceflags. Current source additionally
+supports one own-worker Above-normal priority intervention, with readback each
+image/end. Its protocol/locks are `PREREG_LAPTOP_ABOVENORMAL_20261107.md` and
+`lock_abovenormal_{smoke,full}.json`. At most one smoke and one full if smoke
+passes; no further priority sweep on failure. All older source is preserved by
+its tags; old locks correctly reject changed current source.
+
 Power record: configuredACBestPerformance was already selected; reapplying
 that SAME selection succeeded but did not change effective-overlay readback.
 Powercfg baseBalanced, maximumAC100%, boost/maxfrequency settings are saved.

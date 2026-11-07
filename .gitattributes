@@ -28,4 +28,6 @@ sponge-sim/prereg/PREREG_LAPTOP_HIGHQOS_20261107.md -text
 sponge-sim/results/laptop_highqos_20261107/** -text
 sponge-sim/prereg/PREREG_LAPTOP_PDH_DIAGNOSTIC_20261107.md -text
 sponge-sim/results/laptop_pdh_20261107/** -text
+sponge-sim/prereg/PREREG_LAPTOP_ABOVENORMAL_20261107.md -text
+sponge-sim/results/laptop_abovenormal_20261107/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
