@@ -75,6 +75,11 @@ and a sleeping child; their success does not qualify Android/proot.
   is a NEW prospective adapter eligibility condition, not a historical gate.
   This is not yet wired into a device collector or included in old bundles.
   See `docs/reports/A36_TERMUX_POWER_A0C_20261107.md` for raw/source limitations.
+- `arm_hardware_metadata.sh` is a separately tagged A0D fixed read-only capture:
+  SM-A366B/a36xq, QTI/SM6475, arm64-v8a, Android16/SDK36 and MemTotal7529500kB.
+  Native CLI bytes/hashes are preserved; pm path failures remain failures.
+  See `A36_HARDWARE_A0D_20261107.md`. SSH is kept open under the new user rule;
+  no battery repeat, Torch import or load occurred in this scope.
 - `build_draft_bundle.py` exports source hashes and four unresolved templates
   to a NEW directory. `artifacts/arm_preflight_draft_20261107/bundle_01` is
   DRAFT/UNRUN and refuses load validation. Do not overwrite it or equate DIST
