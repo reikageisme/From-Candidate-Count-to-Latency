@@ -21,7 +21,12 @@ and a sleeping child; their success does not qualify Android/proot.
   declares a CPU-load/residency PASS from mask readback. Direct reads are
   synchronous; use a bounded adapter rather than calling them in a supervisor.
 - `posix_runtime.py` supplies candidate bounded sensor/event helpers and a new
-  owned-session process-group adapter. Helper errors/timeouts clean up that
+  owned-session process-group adapter. Its Linux bootstrap now arms/verifies
+  SIGKILL on creator-thread death BEFORE exec, with parent identity checks on
+  both sides. All helpers/workers use it and startup cost counts in deadlines.
+  Unsupported/raced setup never executes the payload. Forked descendants do
+  not inherit this signal; arbitrary tree cleanup is still open.
+  Helper errors/timeouts clean up that
   helper before propagation. Events use exclusive files, fsync and hash ACK;
   an exited worker leader with live group members raises instead of returning
   success. These adapters have local/mock validation only, not phone clearance.
@@ -48,7 +53,8 @@ and a sleeping child; their success does not qualify Android/proot.
   launches fresh owned groups and propagates execute_child's exit code.
   Partial/not-started cells are retained without retry. A separate post-cleanup
   terminal ACK is required; an earlier coordinator ACK does not replace it.
-  The parent-PID startup check is NOT parent-death recovery. This is a callable
+  The extra parent-PID startup check is separate from OwnGroup's direct-child
+  death signal; neither establishes Android/proot tree cleanup. This is a callable
   control core, not a registered/qualified phone entry point or load permission.
 - `metadata_only.py` and `battery_paths_only.py` are registered read-only A0
   tools, not load launchers. Phone readouts are documented in
@@ -90,6 +96,12 @@ and a sleeping child; their success does not qualify Android/proot.
   `results/arm_qa_session_local_20261107/native_01/receipt.json`: six control
   checks passed with four fixture frames and no Torch/affinity/model work.
   See `docs/reports/ARM_QA_SESSION_LOCAL_20261107.md` for scope and source SHA.
+- `parent_death_local_check.py` adds a NEW local Linux check with sleeping
+  children only. Parent hard exit and parent SIGKILL both kill the direct
+  worker after exec; its original guard is read back inside that worker.
+  A subreaper setting in the check process alone permits reaping its own
+  orphans and is restored. The new check and the QA composition under this
+  bootstrap are saved separately; see `ARM_PARENT_DEATH_LOCAL_20261107.md`.
 
 Tests, without device/load:
 
@@ -112,8 +124,9 @@ and composed detection/termination delays, preserve EVERY sensor frame/partial
 burst, and validate its owned process group INCLUDING descendants on Android.
 The bounded reader now saves every COMPLETED valid/invalid frame before ACK,
 with sequence and config SHA. Timeout can leave a gap/partial file; it is kept,
-the reader is poisoned, and the session must end without retry. The native check validates a direct sleeping child only,
-not Android/proot descendants or parent-death recovery. Missing telemetry/log
+the reader is poisoned, and the session must end without retry. Native checks
+cover direct sleeping children, including direct-child parent death locally,
+not Android/proot descendant/parent-death qualification. Missing telemetry/log
 ACK must invalidate the session and stop load; no existing raw may be replaced.
 No command here is offered for starting a phone experiment.
 

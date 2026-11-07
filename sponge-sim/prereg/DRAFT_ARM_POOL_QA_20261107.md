@@ -68,7 +68,12 @@ Failed preparation/malformed results exit65 and end the sequence; a COMPLETE
 diagnostic FAIL exits0 and may proceed to the next predetermined cell. NaN/Inf
 matrix checksums remain JSON null with an explicit finite-output FAIL. None
 of these code paths promotes a deployment profile. Parent-PID startup checking
-is not parent-death/descendant/reaction qualification; those device checks and
+is not parent-death/descendant/reaction qualification. OwnGroup now arms and
+verifies Linux direct-child parent-death SIGKILL before ordinary exec; local
+sleeping-child checks exercise hard parent exit and SIGKILL. This adds helper
+startup cost and does not cover forked descendants, stalled parents or actual
+Android/proot. Use new source locks before device QA; old bundles remain frozen.
+Those device checks and
 a registered phone entry remain open. No standalone phone load CLI is offered.
 
 One controlled diagnostic per cell is not an independent replication/power
