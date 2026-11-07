@@ -87,7 +87,8 @@ class Separation:
                 current=sorted(p.cpu_affinity())
                 if current not in [row['new'],row['old']]:
                     self.write(dict(kind='restore_skipped_changed_mask',pid=pid,current=current));continue
-                p.cpu_affinity(row['old'])
+                if current!=row['old']:
+                    p.cpu_affinity(row['old'])
                 back=sorted(p.cpu_affinity())
                 self.write(dict(kind='restored',pid=pid,readback=back,expected=row['old']))
                 if back!=row['old']:
