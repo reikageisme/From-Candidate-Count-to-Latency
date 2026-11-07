@@ -107,6 +107,10 @@ and a sleeping child; their success does not qualify Android/proot.
   A subreaper setting in the check process alone permits reaping its own
   orphans and is restored. The new check and the QA composition under this
   bootstrap are saved separately; see `ARM_PARENT_DEATH_LOCAL_20261107.md`.
+  A separately tagged ONE A0E run has now also passed ON A36/Ubuntu-proot:
+  direct sleeping-child parent exit/SIGKILL and normal TERM/KILL cleanup only.
+  See `A36_GUARD_A0E_20261107.md`; source/raw/proot warning are preserved.
+  This does not qualify arbitrary descendants, sensor reaction or Torch load.
 
 Tests, without device/load:
 

@@ -47,7 +47,8 @@ Bản thảo tiếng Anh: `paper_en/`. Thí nghiệm: E1 (tiêm), E5 (A/A), E5-p
 - Dùng skill `sponge-research` cho mọi việc về thí nghiệm, thống kê, báo số, sửa bài.
 
 ## Thiết bị ARM: điện thoại Samsung Galaxy A36 (Snapdragon 6 Gen 3), qua SSH
-- Host `192.168.1.139`, cổng `8022`, user `u0_a445`, khóa riêng `$env:USERPROFILE\.ssh\phone_a36` (Git Bash: `~/.ssh/phone_a36`).
+- Host ưu tiên qua Tailscale `100.85.153.4` (LAN cũ `192.168.1.139`), cổng `8022`, user `u0_a445`, khóa riêng `$env:USERPROFILE\.ssh\phone_a36` (Git Bash: `~/.ssh/phone_a36`). Giữ strict host-key checking; alias khóa đã tin là `[192.168.1.139]:8022`, không tắt kiểm khóa khi đổi địa chỉ.
+- Metadata A0D07/11: SM-A366B/a36xq, QTI/SM6475, arm64-v8a, Android16/SDK36; MemTotal7529500kB là RAM kernel thấy dùng được, không phải8GB trống/giới hạn worker. Chi tiết `docs/reports/A36_HARDWARE_A0D_20261107.md`. A0E chỉ mới kiểm con trực tiếp đang ngủ qua proot đạt, chưa có profile ghim hoặc timing phân đoạn ARM v2 đạt.
 - Môi trường chạy: bên trong Termux, dùng proot-distro Ubuntu. Lệnh mẫu: `ssh -p 8022 -i ~/.ssh/phone_a36 u0_a445@192.168.1.139 "<lệnh>"`.
 - Đây là điện thoại dùng hàng ngày của người dùng, KHÔNG phải máy thí nghiệm. Phạm vi cho phép TRÊN ĐIỆN THOẠI: chỉ đọc/ghi trong `~/sponge-sim` (hoặc thư mục tương ứng trong proot Ubuntu). Không đụng gì khác trên Termux hay Android.
 - Ngoại lệ mạng (đã được người dùng cho phép): cài proot-distro + Ubuntu trong Termux, rồi cài python3, pip, git, torch trong Ubuntu. Ngoại lệ này CHỈ áp dụng trong lúc CÀI ĐẶT. Sau khi cài xong, quy tắc cứng số 7 "không dùng mạng" áp dụng cho cả điện thoại: không tải thêm gói hay dữ liệu.
