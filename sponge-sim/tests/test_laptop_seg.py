@@ -101,3 +101,21 @@ def test_cpu_diagnostic_retains_high_fractions_and_detects_wait_like_spike():
     rows[0]['process_cpu_ns']=None
     with pytest.raises(ValueError):
         m.summarize(rows)
+
+
+def test_pdh_missing_is_not_zero_and_over100_is_retained():
+    m=load('pdh_cpu')
+    assert m.valid_value(0,0,250.0)==250.0
+    assert m.valid_value(0,1,0.0)==0.0
+    assert m.valid_value(0,5,0.0) is None
+    assert m.valid_value(5,0,0.0) is None
+
+
+def test_pdh_descriptive_correlations_preserve_undefined_and_missing():
+    import sys
+    sys.path.insert(0,str(SIM/'studies/laptop_seg'))
+    m=load('analyze_pdh')
+    assert m.correlation([(1,2),(2,2)])['spearman'] is None
+    assert m.correlation([(1,None),(2,3)])['n']==1
+    assert m.correlation([(1,3),(2,2),(3,1)])['spearman']==-1
+    assert m.describe([None,0,200])==dict(valid=2,minimum=0,median=100,maximum=200)

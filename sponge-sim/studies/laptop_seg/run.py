@@ -150,6 +150,10 @@ def worker(args):
     images = [torch.load(p, map_location='cpu', weights_only=True)['clean'].contiguous() for p in paths]
     for image in images:
         assert image.shape == (1, 3, 640, 640) and image.dtype == torch.float32 and torch.isfinite(image).all()
+    pdh = None
+    if cfg.get('capture_pdh',False):
+        from pdh_cpu import Query
+        pdh = Query(cpus[0])
     def tensors(raw):
         if torch.is_tensor(raw):
             yield raw
@@ -194,6 +198,8 @@ def worker(args):
             verify('pin_start')
             for _ in range(cfg['global_warmup']):
                 net(images[0])
+            if pdh is not None:
+                write(kind='pdh_initial',sample=pdh.collect())
             # Same-input duplicate labels are A/A, not an attack comparison.
             reference('start')
             for ix, (path, image) in enumerate(zip(paths, images)):
@@ -216,9 +222,10 @@ def worker(args):
                     for pos, (stage, label) in enumerate(aa_order(rep, ix)):
                         fn = (lambda: net(image)) if stage == 'forward' else (lambda: full(image))
                         ns, start, _, cpu_ns = timed(fn)
+                        pdh_sample = None if pdh is None else pdh.collect()
                         write(kind='timing', image=path.stem, block=ix, stage=stage,
                               label=label, rep=rep, position=pos, ns=ns, t_start_ns=start,
-                              process_cpu_ns=cpu_ns)
+                              process_cpu_ns=cpu_ns,pdh_after=pdh_sample)
                 flush()
             reference('end')
             verify('pin_end')
@@ -236,6 +243,8 @@ def worker(args):
     finally:
         flush()
         fh.close()
+        if pdh is not None:
+            pdh.close()
 
 
 def campaign(args):
