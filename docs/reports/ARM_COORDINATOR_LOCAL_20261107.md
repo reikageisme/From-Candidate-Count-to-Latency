@@ -1,5 +1,7 @@
 # A36: coordinator và chấm pin mới, kiểm offline — 07/11/2026
 
+> Checkpoint `9974938`. Worker code/DRAFT package và hai lượt metadata read-only A36 sau đó được ghi tại `A36_TAILSCALE_A0_20261107.md`; cổng tải phone vẫn đóng. Các giới hạn và con số dưới đây thuộc checkpoint coordinator, không phải kết quả pin/latency A36.
+
 ## Đã xong
 
 Đã bổ sung coordinator control trong `studies/arm_preflight_v2/session.py`:

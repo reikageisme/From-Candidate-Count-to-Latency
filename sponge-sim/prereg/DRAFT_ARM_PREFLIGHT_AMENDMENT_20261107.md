@@ -86,8 +86,12 @@ stable-charging window, baseline riêng trước tải, nghỉ60..180 và safety
 ledger khôngretry, terminalACK. Accounting analyzer yêu cầu khóa slackfraction
 trước QA; active-lastCPU không là continuousresidency. Native2 source snapshot
 được giữ theo SHA; fresh-guard check/pinanalysis sau đó chỉ có test host.
-Chưa có worker thu process/TID clocks đúng cửa sổ dưới tải Torch, registry sensor
-thật hoặc descendant QA/proot. Các adapter chưa được kiểm trên Android.
+Worker pin_worker.py đã có mã thu process/TID clocks cùng cửa sổ, nhưng chỉ
+fake-runtime tests, chưa realTorch/device. Latest121hosttests(93ARM+28CPU).
+A0/A0Breadonlyđãtag/đọcA36quaTailscale: xem A36_TAILSCALE_A0_20261107.md.
+Vẫnchưa registrytyped/liveSOCcharging hoặc descendantQA/proot/supervisedload
+launcher;rawCPU71800/power_supplylistingdenied+4fixedbatteryfilesmissinggiữ
+cổngloadđóng. Không chuyển DIST2.15.0 thành importedruntimeversionđãkiểm.
 Không coi các kiểm local này là giấy phép triển khai hay mở full;
 không triển khai hoặc chạy file cũ. Kết thúc burst dở không tự retry cùng block.
 Giữ partial raw và accounting theo intention-to-measure; không chỉ phân tích

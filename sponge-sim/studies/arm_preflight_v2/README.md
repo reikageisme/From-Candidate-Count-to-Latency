@@ -34,6 +34,18 @@ and a sleeping child; their success does not qualify Android/proot.
   endpoint-read uncertainty is explicit; the maximum accounting slack fraction
   is mandatory and must be fixed before device QA. Incomplete coverage is not
   silently accepted. This cannot re-score the old phone's four FAIL records.
+- `pin_worker.py` implements the fresh-process Torch mechanism worker with
+  matched process/perf clocks, snapshots + raw flush inside the QA window,
+  version/init SHA checks and four pin/pool orderings. It has fake-runtime
+  tests only; WSL has no Torch. Two intra-op threads on one CPU intentionally
+  test inheritance; every result has profile_qualified=False. No load CLI.
+- `metadata_only.py` and `battery_paths_only.py` are registered read-only A0
+  tools, not load launchers. Phone readouts are documented in
+  `docs/reports/A36_TAILSCALE_A0_20261107.md`. Sensor/battery gates remain closed.
+- `build_draft_bundle.py` exports source hashes and four unresolved templates
+  to a NEW directory. `artifacts/arm_preflight_draft_20261107/bundle_01` is
+  DRAFT/UNRUN and refuses load validation. Do not overwrite it or equate DIST
+  metadata with an imported Torch runtime-version lock.
 - `local_linux_check.py` is an engineering-only Linux integration check. Its
   saved receipt is `results/arm_observer_local_20261107/native_01/receipt.json`.
   It checks no model, load benchmark, CPU-time gate or phone sensor. It rejects
@@ -46,7 +58,7 @@ and a sleeping child; their success does not qualify Android/proot.
 Tests, without device/load:
 
 ```powershell
-python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_laptop_seg.py -q -p no:cacheprovider
+python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_arm_pin_worker.py sponge-sim/tests/test_arm_metadata_only.py sponge-sim/tests/test_arm_draft_bundle.py sponge-sim/tests/test_laptop_seg.py -q -p no:cacheprovider
 ```
 
 Audit, using an output path that does not exist:
@@ -90,6 +102,9 @@ also needs fresh-process pinning, exact masks for all TIDs, sufficient active
 observations, original CPU-time/wall bounds, finite outputs, stable thread
 coverage and the new preregistered acceptance rules. Missing TIDs never silently
 become good samples. No new result changes the historical four FAILs.
-The worker that gathers MATCHED process-clock/snapshot endpoints under actual
-Torch load is not yet implemented or device-tested; fixture PASS is not a
-profile PASS. A/A/MDE/reference gates still belong to the later model study.
+The matched-clock worker is implemented but not run under real Torch or on
+A36. Its device-specific supervised launcher and physical guard QA remain
+missing; fixture PASS is not a profile PASS. A/A/MDE/reference gates still
+belong to the later model study. A0/A0B found no verified live SOC/charging
+source, unreviewed thermal raw scales and CPU raw above the conservative
+70C interpretation. Do not run load or silently discard a hot/ambiguous node.
