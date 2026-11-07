@@ -37,6 +37,8 @@ Nguồn: `offline_drift_01/nms_full.json:arms.<arm>.pdh_read_ms,pdh_read_over_ra
 
 Code đã khóa giải phóng output sau đồng hồ và trước lần gọi kế tiếp; không tìm thấy bằng chứng mới rằng output tham chiếu bị giữ qua lần đo sau. Tuy nhiên global warmup ở protocol công đoạn dùng công đoạn đã chuẩn bị, còn tham chiếu đo forward. Đây là khác biệt kích thích/cadence có thật trong source, chỉ tạo giả thuyết về trạng thái ban đầu; chưa xác lập nguyên nhân drift. Không sửa số warmup, chọn lại baseline hoặc tăng ngưỡng trên dữ liệu cũ.
 
+Kiểm tra tiến cứu sau đó đã hoàn tất đúng hai trace forward không NMS/MASK: lịch liên tục có 4/12 cờ, lịch nghỉ hai giây có 2/12, đều nhanh hơn mốc đầu. Xem `FORWARD_REFERENCE_TRACE_20261107.md`. Đây không phải phép chạy lại công đoạn và không thay đổi FAIL cũ; một tiến trình mỗi lịch không đủ suy tác động nhân quả của lịch nghỉ.
+
 ## Việc tiếp theo — chọn 1 trong các cách sau
 
 A. Chuẩn bị kiểm tra hữu hạn về trạng thái tham chiếu, không dùng để đổi điểm FAIL cũ → gõ: "Thiết kế kiểm tra tham chiếu CPU trước khi đo lại".
