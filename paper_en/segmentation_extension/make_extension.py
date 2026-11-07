@@ -89,18 +89,12 @@ def main():
     import numpy as np
     lines.insert(-1,f"A separately registered count-only replay on the 20 frozen attacked inputs confirms the boundary distinction: an output cap of 50 leaves the kernel input count unchanged ({min(r['kernel_n'] for r in base)}--{max(r['kernel_n'] for r in base)}), whereas the pre-NMS cap of 300 restricts the kernel to 300 candidates on every image. The retained-count median after that pre-NMS cap is {np.median([r['k'] for r in pre]):g}; this does not establish elimination of mask cost or a measured latency benefit.")
     sources[cap_path]=hashlib.sha256((ROOT/cap_path).read_bytes()).hexdigest()
-    nested=OUT/'nested1500.tex'
-    if nested.exists():
-        sources['paper_en/segmentation_extension/nested1500.tex']=hashlib.sha256(nested.read_bytes()).hexdigest()
-        lines.append(r'\input{segmentation_extension/nested1500}')
-    laptop=OUT/'laptop_cpu.tex'
-    if laptop.exists():
-        sources['paper_en/segmentation_extension/laptop_cpu.tex']=hashlib.sha256(laptop.read_bytes()).hexdigest()
-        lines.append(r'\input{segmentation_extension/laptop_cpu}')
-    defense=OUT/'laptop_defense.tex'
-    if defense.exists():
-        sources['paper_en/segmentation_extension/laptop_defense.tex']=hashlib.sha256(defense.read_bytes()).hexdigest()
-        lines.append(r'\input{segmentation_extension/laptop_defense}')
+    # Every published section is required, including failed controls. Missing
+    # negative evidence must stop regeneration rather than silently disappear.
+    for name in ('nested1500','laptop_cpu','laptop_defense','laptop_components','laptop_reference_trace'):
+        path=OUT/f'{name}.tex'
+        sources[f'paper_en/segmentation_extension/{name}.tex']=hashlib.sha256(path.read_bytes()).hexdigest()
+        lines.append(f'\\input{{segmentation_extension/{name}}}')
     (OUT/'extension.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     (OUT/'sources.json').write_text(json.dumps(sources,indent=2))
     import matplotlib

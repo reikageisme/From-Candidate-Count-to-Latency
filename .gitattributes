@@ -73,4 +73,12 @@ sponge-sim/results/laptop_reference_trace_20261107/** -text
 sponge-sim/tests/test_laptop_reference_trace.py -text
 paper_en/segmentation_extension/laptop_reference_trace* -text
 paper_en/segmentation_extension/make_reference_trace.py -text
+paper_en/tables_q3/*.tex -text
+paper_en/tables_q3/numbers_en.json -text
+paper_en/tables_q3/check_numbers_en.py -text
+paper_en/apa7num.bst -text
+paper_en/segmentation_extension/make_extension.py -text
+paper_en/segmentation_extension/sources.json -text
+sponge-sim/tests/test_paper_saved_artifacts.py -text
+docs/reports/research_readiness_20261107_01/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
