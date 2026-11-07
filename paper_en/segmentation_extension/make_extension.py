@@ -93,6 +93,10 @@ def main():
     if nested.exists():
         sources['paper_en/segmentation_extension/nested1500.tex']=hashlib.sha256(nested.read_bytes()).hexdigest()
         lines.append(r'\input{segmentation_extension/nested1500}')
+    laptop=OUT/'laptop_cpu.tex'
+    if laptop.exists():
+        sources['paper_en/segmentation_extension/laptop_cpu.tex']=hashlib.sha256(laptop.read_bytes()).hexdigest()
+        lines.append(r'\input{segmentation_extension/laptop_cpu}')
     (OUT/'extension.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     (OUT/'sources.json').write_text(json.dumps(sources,indent=2))
     import matplotlib

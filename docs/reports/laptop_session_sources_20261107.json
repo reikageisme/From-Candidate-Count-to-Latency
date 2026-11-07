@@ -99,5 +99,20 @@
       "aa",
       "contrasts.total"
     ]
+  },
+  "repeated_session": {
+    "summary": "sponge-sim/results/laptop_session_confirm_20261107/full_01/P1_cpu2/attack_summary.json",
+    "summary_sha256": "73fae35e722c304e2defc0b64f5e4066d4230411ff9ce2a11ceaf4357fe2d7b5",
+    "raw": "sponge-sim/results/laptop_session_confirm_20261107/full_01/P1_cpu2/raw.jsonl",
+    "raw_sha256": "51ee4e3468231324be1de72a5ed62929068429140fbb979ca313095b0c7f3b24",
+    "tag": "prereg-laptop-session-confirm-20261107",
+    "commit": "17f2cd6805cbfd4cc636d58aec086209bf59c4cc",
+    "selectors": [
+      "quality_pass",
+      "feasibility_pass",
+      "flags",
+      "aa",
+      "contrasts.total"
+    ]
   }
 }

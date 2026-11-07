@@ -228,3 +228,7 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 
 ## 07/11 — Session-confirm launch failed before any measurements
 - First invocation failed opening the exclusive app-affinity journal because the new result parent directory did not exist. No journal, affinity mutation, worker or timing was created. Preserved error in `results/laptop_session_confirm_20261107/launch_preflight_failure.json`; created only the missing parent. Reinvoke the identical tagged smoke command as an infrastructure recovery, not a retry of an observed smoke result. Source/config/endpoint/tag unchanged.
+
+## 07/11 — Repeated-session result and paper integration
+- Tag17f2cd6 smoke then full both met fixed gates; full0/22flags/MDEclean.008293578335047918/adv.0016818171205488994. No changes in production code, repeats, inputs, schedule, gates or environment. Full/journal45restored verified and allraw retained. Session-confirm finite protocol closed with no extra trials.
+- Two same-image/same-device sessions reported separately, not pooled or treated as independent image samples. Older failed campaigns remain diagnostic. Paper supplement added with exact-value source map; main.tex dirty userwork untouched; no fullTeXbuild available. Total-only evidence cannot identify stage-specific causation or serviceDoS.
