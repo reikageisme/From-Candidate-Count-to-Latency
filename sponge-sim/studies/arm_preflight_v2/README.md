@@ -70,6 +70,10 @@ and a sleeping child; their success does not qualify Android/proot.
   worker with the two actual exit functions, no Torch, affinity or matrix work.
   Its source snapshot/receipt must remain distinct from old native checks and
   from any future Android/proot qualification.
+  Its first run is saved at
+  `results/arm_qa_session_local_20261107/native_01/receipt.json`: six control
+  checks passed with four fixture frames and no Torch/affinity/model work.
+  See `docs/reports/ARM_QA_SESSION_LOCAL_20261107.md` for scope and source SHA.
 
 Tests, without device/load:
 
