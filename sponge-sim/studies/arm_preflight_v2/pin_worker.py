@@ -139,9 +139,11 @@ def execute_cell(cfg,emit):
     qa=analyze(frames,cfg['allowed_cpus'],window['window_start_s'],window['window_end_s'],
                window['process_cpu_s'],window['ticks_hz'],
                max_accounting_slack_fraction=cfg['max_accounting_slack_fraction'])
-    if not math.isfinite(checksum):
+    finite=math.isfinite(checksum)
+    if not finite:
         qa.update(passed=False,decision='FAIL',reason='nonfinite_matrix_output')
-    result=dict(status='diagnostic_recorded',qa=qa,checksum=checksum,profile_qualified=False,
+    result=dict(status='diagnostic_recorded',qa=qa,checksum=checksum if finite else None,
+                output_finite=finite,profile_qualified=False,
                 scope='Two intra-op threads on one CPU; not a segmentation deployment profile')
     emit(dict(kind='cell_done',result=result))
     return result
@@ -162,3 +164,35 @@ def execute_to_raw(cfg,path):
         except BaseException as e:
             emit(dict(kind='cell_exception',error=type(e).__name__,message=str(e)))
             raise
+
+
+def child_exit_code(result):
+    """A complete diagnostic FAIL is data; failed preparation is not completion.
+
+    The parent supervisor resets the thermal-stop counter only for exit zero.
+    Never let a preparation_failed return value become a safe completed burst.
+    This status mapping supplies no scientific or deployment qualification.
+    """
+    if not isinstance(result,dict) or result.get('status')!='diagnostic_recorded':return 65
+    qa=result.get('qa')
+    if (result.get('profile_qualified') is not False or not isinstance(qa,dict)
+            or qa.get('decision') not in ('PASS','FAIL','INCONCLUSIVE')
+            or type(qa.get('passed')) is not bool
+            or qa['passed']!=(qa['decision']=='PASS')):
+        return 65
+    finite=result.get('output_finite');checksum=result.get('checksum')
+    if type(finite) is not bool:return 65
+    if finite:
+        if isinstance(checksum,bool) or not isinstance(checksum,(int,float)) or not math.isfinite(checksum):return 65
+    elif checksum is not None or qa['decision']!='FAIL':return 65
+    return 0
+
+
+def execute_child(cfg,path):
+    """Internal fresh-child callable for the future qualified device launcher.
+
+    Caller must pass this integer to its process exit; do not discard it.
+    Exceptions remain nonzero process failures with partial raw retained.
+    No standalone load CLI is provided.
+    """
+    return child_exit_code(execute_to_raw(cfg,path))

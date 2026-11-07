@@ -1,7 +1,8 @@
 # Offline audit and draft ARM checks
 
-These files do not replace `e5_phone/run.py`. No phone reads, Torch workload,
-SSH, deployment or research timing measurement have been executed here.
+These files do not replace `e5_phone/run.py`. Separate metadata-only A0/A0B
+phone readouts are documented below; no v2 phone Torch workload, affinity QA
+or research timing measurement has been performed.
 Local Ubuntu/WSL engineering checks use own-process metadata, sensor fixtures
 and a sleeping child; their success does not qualify Android/proot.
 
@@ -38,7 +39,17 @@ and a sleeping child; their success does not qualify Android/proot.
   matched process/perf clocks, snapshots + raw flush inside the QA window,
   version/init SHA checks and four pin/pool orderings. It has fake-runtime
   tests only; WSL has no Torch. Two intra-op threads on one CPU intentionally
-  test inheritance; every result has profile_qualified=False. No load CLI.
+  test inheritance; every result has profile_qualified=False. `execute_child`
+  maps failed preparation/malformed results to exit65, while a COMPLETE
+  diagnostic FAIL remains exit0 data. Nonfinite checksums are preserved as
+  JSON null with output_finite=False and a diagnostic FAIL. No load CLI.
+- `qa_session.py` joins the four fixed cells to the guard/rest coordinator.
+  CellSpawner binds source/config bytes, prepares NEW workspace-only files,
+  launches fresh owned groups and propagates execute_child's exit code.
+  Partial/not-started cells are retained without retry. A separate post-cleanup
+  terminal ACK is required; an earlier coordinator ACK does not replace it.
+  The parent-PID startup check is NOT parent-death recovery. This is a callable
+  control core, not a registered/qualified phone entry point or load permission.
 - `metadata_only.py` and `battery_paths_only.py` are registered read-only A0
   tools, not load launchers. Phone readouts are documented in
   `docs/reports/A36_TAILSCALE_A0_20261107.md`. Sensor/battery gates remain closed.
@@ -54,11 +65,16 @@ and a sleeping child; their success does not qualify Android/proot.
   60-second rest. Its `executed_source` files match receipt SHA exactly. The
   subsequent fresh-guard reuse check and pin analyzer have host tests only;
   do not attribute those changes to this older native checkpoint.
+- `qa_local_check.py` is a separate Linux engineering check for the new
+  composition/exit-status contract. It uses local sensor fixtures and a stub
+  worker with the two actual exit functions, no Torch, affinity or matrix work.
+  Its source snapshot/receipt must remain distinct from old native checks and
+  from any future Android/proot qualification.
 
 Tests, without device/load:
 
 ```powershell
-python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_arm_pin_worker.py sponge-sim/tests/test_arm_metadata_only.py sponge-sim/tests/test_arm_draft_bundle.py sponge-sim/tests/test_laptop_seg.py -q -p no:cacheprovider
+python -m pytest sponge-sim/tests/test_arm_preflight_v2.py sponge-sim/tests/test_arm_linux_observe.py sponge-sim/tests/test_arm_posix_runtime.py sponge-sim/tests/test_arm_session.py sponge-sim/tests/test_arm_pin_analysis.py sponge-sim/tests/test_arm_pin_worker.py sponge-sim/tests/test_arm_qa_session.py sponge-sim/tests/test_arm_metadata_only.py sponge-sim/tests/test_arm_draft_bundle.py -q -p no:cacheprovider
 ```
 
 Audit, using an output path that does not exist:
@@ -102,8 +118,8 @@ also needs fresh-process pinning, exact masks for all TIDs, sufficient active
 observations, original CPU-time/wall bounds, finite outputs, stable thread
 coverage and the new preregistered acceptance rules. Missing TIDs never silently
 become good samples. No new result changes the historical four FAILs.
-The matched-clock worker is implemented but not run under real Torch or on
-A36. Its device-specific supervised launcher and physical guard QA remain
+The matched-clock worker and callable session/spawn core are implemented but
+not run under real Torch or on A36. A registered device entry and physical guard QA remain
 missing; fixture PASS is not a profile PASS. A/A/MDE/reference gates still
 belong to the later model study. A0/A0B found no verified live SOC/charging
 source, unreviewed thermal raw scales and CPU raw above the conservative

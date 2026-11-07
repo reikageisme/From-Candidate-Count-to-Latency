@@ -102,3 +102,24 @@ def test_partial_raw_is_retained_and_existing_run_is_never_overwritten(monkeypat
     before=raw.read_bytes()
     with pytest.raises(FileExistsError):worker.execute_to_raw({},raw)
     assert raw.read_bytes()==before
+
+
+def test_nonfinite_output_remains_json_serializable_diagnostic_failure(monkeypatch,tmp_path):
+    monkeypatch.delitem(sys.modules,'torch',raising=False)
+    monkeypatch.setattr(worker.os,'sched_getaffinity',lambda tid:{0,1},raising=False)
+    monkeypatch.setattr(worker.os,'sysconf',lambda key:100,raising=False)
+    monkeypatch.setattr(worker,'collect_threads',lambda **kw:dict(complete=True))
+    monkeypatch.setattr(worker,'pin_current',lambda cpus:None)
+    monkeypatch.setattr(worker,'pin_all_current',lambda cpus:dict(readback_complete=True))
+    runtime=fake_runtime([])
+    out=runtime.empty_like(None);out.sum=lambda:SimpleNamespace(item=lambda:float('nan'))
+    runtime.empty_like=lambda a:out
+    monkeypatch.setattr(worker,'load_torch',lambda cfg:runtime)
+    monkeypatch.setattr(worker,'capture_window',lambda *a,**k:([],dict(window_start_s=0,window_end_s=1,process_cpu_s=1,ticks_hz=100)))
+    monkeypatch.setattr(worker,'analyze',lambda *a,**k:dict(passed=True,decision='PASS'))
+    raw=tmp_path/'nonfinite.jsonl'
+    result=worker.execute_to_raw(config(),raw)
+    assert result['qa']['decision']=='FAIL' and result['qa']['reason']=='nonfinite_matrix_output'
+    assert result['checksum'] is None and result['output_finite'] is False
+    assert json.loads(raw.read_text().splitlines()[-1])['kind']=='cell_done'
+    assert worker.child_exit_code(result)==0  # completed diagnostic FAIL, never profile PASS

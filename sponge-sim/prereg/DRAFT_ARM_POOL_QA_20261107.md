@@ -4,6 +4,9 @@ Not registered for load. All historical A36 FAILs, accepted laptop sessions
 and defense outcomes have been observed. Current phone CPU ID, runtime/source
 fingerprint, sensor units/permissions and execution state remain unresolved.
 Metadata-only A0 is a separate read-only protocol, not load authorization.
+A0/A0B later identified a candidate CPU and package/init fingerprints but no
+verified SOC/charging or complete typed thermal registry. The newer callable
+QA core and exit-status contract do not resolve these device gates.
 
 ## Fixed scientific purpose
 
@@ -58,6 +61,15 @@ bursts retained withoutretry. Actual idle/network/charging declaration,
 PREREG/tag/runtime/source/config SHA must precede ALL real load/QA timings.
 
 ## Interpretation and output
+
+The control composition now supplies hash-bound fresh-child config/source
+checks, owned-group finalization and a separate post-cleanup journal ACK.
+Failed preparation/malformed results exit65 and end the sequence; a COMPLETE
+diagnostic FAIL exits0 and may proceed to the next predetermined cell. NaN/Inf
+matrix checksums remain JSON null with an explicit finite-output FAIL. None
+of these code paths promotes a deployment profile. Parent-PID startup checking
+is not parent-death/descendant/reaction qualification; those device checks and
+a registered phone entry remain open. No standalone phone load CLI is offered.
 
 One controlled diagnostic per cell is not an independent replication/power
 study. No A/A latency MDE can be estimated here; later deployment-profile and

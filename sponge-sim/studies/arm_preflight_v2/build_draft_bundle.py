@@ -1,4 +1,4 @@
-"""Create a NEW review-only source bundle; no deployment or load launcher."""
+"""Create a NEW review-only source bundle; never deploy or start a workload."""
 import argparse
 import hashlib
 import json
@@ -7,7 +7,7 @@ import random
 
 SOURCE=Path(__file__).resolve().parent
 FILES=('checks.py','linux_observe.py','posix_runtime.py','session.py','pin_analysis.py',
-       'pin_worker.py','metadata_only.py')
+       'pin_worker.py','qa_session.py','metadata_only.py')
 
 
 def build(output):
@@ -37,6 +37,11 @@ bindings are unresolved; cell templates intentionally FAIL validation. No
 standalone matrix/attack command is provided. Do not fill placeholders and
 call that a preregistered run.
 
+The callable four-cell controller/owned spawner is included for review. It is
+not a qualified device entry. Earlier A0/A0B phone metadata found unresolved
+thermal scales and no verified live SOC/charging route; do not repeat those
+same failed reads merely to obtain a different snapshot.
+
 First step, only after actual phone-state/A0 scope confirmation: run the
 metadata_only.py script in a new process, saving to a NEW path inside the
 declared ~/sponge-sim workspace. It does not import Torch or change affinity.
@@ -45,8 +50,9 @@ is converted into a temperature or accepted as a safety sensor registry.
 
 Before any load: verified typed sensor registry, Android/proot group cleanup
 and reaction/overhead QA, supervised launcher, current idle/network/charging
-state, locked runtime/CPU/config/source, PREREG + tag. The coordinator library
-is present; its device-specific launcher and physical QA are still missing.
+state, locked runtime/CPU/config/source, PREREG + tag. The coordinator and
+hash-bound fresh-child spawner are present; the registered device entry,
+verified telemetry bindings and physical QA are still missing.
 
 The four templates are fixed-order mechanism controls: two intra-op threads
 on ONE metadata-selected logical CPU. Select the lowest inherited readable
@@ -70,7 +76,7 @@ requires a NEW bundle/lock; keep this directory and all older artifacts.
                   source_root='source',cell_order_seed=20261107,cells=cells,files_sha256=hashes,
                   builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   unresolved=['actual CPU ID','Torch version/init SHA','sensor IDs/type/unit/permissions',
-                              'device cleanup and observation overhead','supervised device launcher',
+                              'device cleanup and observation overhead','registered/qualified device entry',
                               'actual idle/network/charging state','registered protocol/tag'])
     with (output/'manifest.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(manifest,f,indent=2)
     return manifest
