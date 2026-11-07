@@ -19,6 +19,34 @@ from checks import Reading
 from linux_observe import sensor_frame
 
 
+def bind_parent_death(expected_parent):
+    """Linux direct-child SIGKILL on creator-thread death, before payload exec.
+
+    Check parent identity on BOTH sides of prctl and verify the signal. Never
+    fall back when unsupported. Ordinary same-credential exec preserves this
+    setting; forked descendants do NOT inherit it. This is not protection for
+    an arbitrary process tree, a stalled parent or Android/proot qualification.
+    """
+    if sys.platform != 'linux':
+        raise RuntimeError('Linux parent-death support required')
+    if type(expected_parent) is not int or expected_parent <= 1:
+        raise ValueError('captured creating parent PID required')
+    if os.getppid() != expected_parent:
+        raise RuntimeError('creating parent changed before parent-death setup')
+    import ctypes
+    libc = ctypes.CDLL(None, use_errno=True)
+    prctl = libc.prctl
+    prctl.restype = ctypes.c_int
+    prctl.argtypes = [ctypes.c_int, *([ctypes.c_ulong]*4)]
+    if prctl(1, signal.SIGKILL, 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
+        raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG failed')
+    actual = ctypes.c_int()
+    if prctl(2, ctypes.addressof(actual), 0, 0, 0) != 0:  # PR_GET_PDEATHSIG
+        raise OSError(ctypes.get_errno(), 'PR_GET_PDEATHSIG failed')
+    if actual.value != signal.SIGKILL or os.getppid() != expected_parent:
+        raise RuntimeError('parent-death readback or creating parent changed')
+
+
 def positive(value):
     if isinstance(value,bool) or not math.isfinite(value) or value<=0:
         raise ValueError('positive finite timeout required')
@@ -30,13 +58,20 @@ class OwnGroup:
 
     A completed leader with a still-live group is NOT reported completed.
     TERM/KILL address this owned PGID, never a process name or a caller PID.
-    Only the direct child can be reaped here; unresolved descendants invalidate
-    cleanup. No pid lookup or attachment to pre-existing processes is allowed.
+    A Linux bootstrap arms/verifies direct-child parent-death SIGKILL before
+    exec. All helpers/workers use it; it adds startup cost to their deadlines.
+    Only the direct child can be reaped here; forked descendants do not inherit
+    the death signal. Unresolved descendants still invalidate cleanup. No PID
+    lookup or attachment to pre-existing processes is allowed.
     """
     def __init__(self,args,cwd,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT):
-        if os.name!='posix':
-            raise RuntimeError('POSIX-only adapter; never fallback to Windows process termination')
-        self.process=subprocess.Popen(args,cwd=cwd,stdin=stdin,stdout=stdout,stderr=stderr,start_new_session=True)
+        if sys.platform!='linux':
+            raise RuntimeError('Linux-only adapter; no unguarded process fallback')
+        if not isinstance(args,(list,tuple)) or not args:
+            raise ValueError('nonempty explicit argument vector required')
+        command=[sys.executable,str(Path(__file__).resolve()),'--exec-bound',str(os.getpid()),
+                 *map(os.fspath,args)]
+        self.process=subprocess.Popen(command,cwd=cwd,stdin=stdin,stdout=stdout,stderr=stderr,start_new_session=True)
         self.pgid=self.process.pid
         self.gone=False
 
@@ -186,6 +221,11 @@ def bounded_text(path):
 
 
 def internal_main():
+    if len(sys.argv)>1 and sys.argv[1]=='--exec-bound':
+        if len(sys.argv)<4:raise ValueError('parent PID and explicit command required')
+        bind_parent_death(int(sys.argv[2]))
+        os.execvp(sys.argv[3],sys.argv[3:])
+        raise RuntimeError('exec unexpectedly returned')
     request=sys.stdin.buffer.read(65537)
     if len(request)>65536:raise ValueError('request exceeds 64KiB')
     payload=json.loads(request)

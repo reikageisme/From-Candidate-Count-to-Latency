@@ -1,5 +1,6 @@
 """Mock process groups/helpers; no real OS termination or phone access."""
 import sys
+import ctypes
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -8,6 +9,92 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'studies/arm_preflight_v2'))
 import posix_runtime as rt
 from checks import Guard,Policy,Reading,supervise_once
+
+
+def mock_prctl(monkeypatch,parents=(123,123),set_result=0,get_result=0,readback=9):
+    calls=[];ids=iter(parents)
+    class Prctl:
+        def __call__(self,option,value,*zeros):
+            calls.append((option,value,*zeros))
+            if option==1:return set_result
+            ctypes.c_int.from_address(value).value=readback
+            return get_result
+    monkeypatch.setattr(rt.sys,'platform','linux')
+    monkeypatch.setattr(rt.os,'getppid',lambda:next(ids))
+    monkeypatch.setattr(rt.signal,'SIGKILL',9,raising=False)
+    monkeypatch.setattr(ctypes,'CDLL',lambda *a,**k:SimpleNamespace(prctl=Prctl()))
+    return calls
+
+
+def test_parent_death_set_readback_and_both_parent_checks(monkeypatch):
+    calls=mock_prctl(monkeypatch)
+    assert rt.bind_parent_death(123) is None
+    assert [call[0] for call in calls]==[1,2] and calls[0][1]==9
+
+
+@pytest.mark.parametrize('parents',[(456,),(123,456)])
+def test_parent_death_rejects_race_before_or_after_setup(monkeypatch,parents):
+    calls=mock_prctl(monkeypatch,parents=parents)
+    with pytest.raises(RuntimeError,match='parent changed'):rt.bind_parent_death(123)
+    assert len(calls)==(0 if len(parents)==1 else 2)
+
+
+@pytest.mark.parametrize('failure',[dict(set_result=-1),dict(get_result=-1)])
+def test_parent_death_syscall_failure_has_no_fallback(monkeypatch,failure):
+    mock_prctl(monkeypatch,**failure)
+    with pytest.raises(OSError,match='PDEATHSIG failed'):rt.bind_parent_death(123)
+
+
+def test_parent_death_wrong_readback_rejects(monkeypatch):
+    mock_prctl(monkeypatch,readback=0)
+    with pytest.raises(RuntimeError,match='readback'):rt.bind_parent_death(123)
+
+
+@pytest.mark.parametrize('parent',[True,0,1,-1,'123'])
+def test_parent_death_requires_captured_parent_identity(monkeypatch,parent):
+    mock_prctl(monkeypatch)
+    with pytest.raises(ValueError):rt.bind_parent_death(parent)
+
+
+def test_own_group_launches_bootstrap_with_same_stdio_and_fresh_session(monkeypatch,tmp_path):
+    calls=[]
+    monkeypatch.setattr(rt.sys,'platform','linux')
+    def popen(args,**options):
+        calls.append((args,options));return SimpleNamespace(pid=321)
+    monkeypatch.setattr(rt.subprocess,'Popen',popen)
+    child=rt.OwnGroup(['fixture-binary','--fixture'],tmp_path,stdout='FIXTURE_FD')
+    args,options=calls[0]
+    assert args[:3]==[sys.executable,str(Path(rt.__file__).resolve()),'--exec-bound']
+    assert args[3:]==[str(rt.os.getpid()),'fixture-binary','--fixture']
+    assert options['start_new_session'] and options['stdout']=='FIXTURE_FD'
+    assert options['cwd']==tmp_path and child.pgid==321
+
+
+def test_bootstrap_arms_before_exec_without_reading_stdin(monkeypatch):
+    calls=[]
+    monkeypatch.setattr(rt.sys,'argv',['runtime','--exec-bound','123','fixture-binary','--fixture'])
+    monkeypatch.setattr(rt.sys,'stdin',object())
+    monkeypatch.setattr(rt,'bind_parent_death',lambda p:calls.append(('armed',p)))
+    def execvp(name,args):
+        calls.append(('exec',name,args));raise InterruptedError('fixture exec')
+    monkeypatch.setattr(rt.os,'execvp',execvp)
+    with pytest.raises(InterruptedError,match='fixture exec'):rt.internal_main()
+    assert calls==[('armed',123),('exec','fixture-binary',['fixture-binary','--fixture'])]
+
+
+def test_failed_bootstrap_never_executes_payload(monkeypatch):
+    monkeypatch.setattr(rt.sys,'argv',['runtime','--exec-bound','123','fixture-binary'])
+    def fail(*a):raise RuntimeError('fixture setup failure')
+    def forbidden(*a):raise AssertionError('payload must not run')
+    monkeypatch.setattr(rt,'bind_parent_death',fail)
+    monkeypatch.setattr(rt.os,'execvp',forbidden)
+    with pytest.raises(RuntimeError,match='setup failure'):rt.internal_main()
+
+
+def test_incomplete_bootstrap_never_reads_stdin(monkeypatch):
+    monkeypatch.setattr(rt.sys,'argv',['runtime','--exec-bound','123'])
+    monkeypatch.setattr(rt.sys,'stdin',object())
+    with pytest.raises(ValueError,match='explicit command'):rt.internal_main()
 
 
 def test_exited_leader_with_live_group_is_not_success():
