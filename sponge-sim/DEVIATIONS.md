@@ -185,3 +185,8 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 - A/AMDEtotaln2:48.668560%/74.441009%,đãbáođúngdiagnostic,khônggọiA/Bgần1làequivalence. KhôngnớigateđểP2PASS.Khôngkếtluậnnguyênnhânnhiệt,xung,threadpoolhoặcoverlaytừsmokenày.
 - SAUcampaignDONE,mởrộngrun/analyze.py đểcómodecontrols20vàgateMDE;khôngđổisourcegiữađo. Codeoldlockpreservedtag9cafdd8;newsourcecầnnewlock/tag,oldlockkhôngtựthíchnghingầm. Recomputesmokesummarycũkhớp,tấtcảrawgiữnguyên;9newunit testsPASS.
 - NewprospectiveAA20protocolviếtSAUbiếtsmoke,P1selectedtheofeasibilityclean,khôngattackedoutcome.20cleanimagesM3fixed,1session/22refs<=2flags/MDE<=1%/samepower,noadditionalQoS/turbovote. Chuẩnbịcodelockđủreview,CHƯATAG/chưađo/chờduyệtfulltheoskill§1.4. Khôngretrospectivelyápfullgatelênsmoke.
+
+## 07/11 — A/A20 thực thi đúng protocol, quality FAIL
+- User duyệt; tag `prereg-laptop-aa20-20261107`/66f675d trước run. Một session P1,20clean,640timings,22refs, pin start/endPASS, workerDONE/exit0. Không có công việc trợ lý khác khi đo.
+- 3flags>max2 và MDEforward2.359771%/total3.089161%>1%: FAIL. Giữ tất cả ảnh/trials/spikes, không thay endpoints/ngưỡng hoặc chạy lặp đểPASS. Đây là cleanA/A, không có attack effect/DoS để suy. Smoke cũ vàfullfail tách riêng.
+- Audit/figure viếtSAUDONE, thăm dò mô tả và kiểm nguồn, không thêm endpoint confirmatory. Recompute raw flags/medians/MDE/exactIDs khớp, source+inputs+tagbytes/hashPASS. Không xác định nguyên nhân vật lý; không coi allowedCPUload100% làworker độc chiếmCPU hoặc psutil1300MHz làxung thực dưới tải. Chưa ápQoS/turbo/powerchange trong campaign. Report LAPTOP_AA20_20261107.md; campaign đóng đúng quy tắcSTOP.
