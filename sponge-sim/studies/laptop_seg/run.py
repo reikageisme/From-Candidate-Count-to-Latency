@@ -66,6 +66,11 @@ def worker(args):
     proc = psutil.Process()
     proc.cpu_affinity(cpus)              # before torch imports / thread pools
     assert sorted(proc.cpu_affinity()) == cpus
+    qos = None
+    qos_change = None
+    if cfg.get('qos') == 'high':
+        import windows_qos as qos
+        qos_change = qos.set_high()
     os.environ['OMP_NUM_THREADS'] = str(len(cpus))
     os.environ['MKL_NUM_THREADS'] = str(len(cpus))
     os.environ['OPENBLAS_NUM_THREADS'] = str(len(cpus))
@@ -101,6 +106,8 @@ def worker(args):
                     power_mode_start=power_mode(),
                     torch_threads=torch.get_num_threads(), interop_threads=torch.get_num_interop_threads(),
                     parallel_info=torch.__config__.parallel_info(),
+                    qos_change=qos_change, qos_start=None if qos is None else qos.snapshot(),
+                    process_cpu_clock=vars(time.get_clock_info('process_time')),
                     inputs=[r for r in lock['files'] if r['path'].endswith('_inputs.pt')],
                     thermal_telemetry='unavailable; no inference about actual CPU temperature',
                     backend='torchvision.ops.nms inside locked Ultralytics wrapper',
@@ -119,10 +126,12 @@ def worker(args):
         enabled = gc.isenabled()
         gc.disable()
         try:
+            c0 = time.process_time_ns() if cfg.get('capture_process_cpu',False) else None
             t0 = time.perf_counter_ns()
             result = fn()
             ns = time.perf_counter_ns()-t0
-            return ns, t0, result
+            cpu_ns = None if c0 is None else time.process_time_ns()-c0
+            return ns, t0, result, cpu_ns
         finally:
             if enabled:
                 gc.enable()
@@ -169,10 +178,16 @@ def worker(args):
         nonlocal reference0
         for _ in range(cfg['reference_warmup']):
             net(images[0])
-        samples = [timed(lambda: net(images[0]))[0] for _ in range(cfg['reference_samples'])]
+        samples, cpu_samples = [], []
+        for _ in range(cfg['reference_samples']):
+            ns, _, result, cpu_ns = timed(lambda: net(images[0]))
+            samples.append(ns)
+            cpu_samples.append(cpu_ns)
+            del result
         median = float(np.median(samples))
         reference0 = median if reference0 is None else reference0
-        write(kind='reference', block=block, samples_ns=samples, ratio=median/reference0,
+        write(kind='reference', block=block, samples_ns=samples,
+              cpu_samples_ns=cpu_samples, ratio=median/reference0,
               flagged=abs(median/reference0-1) > .03)
     try:
         with torch.inference_mode():
@@ -188,6 +203,8 @@ def worker(args):
                     raise RuntimeError('affinity changed')
                 if power_mode() != lock['power_mode']:
                     raise RuntimeError('power mode changed in run')
+                if qos is not None and not qos.high_readback_ok(qos.snapshot()):
+                    raise RuntimeError('process QoS changed in run')
                 reference(ix)
                 pred, proto = pred_proto(net(image))
                 det = suppress(pred)
@@ -198,16 +215,21 @@ def worker(args):
                 for rep in range(cfg['repeats']):
                     for pos, (stage, label) in enumerate(aa_order(rep, ix)):
                         fn = (lambda: net(image)) if stage == 'forward' else (lambda: full(image))
-                        ns, start, _ = timed(fn)
+                        ns, start, _, cpu_ns = timed(fn)
                         write(kind='timing', image=path.stem, block=ix, stage=stage,
-                              label=label, rep=rep, position=pos, ns=ns, t_start_ns=start)
+                              label=label, rep=rep, position=pos, ns=ns, t_start_ns=start,
+                              process_cpu_ns=cpu_ns)
                 flush()
             reference('end')
             verify('pin_end')
         power_end = hw.power_snapshot()
         if power_end['power_plugged'] is not True or power_mode() != lock['power_mode']:
             raise RuntimeError('power condition changed at end')
-        write(kind='done', affinity=proc.cpu_affinity(), power_end=power_end, power_mode_end=power_mode())
+        qos_end = None if qos is None else qos.snapshot()
+        if qos is not None and not qos.high_readback_ok(qos_end):
+            raise RuntimeError('process QoS changed at end')
+        write(kind='done', affinity=proc.cpu_affinity(), power_end=power_end,
+              power_mode_end=power_mode(), qos_end=qos_end)
     except BaseException as e:
         write(kind='aborted', error=type(e).__name__, message=str(e))
         raise

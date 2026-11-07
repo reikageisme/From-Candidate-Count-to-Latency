@@ -24,4 +24,6 @@ sponge-sim/studies/laptop_seg/** -text
 sponge-sim/results/laptop_seg_20261107/** -text
 sponge-sim/prereg/PREREG_LAPTOP_SEG_SMOKE_20261107.md -text
 sponge-sim/prereg/PREREG_LAPTOP_AA20_20261107.md -text
+sponge-sim/prereg/PREREG_LAPTOP_HIGHQOS_20261107.md -text
+sponge-sim/results/laptop_highqos_20261107/** -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text

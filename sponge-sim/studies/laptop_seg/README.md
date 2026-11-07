@@ -46,6 +46,26 @@ python sponge-sim/studies/laptop_seg/run.py --lock sponge-sim/studies/laptop_seg
 This is one fixed session, not repeat-until-pass. Current analysis writes
 `controls_summary.json` for this protocol; smoke summaries/raw remain unchanged.
 
+## HighQoS diagnostic, new condition after A/A20 FAIL
+
+AA20 is now CLOSED/FAIL (3flags, MDE2.36%/3.09%); its exact source remains at
+tag `prereg-laptop-aa20-20261107` (66f675d). Latest current source supports
+`PREREG_LAPTOP_HIGHQOS_20261107.md` and locks `lock_highqos_smoke.json` /
+`lock_highqos_full.json`. Do not use old AA20 locks with changed current source.
+
+`windows_qos.py` changes only the current worker's execution-speed policy to
+documented HighQoS, checks readback and leaves priority unchanged. There is no
+global power or thermal change. New process CPU-time calls outside the wall
+timing boundaries are recorded per trial/reference; `analyze_cpu.py` reports
+the preregistered descriptive CPU/wall endpoints from raw. It cannot identify
+CPU frequency or prove a scheduling cause. Counter overhead is disclosed.
+
+At most one HighQoS smoke and one full20, under a new tag before either runs.
+Smoke must pass complete/pin/API/AC/zero-reference-flags. Failure stops. If it
+passes, the user's standing instruction authorizes the already locked full20;
+report smoke first and proceed without another permission round. Full keeps
+max2flags and both MDE<=1%. Failure stops, no retry or relaxed gate.
+
 Power record: configuredACBestPerformance was already selected; reapplying
 that SAME selection succeeded but did not change effective-overlay readback.
 Powercfg baseBalanced, maximumAC100%, boost/maxfrequency settings are saved.

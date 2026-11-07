@@ -81,3 +81,23 @@ def test_full_controls_require_mde_gate_too(tmp_path,noisy):
     r = load('analyze').analyze(tmp_path)
     assert r['feasibility_pass'] and r['quality_pass'] is (not noisy)
     assert not r['inference_allowed']
+
+
+def test_high_qos_requires_control_and_disabled_throttling():
+    qos=load('windows_qos')
+    assert qos.high_readback_ok(dict(control_mask=1,state_mask=0))
+    assert not qos.high_readback_ok(dict(control_mask=0,state_mask=0))
+    assert not qos.high_readback_ok(dict(control_mask=1,state_mask=1))
+
+
+def test_cpu_diagnostic_retains_high_fractions_and_detects_wait_like_spike():
+    m=load('analyze_cpu')
+    rows=[dict(kind='timing',image='i',stage='forward',label='A',rep=i,ns=wall,process_cpu_ns=cpu)
+          for i,(wall,cpu) in enumerate([(100,110),(100,100),(100,100),(1000,100)])]
+    result=m.summarize(rows)['stages']['forward']
+    assert result['n_highwall']==1 and result['highwall_low_cpu_share']==1
+    assert result['highwall_trials'][0]['cpu_over_wall']==.1
+    assert result['median_cpu_over_wall']==1  # >1 trial retained
+    rows[0]['process_cpu_ns']=None
+    with pytest.raises(ValueError):
+        m.summarize(rows)
