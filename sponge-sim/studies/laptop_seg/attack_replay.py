@@ -23,13 +23,30 @@ def balanced_orders(jobs,repeats,seed):
     return orders
 
 
-def jobs(net,clean,attacked,pred_proto,suppress,full,ops,write,image):
+def total_orders(repeats,image_index):
+    orders=[]
+    for rep in range(repeats):
+        arms=[0,1] if (rep//2+image_index)%2==0 else [1,0]
+        order=[]
+        for arm in arms:
+            pair=[2*arm,2*arm+1]
+            if (rep+image_index+arm)%2:pair.reverse()
+            order.extend(pair)
+        orders.append(order)
+    return orders
+
+
+def jobs(net,clean,attacked,pred_proto,suppress,full,ops,write,image,total_only=False):
     result=[]
     for arm,im in [('clean',clean),('attacked',attacked)]:
         raw=net(im);pred,proto=pred_proto(raw)
         det=suppress(pred.clone())
         write(kind='counts',image=image,arm=arm,n_tau=int((pred[:,4:84].amax(1)>.25).sum()),k=len(det),
               prediction_sha256=hashlib.sha256(pred.numpy().tobytes()).hexdigest(),proto_shape=list(proto.shape))
+        if total_only:
+            result.extend([(arm,'aa_A',lambda x=im:full(x),lambda:()),
+                           (arm,'aa_B',lambda x=im:full(x),lambda:())])
+            continue
         def mask(pr=proto,d=det):
             return None if not len(d) else ops.process_mask_native(pr,d[:,6:],d[:,:4],(640,640))
         result.extend([(arm,'forward',lambda x=im:net(x),lambda:()),

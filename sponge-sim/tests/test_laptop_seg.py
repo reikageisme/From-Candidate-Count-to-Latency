@@ -165,15 +165,26 @@ def test_attack_stage_and_arm_positions_balanced():
     assert set(pos.values())=={2} and set(first.values())=={6}
 
 
-def test_attack_analysis_known_doubling_and_missing_repetition(tmp_path):
+@pytest.mark.parametrize('total_only',[False,True])
+def test_attack_analysis_known_doubling_and_missing_repetition(tmp_path,total_only):
     m=load('analyze_attack')
-    (tmp_path/'manifest.json').write_text(json.dumps({'config':dict(n_images=20,repeats=12,smoke=False,max_reference_flags=2,max_mde_fraction=.01)}))
+    repeats=48 if total_only else 12
+    (tmp_path/'manifest.json').write_text(json.dumps({'config':dict(n_images=20,repeats=repeats,total_only=total_only,smoke=False,max_reference_flags=2,max_mde_fraction=.01)}))
     rows=[dict(kind='reference',flagged=False) for _ in range(22)]
     rows += [dict(kind='timing',image=f'i{i}',arm=a,stage=s,rep=rep,ns=(100+i)*(1 if a=='clean' else 2))
-             for i in range(20) for a in ('clean','attacked') for s in m.STAGES for rep in range(12)]
+             for i in range(20) for a in ('clean','attacked') for s in (('aa_A','aa_B') if total_only else m.STAGES) for rep in range(repeats)]
     rows += [dict(kind='pin_start',verify={'passed':True}),dict(kind='pin_end',verify={'passed':True}),dict(kind='done')]
     save(tmp_path,rows);r=m.analyze(tmp_path)
     assert r['quality_pass'] and r['contrasts']['total']['geometric_ratio']==2
     assert r['contrasts']['total']['ci95']==[2,2]
     rows.pop(22);save(tmp_path,rows)
     assert not m.analyze(tmp_path)['quality_pass']
+
+
+def test_total_only_order_balances_every_position_and_adjacent_duplicates():
+    m=load('attack_replay');counts=Counter()
+    for order in m.total_orders(48,0):
+        assert sorted(order)==[0,1,2,3]
+        assert order[0]//2==order[1]//2 and order[2]//2==order[3]//2
+        for pos,j in enumerate(order):counts[j,pos]+=1
+    assert set(counts.values())=={12}

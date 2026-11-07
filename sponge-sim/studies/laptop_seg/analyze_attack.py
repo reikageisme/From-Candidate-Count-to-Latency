@@ -15,14 +15,20 @@ STAGES=('forward','nms_tv','mask_native','total','aa_A','aa_B')
 def analyze(run):
     rows=[json.loads(s) for s in (run/'raw.jsonl').read_text().splitlines()]
     m=json.loads((run/'manifest.json').read_text());cfg=m['config']
+    expected_stages=('aa_A','aa_B') if cfg.get('total_only',False) else STAGES
     groups=defaultdict(list)
     for r in rows:
         if r['kind']=='timing':groups[r['image'],r['arm'],r['stage']].append(r)
     ids=sorted({k[0] for k in groups})
     complete=bool(rows) and rows[-1]['kind']=='done' and len(ids)==cfg['n_images'] and all(
         sorted(r['rep'] for r in groups[i,a,s])==list(range(cfg['repeats']))
-        for i in ids for a in ('clean','attacked') for s in STAGES)
+        for i in ids for a in ('clean','attacked') for s in expected_stages)
     meds={k:float(np.median([r['ns'] for r in rs])) for k,rs in groups.items()}
+    if cfg.get('total_only',False):
+        for i in ids:
+            for a in ('clean','attacked'):
+                pool=groups[i,a,'aa_A']+groups[i,a,'aa_B']
+                if pool:meds[i,a,'total']=float(np.median([r['ns'] for r in pool]))
     refs=[r for r in rows if r['kind']=='reference'];flags=sum(r['flagged'] for r in refs)
     pins=[r['verify']['passed'] for r in rows if r['kind'] in ('pin_start','pin_end')]
     aa={};contrasts={}
@@ -59,6 +65,9 @@ if __name__=='__main__':
     r['cpu_diagnostics']={};r['pdh_diagnostics']={}
     for arm in ('clean','attacked'):
         selected=[x for x in rows if x['kind']!='timing' or x.get('arm')==arm]
+        manifest=json.loads((run/'manifest.json').read_text())
+        if manifest['config'].get('total_only',False):
+            selected=[dict(x,stage='total',label=x['stage']) if x['kind']=='timing' else x for x in selected]
         r['cpu_diagnostics'][arm]=summarize(selected)
         r['pdh_diagnostics'][arm]=pdh_analyze(selected)
     with (run/'attack_summary.json').open('x',encoding='utf-8') as f:json.dump(r,f,indent=2,allow_nan=False)
