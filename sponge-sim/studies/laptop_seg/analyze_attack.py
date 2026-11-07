@@ -16,6 +16,8 @@ def analyze(run):
     rows=[json.loads(s) for s in (run/'raw.jsonl').read_text().splitlines()]
     m=json.loads((run/'manifest.json').read_text());cfg=m['config']
     arms=tuple(cfg.get('arms',('clean','attacked')))
+    primary=cfg.get('isolated_stage','total')
+    calls=cfg.get('calls_per_trial',1)
     expected_stages=('aa_A','aa_B') if cfg.get('total_only',False) else STAGES
     groups=defaultdict(list)
     for r in rows:
@@ -29,7 +31,7 @@ def analyze(run):
         for i in ids:
             for a in arms:
                 pool=groups[i,a,'aa_A']+groups[i,a,'aa_B']
-                if pool:meds[i,a,'total']=float(np.median([r['ns'] for r in pool]))
+                if pool:meds[i,a,primary]=float(np.median([r['ns'] for r in pool]))/calls
     refs=[r for r in rows if r['kind']=='reference'];flags=sum(r['flagged'] for r in refs)
     pins=[r['verify']['passed'] for r in rows if r['kind'] in ('pin_start','pin_end')]
     aa={};contrasts={}
@@ -38,7 +40,7 @@ def analyze(run):
         d=np.array([np.log(meds[i,arm,'aa_A']/meds[i,arm,'aa_B']) for i in ids]);n=len(d)
         mde=None if n<2 else float(np.expm1((stats.t.ppf(.975,n-1)+stats.t.ppf(.8,n-1))*d.std(ddof=1)/np.sqrt(n)))
         aa[arm]=dict(n_images=n,geometric_ratio=float(np.exp(d.mean())),mde_fraction=mde)
-    for stage in STAGES[:4]:
+    for stage in ((primary,) if cfg.get('total_only',False) else STAGES[:4]):
         if not ids or not all((i,a,stage) in meds for i in ids for a in arms):continue
         clean=np.array([meds[i,arms[0],stage] for i in ids]);adv=np.array([meds[i,arms[1],stage] for i in ids])
         d=np.log(adv/clean);rng=np.random.default_rng(20261107)
@@ -51,13 +53,25 @@ def analyze(run):
     feasible=complete and len(refs)==cfg['n_images']+2 and flags<=cfg['max_reference_flags'] and pins==[True,True]
     quality=feasible and not cfg['smoke'] and all(aa.get(a,{}).get('mde_fraction') is not None
               and aa[a]['mde_fraction']<=cfg['max_mde_fraction'] for a in arms)
-    return dict(smoke=cfg['smoke'],complete=complete,feasibility_pass=feasible,quality_pass=quality,
+    result=dict(smoke=cfg['smoke'],complete=complete,feasibility_pass=feasible,quality_pass=quality,
                 flags=flags,n_references=len(refs),pin_checks=pins,aa=aa,contrasts=contrasts,
                 counts=[r for r in rows if r['kind']=='counts'],references=refs,
                 raw_sha256=hashlib.sha256((run/'raw.jsonl').read_bytes()).hexdigest(),
-                scope=('Frozen whole-image PGD20; defended/baseline on SAME attacked tensor; no clean-accuracy/DoS claim.'
+                scope=('Prepared CPU stage control; per-call estimate from fixed call count; no pipeline/service/additive claim.'
+                       if cfg.get('isolated_stage') else
+                       'Frozen whole-image PGD20; defended/baseline on SAME attacked tensor; no clean-accuracy/DoS claim.'
                        if cfg.get('defense_comparison') else
                        'Frozen whole-image PGD20; tensor-to-native-mask CPU latency; no DoS/deadline/camera claim.'))
+    if cfg.get('isolated_stage'):
+        result['endpoint']=dict(name=primary,calls_per_trial=calls,primary_units='ms per call',
+                                raw_ns_units='whole block',cpu_pdh_diagnostics_units='raw whole blocks')
+        result['stage_input_checks']=[r for r in rows if r['kind']=='stage_input_check']
+        checks=result['stage_input_checks']
+        valid=(len(checks)==2*cfg['n_images'] and {(r['image'],r['arm']) for r in checks}=={(i,a) for i in ids for a in arms}
+               and all(r['unchanged'] for r in checks))
+        result['feasibility_pass'] &= valid
+        result['quality_pass'] &= valid
+    return result
 
 
 if __name__=='__main__':
@@ -70,9 +84,10 @@ if __name__=='__main__':
     for arm in manifest['config'].get('arms',('clean','attacked')):
         selected=[x for x in rows if x['kind']!='timing' or x.get('arm')==arm]
         if manifest['config'].get('total_only',False):
-            selected=[dict(x,stage='total',label=x['stage']) if x['kind']=='timing' else x for x in selected]
+            selected=[dict(x,stage=manifest['config'].get('isolated_stage','total'),label=x['stage']) if x['kind']=='timing' else x for x in selected]
         r['cpu_diagnostics'][arm]=summarize(selected)
         r['pdh_diagnostics'][arm]=pdh_analyze(selected)
-    name='defense_summary.json' if manifest['config'].get('defense_comparison') else 'attack_summary.json'
+    name=('stage_summary.json' if manifest['config'].get('isolated_stage') else
+          'defense_summary.json' if manifest['config'].get('defense_comparison') else 'attack_summary.json')
     with (run/name).open('x',encoding='utf-8') as f:json.dump(r,f,indent=2,allow_nan=False)
     print(json.dumps({k:r[k] for k in ['smoke','complete','feasibility_pass','quality_pass','flags','aa','contrasts']},indent=2))

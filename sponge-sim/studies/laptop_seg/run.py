@@ -61,6 +61,8 @@ def load_lock(path):
 def worker(args):
     lock = load_lock(args.lock)
     cfg = lock['config']
+    if cfg.get('isolated_stage') and cfg.get('defense_comparison'):
+        raise RuntimeError('component and defense modes are mutually exclusive')
     cpus = lock['profiles'][args.profile]
     import psutil
     proc = psutil.Process()
@@ -213,14 +215,24 @@ def worker(args):
     try:
         with torch.inference_mode():
             verify('pin_start')
+            warm_stage=None
+            if cfg.get('isolated_stage'):
+                from stage_replay import jobs as stage_jobs
+                warm_stage,warm_check=stage_jobs(net,images[0],attacked[0],pred_proto,suppress,ops,
+                                                 torchvision,lambda **row:None,paths[0].stem,cfg)
             for _ in range(cfg['global_warmup']):
-                if attacked is None:
+                if warm_stage is not None:
+                    warm_stage[0][2]();warm_stage[2][2]()
+                elif attacked is None:
                     net(images[0])
                 elif cfg.get('defense_comparison'):
                     setting=cfg['defense_comparison']
                     full(attacked[0]);full(attacked[0],max_det=setting['max_det'],max_nms=setting['max_nms'])
                 else:
                     full(images[0]);full(attacked[0])
+            if warm_stage is not None:
+                warm_check()
+                del warm_stage,warm_check
             if pdh is not None:
                 write(kind='pdh_initial',sample=pdh.collect())
             # Same-input duplicate labels are A/A, not an attack comparison.
@@ -240,7 +252,11 @@ def worker(args):
                 if attacked is not None:
                     from attack_replay import jobs,balanced_orders,total_orders,carryover_orders
                     total_only=cfg.get('total_only',False)
-                    if cfg.get('defense_comparison'):
+                    stage_check=None
+                    if cfg.get('isolated_stage'):
+                        work,stage_check=stage_jobs(net,image,attacked[ix],pred_proto,suppress,ops,
+                                                   torchvision,write,path.stem,cfg)
+                    elif cfg.get('defense_comparison'):
                         from defense_replay import jobs as defense_jobs
                         work=defense_jobs(net,attacked[ix],pred_proto,suppress,full,torchvision,
                                           write,path.stem,cfg['defense_comparison'])
@@ -263,6 +279,7 @@ def worker(args):
                             pdh_sample=None if pdh is None else pdh.collect()
                             write(kind='timing',image=path.stem,block=ix,arm=arm,stage=stage,label=arm,
                                   rep=rep,position=pos,ns=ns,t_start_ns=start,process_cpu_ns=cpu_ns,pdh_after=pdh_sample)
+                    if stage_check is not None:stage_check()
                     write(kind='memory',image=path.stem,info=proc.memory_info()._asdict())
                     flush()
                     continue
