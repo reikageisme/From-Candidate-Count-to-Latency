@@ -6,7 +6,7 @@ Nhóm: Phạm Tuấn Anh, Mai Quốc Bảo; GVHD và tác giả liên hệ: Đin
 ## Luận điểm đang theo đuổi (hướng A + C)
 - A: số ứng viên trước NMS (N_tau) là proxy KHÔNG dự đoán được độ trễ/suy giảm dịch vụ; chỉ ra vùng proxy đúng và vùng sai.
 - C: bản đồ điều kiện (backend × class-aware/agnostic × cap top-k × tau × số core CPU × chu kỳ phát) cho biết khi nào tấn công NMS thành lỗ hổng sẵn sàng.
-- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core" và "điện thoại Arm (Galaxy A36)". A36 được dùng như thiết bị ARM đại diện để phát triển/kiểm thử cùng pipeline dự kiến chạy trên board nhúng. Kết quả ghi đúng Snapdragon 6 Gen 3/Android/Termux/proot và RAM thực tế; chưa phải số liệu Raspberry Pi hay triển khai thực địa. Người dùng báo RAM8GB, cần đối chiếu khi lấy metadata. Pi4 2GB mới là thiết bị đang cân nhắc mua, chưa có kết quả.
+- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core" và "điện thoại Arm (Galaxy A36)". A36 được dùng như thiết bị ARM đại diện để phát triển/kiểm thử cùng pipeline dự kiến chạy trên board nhúng. Kết quả ghi đúng Snapdragon 6 Gen 3/Android/Termux/proot và RAM thực tế; chưa phải số liệu Raspberry Pi hay triển khai thực địa. Người dùng báo RAM8GB; A0D ghi MemTotal kernel7529500kB. Ngân sách cập nhật08/11 hiện chỉ đủ/tiếp cận Pi3B1GB, thay phương án cân nhắc Pi4 2GB trước đó; chưa mua/chưa có benchmark Pi. Xem `docs/reports/PI3B_FEASIBILITY_20261108.md`.
 
 ## Quy tắc cứng (không thương lượng)
 1. KHÔNG xóa, di chuyển, ghi đè dữ liệu thô hay kết quả đã chạy (`outputs/**`). Muốn dọn: đề xuất danh sách, chờ duyệt.
