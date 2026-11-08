@@ -10,11 +10,11 @@ import hashlib
 import json
 import math
 
-from checks import Reading
+from checks import Reading, PLUGGED_SOURCES
 
 SOURCE_CONTRACT = ('https://github.com/termux/termux-api/blob/v0.53.0/'
                    'app/src/main/java/com/termux/api/apis/BatteryStatusAPI.java')
-PLUGGED = frozenset({'PLUGGED_AC', 'PLUGGED_USB', 'PLUGGED_WIRELESS', 'PLUGGED_DOCK'})
+PLUGGED = PLUGGED_SOURCES
 STATUSES = frozenset({'CHARGING', 'DISCHARGING', 'FULL', 'NOT_CHARGING'})
 
 
@@ -116,4 +116,5 @@ def combine_live(power, *, power_started_s, power_finished_s, zones_c,
         if now_s-start > policy.max_age_s:
             raise ValueError('stale acquisition; never restamp at consumption')
     return Reading(min(power_started_s, zones_started_s), dict(zones_c),
-                   power.battery_c, power.battery_pct, power.charging)
+                   power.battery_c, power.battery_pct, power.charging,
+                   power_source=power.plugged, power_status=power.status)

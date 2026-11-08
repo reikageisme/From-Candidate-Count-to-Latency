@@ -71,7 +71,8 @@ def run_session(guard,bursts,read,emit,clock,wait,config):
                 terminal_journal_ack=False)
     current=None;spawned=False;fatal=None
     try:
-        emit(dict(kind='session_started',planned_bursts=ids,config=asdict(config)))
+        policy=asdict(guard.policy);policy['expected_zones']=sorted(guard.policy.expected_zones)
+        emit(dict(kind='session_started',planned_bursts=ids,config=asdict(config),policy=policy))
         initial=None;previous=None;observations=0
         baseline=None
         while True:

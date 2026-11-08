@@ -1,5 +1,6 @@
 """Pure virtual-clock session tests: no real waits, process or sensor access."""
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -178,3 +179,28 @@ def test_successful_guard_cannot_be_reused_to_start_another_session():
     def forbidden():raise AssertionError('must not read or spawn')
     with pytest.raises(ValueError,match='fresh guard'):
         run_session(guard,[('A',forbidden)],forbidden,lambda e:None,clock,clock.wait,SessionConfig(2,1))
+
+
+def test_new_full100_profile_journals_policy_and_preserves_not_charging_status():
+    def read(clock):
+        return Reading(clock(),{'a':40,'b':50},35,100,False,
+                       power_source='PLUGGED_USB',power_status='FULL')
+    result,events,_,_=simulate([('A',lambda:Child())],read,
+                              policy=Policy(frozenset({'a','b'}),power_profile='full_100_external'))
+    assert result['status']=='control_flow_completed' and result['study_quality']=='NOT_ASSESSED'
+    assert events[0]['policy']['power_profile']=='full_100_external'
+    assert events[0]['policy']['expected_zones']==['a','b']
+    assert result['baseline']['charging'] is False and result['baseline']['power_status']=='FULL'
+    json.dumps(events,allow_nan=False)  # no frozenset in durable event payload
+
+
+def test_new_full100_source_loss_stops_worker_and_no_later_burst():
+    active=[False];child=Child(None)
+    def spawn():active[0]=True;return child
+    def read(clock):
+        return Reading(clock(),{'a':40,'b':50},35,100,False,
+                       power_source='UNPLUGGED' if active[0] else 'PLUGGED_USB',power_status='FULL')
+    result,_,_,guard=simulate([('A',spawn),('B',lambda:Child())],read,
+                             policy=Policy(frozenset({'a','b'}),power_profile='full_100_external'))
+    assert child.stopped and guard.state=='END' and result['reason']=='power_gate'
+    assert [r['status'] for r in result['bursts']]==['aborted','not_started']

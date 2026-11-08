@@ -130,3 +130,46 @@ def test_battery_only_cannot_supply_missing_thermal_registry():
         live(zones_c=None)
     with pytest.raises(ValueError):
         live(power=object())
+
+
+def full_policy():
+    return Policy(frozenset({'cpu'}), power_profile='full_100_external')
+
+
+@pytest.mark.parametrize('status', ['CHARGING', 'FULL', 'NOT_CHARGING'])
+def test_explicit_new_full100_profile_keeps_raw_status_and_legacy_still_rejects(status):
+    power = parse_power(raw(percentage=100, status=status))
+    reading = live(power)
+    assert reading.power_status == status and reading.power_source == 'PLUGGED_USB'
+    assert reading.charging == (status == 'CHARGING')
+    assert full_policy().classify(reading, 12) == 'ok'
+    assert Policy(frozenset({'cpu'})).classify(reading, 12) == 'power_gate'
+
+
+@pytest.mark.parametrize('changes', [
+    {'percentage': 99}, {'percentage': 80},
+    {'status': 'DISCHARGING'}, {'status': 'FULL', 'plugged': 'UNPLUGGED'},
+])
+def test_new_full100_profile_rejects_drop_or_power_loss(changes):
+    data = dict(percentage=100, status='FULL'); data.update(changes)
+    assert full_policy().classify(live(parse_power(raw(**data))), 12) == 'power_gate'
+
+
+@pytest.mark.parametrize('battery,cpu', [(40,50), (36,70)])
+def test_full100_profile_does_not_bypass_thermal_thresholds(battery, cpu):
+    reading = live(parse_power(raw(percentage=100, status='FULL', temperature=battery)),
+                   zones_c={'cpu':cpu})
+    assert full_policy().classify(reading, 12) == 'hot'
+
+
+def test_full100_does_not_accept_legacy_missing_status_or_assumed_charging():
+    from dataclasses import replace
+    reading = live(parse_power(raw(percentage=100, status='FULL')))
+    assert full_policy().classify(replace(reading,power_source=None), 12) == 'invalid_telemetry'
+    assert full_policy().classify(replace(reading,power_status=None), 12) == 'invalid_telemetry'
+    assert full_policy().classify(replace(reading,charging=True), 12) == 'invalid_telemetry'
+
+
+def test_unknown_power_profile_is_not_a_fallback():
+    with pytest.raises(ValueError, match='power profile'):
+        Policy(frozenset({'cpu'}), power_profile='auto')

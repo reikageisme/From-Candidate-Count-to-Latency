@@ -15,6 +15,13 @@ and a sleeping child; their success does not qualify Android/proot.
   tests cover idle-thread artifacts, bad masks, thread churn/TID reuse,
   thresholds, hysteresis, consecutive interruptions, stale/missing data,
   battery/charging gates, timeout and kill escalation.
+  After the user's08/11 explicit100percent instruction, a SEPARATE optional
+  `full_100_external` policy is implemented; default legacy30..80+charging is
+  unchanged. The new mode requires exactly100, known external source/status,
+  keeps FULL/NOT_CHARGING as charging=False, and preserves thermal thresholds.
+  Session-start events now include the selected policy. This has host tests
+  only, no live collector/profile clearance. See
+  `prereg/DRAFT_ARM_EXTERNAL_FULL100_20261108.md`.
 - `linux_observe.py` collects raw stat/status and scheduler masks for this
   process's TIDs, checks identity/churn, makes one finite own-TID pin attempt,
   and maps explicitly declared sensor types/units and battery status. It never

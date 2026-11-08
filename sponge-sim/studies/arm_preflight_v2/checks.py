@@ -6,6 +6,8 @@ Freshness and cooldown deadlines are NEW draft choices, not retroactive rules.
 from dataclasses import dataclass
 import math
 
+PLUGGED_SOURCES = frozenset({'PLUGGED_AC','PLUGGED_USB','PLUGGED_WIRELESS','PLUGGED_DOCK'})
+
 
 def parse_stat(text):
     """Linux proc stat: comm may contain spaces and closing parentheses."""
@@ -49,6 +51,8 @@ class Reading:
     battery_c: float                  # REQUIRED separately identified sensor
     battery_pct: float
     charging: bool                    # adapter must resolve status explicitly
+    power_source: str | None = None    # actual raw API source; never inferred
+    power_status: str | None = None    # FULL remains FULL, not charging=True
 
 
 @dataclass(frozen=True)
@@ -57,11 +61,14 @@ class Policy:
     max_age_s: float = 6.0            # DRAFT; 5s cadence + 1s allowance
     max_cooldown_s: float = 180.0     # DRAFT safety deadline, not old rule
     worker_timeout_s: float = 180.0   # DRAFT per-burst feasibility deadline
+    power_profile: str = 'legacy_30_80_charging'
 
     def __post_init__(self):
         if not self.expected_zones or any(not math.isfinite(v) or v <= 0 for v in (
                 self.max_age_s, self.max_cooldown_s, self.worker_timeout_s)):
             raise ValueError('nonempty sensor set and positive finite deadlines required')
+        if self.power_profile not in ('legacy_30_80_charging','full_100_external'):
+            raise ValueError('explicit known power profile required')
 
     def classify(self, r, now):
         if not isinstance(r, Reading):
@@ -71,8 +78,19 @@ class Policy:
                 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values)
                 or not 0 <= now-r.sampled_s <= self.max_age_s):
             return 'invalid_telemetry'
-        if not 30 <= r.battery_pct <= 80 or r.charging is not True:
-            return 'power_gate'
+        if self.power_profile == 'legacy_30_80_charging':
+            if not 30 <= r.battery_pct <= 80 or r.charging is not True:
+                return 'power_gate'
+        else:
+            if (not isinstance(r.power_source,str) or not isinstance(r.power_status,str)
+                    or r.power_source not in PLUGGED_SOURCES | {'UNPLUGGED'}
+                    or r.power_status not in ('CHARGING','FULL','NOT_CHARGING','DISCHARGING')
+                    or type(r.charging) is not bool
+                    or r.charging != (r.power_status == 'CHARGING')):
+                return 'invalid_telemetry'
+            if (r.battery_pct != 100 or r.power_source not in PLUGGED_SOURCES
+                    or r.power_status == 'DISCHARGING'):
+                return 'power_gate'
         if r.battery_c >= 40 or any(t >= 70 for t in r.zones_c.values()):
             return 'hot'
         return 'ok'
