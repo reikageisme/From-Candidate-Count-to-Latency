@@ -93,16 +93,35 @@ Theo dõi RSS/availableRAM, pagefault/swap counters, nhiệt, nguồn và
 Nguồn/thẻ/cooling kém có thể làm phép đo trôi; không biến lỗi board thành hiệu ứng.
 
 Một board thật bổ sung external validity, không bảo đảm Q1 hay thay các cổng
-ghim/A/A/reference/MDE. Số ảnh nhiều không tự làm nhiều thiết bị. Chưa có giá
-seller và phụ kiện nên chưa kết luận độ đáng mua theo chi phí.
+ghim/A/A/reference/MDE. Số ảnh nhiều không tự làm nhiều thiết bị.
+
+### Cập nhật giá/phụ kiện từ người dùng08/11
+
+Người dùng báo Facebook380000đ, Shopee450000đ, có lựa chọn lỗi Wi-Fi nhưng
+dùng LAN; đang có thẻ8GB/32GB và sẽ tự chuẩn bị nguồn5V. Đây là giá người dùng
+quan sát, chưa kiểm listing/người bán/bảo hành; chưa rõ lỗi Wi-Fi thuộc món nào.
+Chênh lệch70000đ. Với ngân sách này Pi3B đáng cân nhắc cho board thử offline,
+vẫn giữ nguyên giới hạn1GB và chưa cam kết pipeline640/K300.
+
+Ethernet100Base của Pi3B đủ cho SSH/chuyển artifact trước đợt đo; bài này không
+đòi Wi-Fi. Tuy vậy chưa chẩn đoán được nguyên nhân Wi-Fi lỗi từ lời mô tả.
+Ưu tiên board boot/thẻ/LAN/USB và tải CPU ổn định, không tự reboot hoặc báo
+undervoltage; không coi một board lỗi phần cứng nói chung là máy đo chuẩn.
+Facebook hợp lý nếu test được trực tiếp;450k shop chỉ đáng hơn khi có cam kết
+đổi trả và test rõ, không suy quyền lợi chỉ từ tên nền tảng.
+
+Dùng thẻ32GB sẵn có. [Hãng khuyến nghị tối thiểu8GB cho OS Lite](https://www.raspberrypi.com/documentation/computers/getting-started.html),
+nhưng runtime/artifact/log cần thêm chỗ. Nguồn cần đúng micro-USB và dòng/cáp
+đủ tốt; [khuyến nghị Pi3 là5.1V/2.5A](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply),
+không chỉ nhìn nhãn5V. Không cần mua thiết bị mới hay đổi hệ thống trong review.
 
 ## Việc tiếp theo — chọn 1 trong các cách sau
 
 A. Tiếp tục tối ưu retention/mask trên A36 theo hướng dễ chuyển Pi3B; sau đó
 đo một gói nhỏ trên board khi có → gõ: "Ưu tiên gói Pi3B1GB".
 
-B. Đánh giá món đang bán theo giá+nguồn+thẻ+có kiểm/mượn thử → gõ:
-"Pi3B giá ...; kèm nguồn ...; thẻ ...".
+B. Kiểm món cụ thể nếu có listing/video thử → gõ:
+"Đây là listing hoặc thông tin bảo hành Pi3B".
 
 Kế hoạch tối thiểu nếu mua: A0 OS/runtime/RAM/nhiệt/nguồn → kiểm output với
 batch1/streamed input → smoke640 trên tập đã khóa → chỉ mở nghiên cứu latency
@@ -112,6 +131,6 @@ artifact đã khóa. Không phải PREREG cuối và chưa có tag/benchmark cho
 
 ## Đang chờ gì ở tôi
 
-Đang chờ giá cùng phụ kiện của Pi3B đã hỏi để cân đối chuyện mua. Không cần
-mua Pi4 mới tiếp tục được đề tài. Có thể tiếp tục tối ưu trên A36 trong lúc
-chờ; không đổi nhãn A36 thành board giả lập Pi3 và không cài gì trong review này.
+Đã nhận giá/phụ kiện; không hỏi lại. Chỉ cần listing/chính sách đổi trả nếu muốn
+đánh giá riêng người bán, không bắt buộc để làm tiếp code. Chưa mua/đo Pi.
+Có thể tiếp tục tối ưu trên A36; không đổi nhãn A36 thành board giả lập Pi3.
