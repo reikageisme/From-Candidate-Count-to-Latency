@@ -166,15 +166,15 @@ def test_no_reuse_of_an_existing_job(tmp_path):
 
 
 def registered_fixture():
-    ids,_=manifest()
+    ids=memory_worker.IMAGE_IDS
     return dict(experiment='PI3B-RENDERER-MEMORY-ONLY',status='PREREGISTERED',
         tag='prereg-pi3b-renderer-memory-fixture',arms=list(memory_worker.ARMS),repeats=3,pixel_budget=16_000_000,
-        cpus=[0,1,2,3],interop_threads=1,image_ids=ids,seed=20261114,conditions=['clean','adv'],cache_manifest_sha256='c'*64,
+        cpus=[0,1,2,3],interop_threads=1,image_ids=ids,seed=20261114,conditions=['clean','adv'],cache_manifest_sha256='c'*64,mde_t_critical_sum_n20=2.9539746046772377,
         child_timeout_seconds=180,campaign_timeout_seconds=21600,
         versions=dict(torch='2.15.0+cpu',numpy='2.5.4',python='3.13.5'),governor='powersave',
         gates=dict(clock_hz=[594000000,606000000],abort_temp_c=75,abort_mem_available_kb=40000,aa_abs_log=.02,mde_log=.05),
         sample_point='after_render_and_output_digest',warmup='same_renderer_K1_if_available_once',
-        source_sha256={n:memory_worker.file_sha(STUDY/n) for n in ('memory_worker.py','cache.py','baseline_ops.py','preallocate.py','memory_campaign.py','guard.py')})
+        source_sha256={n:memory_worker.file_sha(STUDY/n) for n in ('memory_worker.py','cache.py','baseline_ops.py','preallocate.py','memory_campaign.py','guard.py','control.py','build_cache.py','analyze_memory.py','stats_frozen.py')})
 
 
 @pytest.mark.parametrize('change',[

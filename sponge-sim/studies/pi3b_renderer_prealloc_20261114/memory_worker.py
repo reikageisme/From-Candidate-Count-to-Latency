@@ -17,6 +17,9 @@ import sys
 HERE=Path(__file__).resolve().parent
 SERVICE='sponge-pi3b-swapguard-v2.service'
 ARMS=('baseline_A','baseline_B','candidate16M')
+IMAGE_IDS=[f'{n:012d}' for n in (9,25,30,34,36,42,49,61,64,71,72,73,74,77,78,81,86,89,92,94)]
+SOURCE_FILES={'memory_worker.py','cache.py','baseline_ops.py','preallocate.py','memory_campaign.py','guard.py',
+              'control.py','build_cache.py','analyze_memory.py','stats_frozen.py'}
 
 
 def file_sha(path):
@@ -36,11 +39,10 @@ def registration(path,tag,commit):
         raise ValueError('registered condition differs')
     if value['cpus']!=[0,1,2,3] or value['interop_threads']!=1:
         raise ValueError('registered affinity/threads differ')
-    if len(value['image_ids'])!=20 or len(set(value['image_ids']))!=20 or any(not re.fullmatch('[0-9]{12}',s) for s in value['image_ids']):
+    if value['image_ids']!=IMAGE_IDS:
         raise ValueError('registered cohort differs')
     sources=value['source_sha256']
-    required={'memory_worker.py','cache.py','baseline_ops.py','preallocate.py','memory_campaign.py','guard.py'}
-    if set(sources)!=required:raise ValueError('incomplete source binding')
+    if set(sources)!=SOURCE_FILES:raise ValueError('incomplete source binding')
     for name,digest in sources.items():
         if file_sha(HERE/name)!=digest:raise ValueError('registered source changed: '+name)
     if value['versions']!=dict(torch='2.15.0+cpu',numpy='2.5.4',python='3.13.5'):
@@ -56,6 +58,7 @@ def registration(path,tag,commit):
     if value['seed']!=20261114 or value['gates']['aa_abs_log']!=.02 or value['gates']['mde_log']!=.05:
         raise ValueError('prospective randomization/precision gates differ')
     if not re.fullmatch('[0-9a-f]{64}',value['cache_manifest_sha256']):raise ValueError('missing cache manifest binding')
+    if value['mde_t_critical_sum_n20']!=2.9539746046772377:raise ValueError('MDE constant differs')
     return value
 
 
@@ -63,7 +66,7 @@ def main(args):
     if args.out.exists() or args.arm not in ARMS:raise ValueError('new output and a registered arm required')
     workspace=Path.home()/'sponge-sim/pi3b_renderer_prealloc_20261114'
     parts=args.out.resolve().relative_to(workspace).parts
-    if len(parts)!=5 or parts[0]!='runs' or parts[2]!='jobs' or not re.fullmatch('[0-9]{4}',parts[3]) or parts[4]!='memory.json':
+    if len(parts)!=6 or parts[0]!='runs' or parts[2:4]!=('memory','jobs') or not re.fullmatch('[0-9]{4}',parts[4]) or parts[5]!='memory.json':
         raise ValueError('output must be a new owned campaign job receipt')
     if platform.system()!='Linux' or platform.machine()!='aarch64' or not os.environ.get('INVOCATION_ID'):
         raise RuntimeError('new Pi systemd-supervised scientific campaign required')

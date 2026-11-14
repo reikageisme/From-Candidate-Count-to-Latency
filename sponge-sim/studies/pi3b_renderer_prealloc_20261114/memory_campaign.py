@@ -68,7 +68,7 @@ def run_child(argv,jobdir,timeout_seconds,check,interval=2.0):
 
 def collect(args):
     workspace=Path.home()/'sponge-sim/pi3b_renderer_prealloc_20261114'
-    if args.output.resolve().parent!=workspace/'runs':raise ValueError('new campaign output workspace required')
+    if args.output.resolve().parent.parent!=workspace/'runs' or args.output.name!='memory':raise ValueError('new campaign output workspace required')
     if platform.system()!='Linux' or platform.machine()!='aarch64' or not os.environ.get('INVOCATION_ID'):
         raise RuntimeError('new supervised Pi scientific campaign required')
     if SERVICE not in Path('/proc/self/cgroup').read_text():raise RuntimeError('outside scientific cgroup')
