@@ -67,7 +67,9 @@ class System:
                 p = Path(base) / u
                 if p.exists() or p.is_symlink():
                     raise RuntimeError(f'preexisting override/mask: {p}; no changes made')
-        return dict(governor=(POLICY/'scaling_governor').read_text().strip(), units=units,
+        setup=dict(line.split('=',1) for line in self.command('systemctl','show','systemd-zram-setup@zram0.service',
+                   '-p','ActiveState','-p','Result').splitlines() if '=' in line)
+        return dict(governor=(POLICY/'scaling_governor').read_text().strip(), units=units,setup=setup,
                     swaps=parse_swaps(Path('/proc/swaps').read_text()),
                     mem_available_kb=next(int(x.split()[1]) for x in Path('/proc/meminfo').read_text().splitlines()
                                           if x.startswith('MemAvailable:')))
@@ -82,7 +84,9 @@ class System:
                     swaps=parse_swaps(Path('/proc/swaps').read_text()),
                     masks={u:(Path('/run/systemd/system')/u).is_symlink()
                            and os.readlink(Path('/run/systemd/system')/u)=='/dev/null' for u in UNITS},
-                    active={u:self.command('systemctl','show',u,'-p','ActiveState','--value').strip() for u in UNITS})
+                    active={u:self.command('systemctl','show',u,'-p','ActiveState','--value').strip() for u in UNITS},
+                    setup=dict(line.split('=',1) for line in self.command('systemctl','show','systemd-zram-setup@zram0.service',
+                        '-p','ActiveState','-p','Result').splitlines() if '=' in line))
 
 
 def validate_snapshot(s):
@@ -101,6 +105,8 @@ def validate_snapshot(s):
         raise ValueError('writeback currently running; refuse to interrupt')
     if (s['units']['dev-zram0.swap']['ActiveState']=='active') != bool(swaps):
         raise ValueError('kernel/manager swap state disagree')
+    if s['setup']['Result']!='success' or s['setup']['ActiveState']!=('active' if swaps else 'inactive'):
+        raise ValueError('zram setup unit is not in a consistent successful state')
     if s['units']['dev-zram0.swap']['FragmentPath']!='/run/systemd/generator/dev-zram0.swap':
         raise ValueError('unexpected swap unit origin')
 
@@ -129,13 +135,14 @@ class Lease:
         self.save()  # durable BEFORE the first mutation
         self.event('stop writeback timer: intent')
         self.system.ctl('stop','rpi-zram-writeback.timer')
-        for u in UNITS:
-            self.state['owned_masks'].append(u)
-            self.save()  # includes a possibly interrupted mask operation
-            self.event('runtime mask: '+u)
-            self.system.ctl('mask','--runtime',u)
+        # Stop while the unit still has its What=/dev/zram0 metadata. Masking an
+        # active swap first erased that metadata on this system (retained QA failure).
         self.event('stop swap unit: intent')
         self.system.ctl('stop','dev-zram0.swap')
+        self.state['owned_masks']=list(UNITS)
+        self.save()  # durable intent for even a partially completed batch
+        self.event('runtime mask batch: '+','.join(UNITS))
+        self.system.ctl('mask','--runtime',*UNITS)
         self.event('set powersave: intent')
         self.system.governor('powersave')
         now=self.system.current()
@@ -164,14 +171,14 @@ class Lease:
             except Exception as e:
                 errors.append(label+': '+str(e))
         # Undo ONLY masks whose creation was journalled after an absent-path snapshot.
-        for u in reversed(self.state['owned_masks']):
-            if u not in UNITS:
-                raise ValueError('invalid owned unit')
-            def unmask(unit=u):
-                now=self.system.current()
-                if now['masks'][unit]:
-                    self.system.ctl('unmask','--runtime',unit)
-            attempt('unmask '+u,unmask)
+        if any(u not in UNITS for u in self.state['owned_masks']):
+            raise ValueError('invalid owned unit')
+        def unmask():
+            now=self.system.current()
+            owned=[u for u in self.state['owned_masks'] if now['masks'][u]]
+            if owned:
+                self.system.ctl('unmask','--runtime',*owned)
+        attempt('owned mask batch',unmask)
         attempt('governor',lambda:self.system.governor(original['governor']))
         attempt('swap state',lambda:self.system.ctl('start' if original['swaps'] else 'stop','dev-zram0.swap'))
         attempt('timer state',lambda:self.system.ctl(
@@ -184,6 +191,8 @@ class Lease:
                 errors.append('restored governor/swap readback differs')
             if any(now['masks'].values()) or any(now['active'][u]!=original['units'][u]['ActiveState'] for u in UNITS):
                 errors.append('restored mask/unit state differs')
+            if now['setup']!=original['setup']:
+                errors.append('restored zram setup state differs')
         except Exception as e:
             errors.append('restore readback: '+str(e))
         self.state['phase']='RESTORED' if not errors else 'RESTORE_FAILED'

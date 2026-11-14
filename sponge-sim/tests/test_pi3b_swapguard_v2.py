@@ -53,10 +53,12 @@ class FakeSystem:
     def __init__(self,swap=True,timer=True,fail=None):
         self.rows=[dict(name='/dev/zram0',kind='partition',size_kb=926716,used_kb=16,priority=100)] if swap else []
         self.original=dict(governor='ondemand',swaps=copy.deepcopy(self.rows),mem_available_kb=200000,
+                           setup=dict(ActiveState='active' if swap else 'inactive',Result='success'),
                            units={u:dict(ActiveState='inactive',LoadState='loaded',FragmentPath='/usr/lib/'+u) for u in guard.UNITS})
         self.original['units']['dev-zram0.swap'].update(ActiveState='active' if swap else 'inactive',FragmentPath='/run/systemd/generator/dev-zram0.swap')
         self.original['units']['rpi-zram-writeback.timer']['ActiveState']='active' if timer else 'inactive'
         self.now=dict(governor='ondemand',swaps=copy.deepcopy(self.rows),masks={u:False for u in guard.UNITS},
+                      setup=copy.deepcopy(self.original['setup']),
                       active={u:v['ActiveState'] for u,v in self.original['units'].items()})
         self.calls=[];self.fail=fail
 
@@ -67,10 +69,15 @@ class FakeSystem:
         self.calls.append(argv)
         if len(self.calls)==self.fail:raise RuntimeError('injected systemctl failure')
         action,unit=argv[0],argv[-1]
-        if action in ('mask','unmask'):self.now['masks'][unit]=action=='mask'
+        if action in ('mask','unmask'):
+            for u in argv[1:]:
+                if not u.startswith('-'):self.now['masks'][u]=action=='mask'
         elif action in ('start','stop'):
             self.now['active'][unit]='active' if action=='start' else 'inactive'
-            if unit=='dev-zram0.swap':self.now['swaps']=copy.deepcopy(self.rows) if action=='start' else []
+            if unit=='dev-zram0.swap':
+                if action=='stop' and self.now['masks'][unit]:raise RuntimeError('masked active swap loses What metadata')
+                self.now['swaps']=copy.deepcopy(self.rows) if action=='start' else []
+                self.now['setup']['ActiveState']='active' if action=='start' else 'inactive'
 
 
 @pytest.mark.parametrize('swap',[True,False])
@@ -86,7 +93,7 @@ def test_lease_restores_initial_configuration_and_is_idempotent(tmp_path,swap,ti
     assert ('start','dev-zram0.swap') not in system.calls if not swap else True
 
 
-@pytest.mark.parametrize('at',range(1,6))
+@pytest.mark.parametrize('at',range(1,4))
 def test_partial_setup_restores_after_intended_action_failure(tmp_path,at):
     system=FakeSystem(fail=at); lease=control.Lease(tmp_path,system)
     with pytest.raises(RuntimeError):lease.apply()
@@ -102,6 +109,28 @@ def test_restore_errors_remain_failed_and_do_not_skip_other_cleanup(tmp_path):
     assert result['status']=='RESTORE_FAILED' and result['errors']
     assert system.now['governor']=='ondemand' and system.now['swaps']==system.original['swaps']
     assert lease.restore()==result  # no second attempt to manufacture a passing receipt
+
+
+def test_partial_mask_batch_undoes_only_masks_actually_created(tmp_path):
+    class Partial(FakeSystem):
+        def ctl(self,*argv):
+            if argv[0]=='mask':
+                self.now['masks']['dev-zram0.swap']=True
+                raise RuntimeError('batch interrupted after its first mask')
+            return super().ctl(*argv)
+    system=Partial();lease=control.Lease(tmp_path,system)
+    with pytest.raises(RuntimeError):lease.apply()
+    assert lease.restore()['status']=='RESTORED'
+    assert ('unmask','--runtime','dev-zram0.swap') in system.calls
+
+
+def test_setup_unit_failure_is_not_hidden_by_matching_kernel_swap(tmp_path):
+    system=FakeSystem();lease=control.Lease(tmp_path,system);lease.apply()
+    system.now['setup']['Result']='exit-code'
+    result=lease.restore()
+    assert system.now['swaps']==system.original['swaps']
+    assert result['status']=='RESTORE_FAILED'
+    assert 'restored zram setup state differs' in result['errors']
 
 
 def test_reject_unsafe_snapshot_before_mutation(tmp_path):

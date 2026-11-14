@@ -9,9 +9,9 @@ model, matmul, tải kiểm ghim hay timing suy luận.
 
 - Source mới `studies/pi3b_600mhz_swapguard_v2/`: guard, worker copy có provenance,
   structural audit, analyzer copy/estimators nguyên, control, build_lock, stats.
-- Host tests49PASS3.38s trên bản sửa phụ thuộc; kiểm AST các hàm tính toán/estimator trùng nguồn cũ (chỉ chuyển import thống kê vào hàm).
+- Host tests49PASS3.12s trên bản c sửa thứ tự stop/mask và kiểm setup unit; kiểm AST các hàm tính toán/estimator trùng nguồn cũ (chỉ chuyển import thống kê vào hàm).
   Thời gian test là thời gian kỹ thuật trên laptop, không endpoint nghiên cứu.
-- Commit/tag kỹ thuật mới `qa-pi3b-swapguard-v2b-20261114` TRƯỚC thực hiện QA bên dưới.
+- Commit/tag kỹ thuật mới `qa-pi3b-swapguard-v2c-20261114` TRƯỚC thực hiện QA bên dưới.
   `lock.json` bind tất cả source và20input/weights nguyên; lock chưa là giấy
   phép đo. Model/inputs trên Pi được liên kết chỉ đọc từ workspace cũ, không
   ghi đè hoặc tái tạo vật liệu.
@@ -30,22 +30,22 @@ model, matmul, tải kiểm ghim hay timing suy luận.
 Mỗi case output riêng `~/sponge-sim/pi3b_600mhz_swapguard_v2/runs/<name>`;
 chỉ một case đang chạy. Cú pháp launcher:
 
-`~/sponge-venv/bin/python ~/sponge-sim/pi3b_600mhz_swapguard_v2/control.py launch --mode qa --name NAME --tag qa-pi3b-swapguard-v2b-20261114 --commit COMMIT --qa-seconds SECONDS --qa-timeout TIMEOUT`
+`~/sponge-venv/bin/python ~/sponge-sim/pi3b_600mhz_swapguard_v2/control.py launch --mode qa --name NAME --tag qa-pi3b-swapguard-v2c-20261114 --commit COMMIT --qa-seconds SECONDS --qa-timeout TIMEOUT`
 
-1. `qa_normal_01`: seconds5, timeout90. Yêu cầu start swap của chính systemd
+1. `qa_c_normal_01`: seconds5, timeout90. Yêu cầu start swap của chính systemd
    phải bị mask từ chối; readiness ghi mainPID/childPID/startticks/invocation.
    Child chỉ ngủ; kết thúc thường và restore đạt.
-2. `qa_mainkill_01`: seconds60, timeout120. Sau qa_ready, xác minh MainPID và
+2. `qa_c_mainkill_01`: seconds60, timeout120. Sau qa_ready, xác minh MainPID và
    InvocationID của đúng service khớp receipt rồi SIGKILL đúng main qua
    `systemctl kill --kill-whom=main`. Manager phải dọn child và chạy restore.
-3. `qa_childkill_01`: seconds60, timeout120. Sau qa_ready, xác minh PID,
+3. `qa_c_childkill_01`: seconds60, timeout120. Sau qa_ready, xác minh PID,
    startticks và cgroup service của child rồi SIGKILL chỉ child. Main phát hiện
    exit bất thường, service kết thúc lỗi, restore đạt. Không giết PID chỉ dựa
    trên số cũ mà thiếu kiểm identity.
-4. `qa_timeout_01`: seconds90, timeout45. Phải thấy qa_ready TRƯỚC timeout;
+4. `qa_c_timeout_01`: seconds90, timeout45. Phải thấy qa_ready TRƯỚC timeout;
    nếu timeout xảy ra trước apply/readiness thì case không chứng minh cleanup
    đang giữ lease. Manager phải dọn main/child và restore sau hết hạn.
-5. `qa_disconnect_01`: seconds15, timeout90. Sau qa_ready, chỉ đóng tiến trình
+5. `qa_c_disconnect_01`: seconds15, timeout90. Sau qa_ready, chỉ đóng tiến trình
    SSH frontend do trợ lý vừa mở, giữ sshd và service nguyên. Kết nối mới được
    phép đọc QA (không phải đang benchmark). Sleeping service phải hoàn tất và
    restore, không phụ thuộc frontend còn sống.
@@ -82,6 +82,19 @@ Bản b chuyển import thống kê đầy đủ sang lazy và khóa t-critical 
 n=2/20 trên laptop, cùng công thức/thứ tự nhân-chia MDE; test so khớp số và CLI
 với scipy bị cấm import đều đạt. Không cài gói trên Pi. Đây là sửa engineering
 trước scientific tag, không phải chạy lại benchmark lỗi hoặc nới cổng.
+
+Bản b chạy đúng một case qa_normal_01 rồi FAIL trước activation/readiness:
+mask active swap khiến stop chạy swapoff thiếu đối số; zram setup reset bị busy.
+ExecStopPost gỡ hết mask/khôi phục governor và swap kernel còn active nhưng
+start setup báo dependency failure, receipt RESTORE_FAILED được giữ. Không chạy
+bốn case còn lại. Recovery riêng: stop unmasked swap thành công, start vẫn lỗi
+setup; sau khi xác minh swap đã tắt, gọi đúng ExecStop --reset-device của setup
+unit rồi start swap/timer thành công, helper Result=success. Giữ cả recovery lỗi
+và recovery hoàn tất; không đổi receipt FAIL cũ.
+Bản c stop unit khi vẫn còn metadata What, sau đó mask một batch/reload; restore
+kiểm cả helper ActiveState/Result thay vì chỉ kernel swap. Thêm fixture partial
+mask batch và helper-failed-but-kernel-matches. Đây là QA sửa code, chưa có
+scientific timing/tag. Tên năm case mới tách riêng như trên, không ghi đè case b.
 
 Viết PREREG đo mới với mọi thay đổi guard/campaign đã công khai, giữ endpoint,
 cohort/model/cap/backends và ngưỡng cũ; tag mới trước smoke. Smoke và full hữu

@@ -153,8 +153,8 @@
     },
     {
       "name": "control.py",
-      "sha256": "83bf54d7cf65c2172dd56350e0dd827ebc9b0f2b446b853c080d8b48b55003e5",
-      "bytes": 15267
+      "sha256": "3204b60139c4b044e185890285e658540e649dbb3bcce711ff2330a75b1ffd38",
+      "bytes": 16184
     },
     {
       "name": "stats_frozen.py",
@@ -163,7 +163,7 @@
     },
     {
       "name": "build_lock.py",
-      "sha256": "8ce9f787e23e0a4f259c07b3c4285b5a9891610ef10c0209a41f8bcf468e2880",
+      "sha256": "87631f15a2d492aac140d04bdcd1081a7941021fdc1cf32d94d5358b3d6bb7bd",
       "bytes": 1925
     }
   ],
@@ -254,7 +254,7 @@
     "pin_seconds": 3
   },
   "registration_tag": "prereg-pi3b-swapguard-v2-20261114",
-  "qa_tag": "qa-pi3b-swapguard-v2b-20261114",
+  "qa_tag": "qa-pi3b-swapguard-v2c-20261114",
   "mde_t_critical_sums": {
     "2": 14.082586656645868,
     "20": 2.9539746046772377
