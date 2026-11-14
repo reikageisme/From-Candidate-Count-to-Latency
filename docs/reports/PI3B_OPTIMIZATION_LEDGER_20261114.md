@@ -51,6 +51,13 @@ kế tiếp. Lịch dự kiến360freshchild gồm cả clean/adv và hai baseli
 chưa có peakRSS/timing hay devicecgroup/restoreQA. Supervisor/analyzer/protocol
 cụ thể vẫn cần hoàn thiện trước đo, không coi hostcontrols là qualificationPi.
 
+Supervisor/analyzer đã bổ sung:66hosttestsPASS và5sleep-onlydevicecasesPASS
+dưới tagqa-pi3b-renderer-memory-20261114,39originalSHAhaiPhía. Xem
+`PI3B_RENDERER_SUPERVISOR_QA_20261114.md`. Warning transientunitfile ở case
+disconnect giữ nguyên/nguyênnhânchưa rõ; actualcache/model/RSS/timing vẫn
+chưa chạy. CacheflagFalse và scientificregistration chưa tồn tại; không dùng
+QA ngủ để nhận đã tối ưu RAM hoặc hoàn tất qualificationworkloadTorch.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
