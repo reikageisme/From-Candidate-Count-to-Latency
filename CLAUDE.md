@@ -6,7 +6,7 @@ Nhóm: Phạm Tuấn Anh, Mai Quốc Bảo; GVHD và tác giả liên hệ: Đin
 ## Luận điểm đang theo đuổi (hướng A + C)
 - A: số ứng viên trước NMS (N_tau) là proxy KHÔNG dự đoán được độ trễ/suy giảm dịch vụ; chỉ ra vùng proxy đúng và vùng sai.
 - C: bản đồ điều kiện (backend × class-aware/agnostic × cap top-k × tau × số core CPU × chu kỳ phát) cho biết khi nào tấn công NMS thành lỗ hổng sẵn sàng.
-- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core" và "điện thoại Arm (Galaxy A36)". A36 được dùng như thiết bị ARM đại diện để phát triển/kiểm thử cùng pipeline dự kiến chạy trên board nhúng. Kết quả ghi đúng Snapdragon 6 Gen 3/Android/Termux/proot và RAM thực tế; chưa phải số liệu Raspberry Pi hay triển khai thực địa. Người dùng báo RAM8GB; A0D ghi MemTotal kernel7529500kB. Ngân sách cập nhật08/11 hiện chỉ đủ/tiếp cận Pi3B1GB, thay phương án cân nhắc Pi4 2GB trước đó; chưa mua/chưa có benchmark Pi. Xem `docs/reports/PI3B_FEASIBILITY_20261108.md`.
+- Không còn dùng cụm "máy chủ biên / Edge Server". Gọi đúng: "mô phỏng hạn chế tài nguyên trên CPU laptop ghim core", "điện thoại Arm (Galaxy A36)" và "Pi 3B bị firmware ép600MHz do thiếu áp" cho board đo14/11. Kết quả A36 ghi đúng Snapdragon6Gen3/Android/Termux/proot/RAM thực tế, không đổi nhãn thành Pi. Người dùng báo RAM8GB; A0D ghi MemTotal kernel7529500kB. Pi3B1GB đã mua/chạy14/11; full01 chỉ là chẩn đoán do cổng swap FAIL, không phải phiên Pi đã đạt chất lượng. Xem `docs/reports/PI3B_600MHZ_RESULTS_20261114.md`; đánh giá khả thi08/11 là tài liệu trước mua.
 
 ## Quy tắc cứng (không thương lượng)
 1. KHÔNG xóa, di chuyển, ghi đè dữ liệu thô hay kết quả đã chạy (`outputs/**`). Muốn dọn: đề xuất danh sách, chờ duyệt.
@@ -58,6 +58,11 @@ Bản thảo tiếng Anh: `paper_en/`. Thí nghiệm: E1 (tiêm), E5 (A/A), E5-p
 - **Quy tắc mới theo người dùng 07/11/2026:** giữ sshd mở xuyên suốt chiến dịch đo và kiểm thử ARM trên điện thoại. KHÔNG tắt sshd sau từng bước metadata, test, phiên đọc cảm biến, cooldown hay tạm dừng vì pin/nhiệt; chỉ tắt khi đã xong toàn bộ đo/test ARM cần thiết trên điện thoại hoặc người dùng yêu cầu rõ. Quy tắc này thay thế chỉ dẫn tắt SSH sau mỗi phiên trước đây; các log đóng SSH cũ là lịch sử, không phải việc cần lặp lại.
 - Giữ SSH mở không đồng nghĩa chạy tải khi thiếu điều kiện: mọi phép đo vẫn cần PREREG/tag, cảm biến và kiểm tự dừng đã xác minh, pin/sạc và xác nhận máy rảnh/mạng như trên. Không đổi cài đặt Android hoặc mở cổng/đổi xác thực ngoài phạm vi người dùng cho phép.
 - Kết quả đo lấy về `sponge-sim/results/phone_a36/`. Mọi lần đo trên điện thoại phải có PREREG riêng (PREREG_E5_phone.md) và chờ người dùng xác nhận máy rảnh (sạc, không dùng tay, Không làm phiền, tắt tiết kiệm pin) trước khi chạy đầy đủ.
+
+## Board Raspberry Pi 3B — cập nhật14/11/2026
+- Pi3B Rev1.2, Wi-Fi lỗi dùng Ethernet, OS Lite64-bit trixie, SSH `tanh@192.168.10.11` qua Tailscale subnet, khóa `$env:USERPROFILE\.ssh\pi_spongepi`; venv `~/sponge-venv`, workspace `~/sponge-sim/pi3b_600mhz`. Giữ strict host-key checking. Không tự sửa nguồn/governor/swap hay source để cứu phiên.
+- Protocol `prereg-pi3b-600mhz-20261114`/`c80cf8163e71e643acd2708f368f06ba6f349168`: primary4luồng20ảnh hoàn tất720timings nhưng swap bật lại từ khối6 → quality_pass=false. PI1 và stagesPI4 dừng ở precondition swap, timing0; đây là lỗi cổng cấu hình, KHÔNG được chạy lại theo ngoại lệ hạ tầng. Không tạo full02 dưới tag cũ. Cần hỏi trước thay đổi code sau tag như `HANDOFF_CODEX_PI3B_20261114.md` yêu cầu.
+- Mọi raw/full/smoke đã lưu nguyên ở `sponge-sim/results/pi3b_600mhz_20261114/runs/` với21 SHA khớp hai phía. Số full01 chỉ báo chẩn đoán; không dùng smoke thay stage/dose thiếu, không quy đổi1.2GHz hoặc kết luận DoS. Giữ bản thảo chính đang dirty ngoài phạm vi bàn giao phân tích này.
 
 ## Quy ước báo cáo (bắt buộc cho mọi phiên, mọi báo cáo cuối việc)
 Viết cho người không rành kỹ thuật đọc hiểu ngay, không cần hỏi lại ai. Dùng đúng khuôn 4 mục sau, theo thứ tự:
