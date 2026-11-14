@@ -75,6 +75,15 @@ và cân bằng workload trước NMS, không là bằng chứng đã giải th�
 hoặc cớ loại ảnh/chấm lại cổng. RSSfreshprocess là trục bổ sung, không thay
 kiểm NMS dưới workload hỗn hợp và không tự suy thành speedup/DoS.
 
+RSS-V1 đã có workspace riêng,77hosttest cuối và năm tình huống ngủ thực trên
+Pi đạt dưới tagd58118f;39file gốc và14file nguồn/tham chiếu được đối chiếuSHA.
+Xem `PI3B_RENDERER_MEMORY_V1_QA_20261114.md`. Cảnh báo transientunitfile ở
+disconnect16:54:23UTC giữ nguyên, chưa rõ nguyên nhân; restore/readback đạt.
+Draft RSS định trước smoke kỹ thuật9+30/cóK300/36children, full20/360children;
+smoke AA/MDE chỉ chẩn đoán, full vẫn giữ cả hai cổngclean/adv. Chưa có
+scientificregistration hoặc sốRSS/timing mới. NMS counterreader10hosttests
+chỉ chuẩn bị mã, vẫn cần actualLinux/sham/matchedpredecessor qualification.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
