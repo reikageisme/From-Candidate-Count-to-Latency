@@ -352,3 +352,8 @@ def test_repeat_smoke_refused_before_any_deployment_or_configuration(monkeypatch
     monkeypatch.setenv('INVOCATION_ID','synthetic-context-only')
     with pytest.raises(ValueError,match='No repeat smoke'):
         control.payload(args)
+
+
+def test_registered_full_order_keeps_primary_and_components_before_slow_one_core():
+    assert control.SESSIONS == (('PI4','pipeline'),('PI4','stages'),('PI1','pipeline'))
+    assert LOCK['campaign']['session_order'] == [list(pair) for pair in control.SESSIONS]

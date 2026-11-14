@@ -37,6 +37,7 @@ def main():
                 pilot_policy='retain_failed_v2_pilot_no_repeat_smoke',
                 stage_aa=dict(arms=['nms_adv_B','mask_adv_B'],full_required=True,smoke_descriptive_only=True),
                 campaign=dict(settle_seconds=dict(smoke=10,full=60),
+                              session_order=[['PI4','pipeline'],['PI4','stages'],['PI1','pipeline']],
                               session_timeout_seconds=14400,total_timeout_seconds=21600))
     # Operational preparation step, not a result file. Do not invoke after the new tag.
     record(HERE/'lock.json',lock)

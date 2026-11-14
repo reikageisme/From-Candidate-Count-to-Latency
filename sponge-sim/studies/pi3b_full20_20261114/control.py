@@ -25,6 +25,7 @@ from guard import UNITS, POLICY, parse_swaps
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / 'sponge-sim' / 'pi3b_full20_20261114'
 SERVICE = 'sponge-pi3b-swapguard-v2'
+SESSIONS = (('PI4','pipeline'),('PI4','stages'),('PI1','pipeline'))
 
 
 def record(path, value, exclusive=False):
@@ -247,7 +248,9 @@ def payload(args):
         return 0
     results=[]
     flag=['--smoke'] if args.mode=='smoke' else []
-    for profile,mode in [('PI4','pipeline'),('PI1','pipeline'),('PI4','stages')]:
+    if lock['campaign']['session_order'] != [list(pair) for pair in SESSIONS]:
+        raise ValueError('declared session order differs from the fixed full20 schedule')
+    for profile,mode in SESSIONS:
         name=mode+'_'+profile
         time.sleep(lock['campaign']['settle_seconds'][args.mode])
         argv=[sys.executable,str(HERE/'run.py'),'--lock',str(HERE/'lock.json'),'--base',str(HERE),

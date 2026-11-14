@@ -153,8 +153,8 @@
     },
     {
       "name": "control.py",
-      "sha256": "dd4fba009b4816505642c458a9eda9e7178902a0203a9481f9ceee1c6108d060",
-      "bytes": 16574
+      "sha256": "53bb13694bb56a7e5a01a1267c666c397da95bb74aa5c43a77dce529cf518e72",
+      "bytes": 16763
     },
     {
       "name": "stats_frozen.py",
@@ -163,8 +163,8 @@
     },
     {
       "name": "build_lock.py",
-      "sha256": "fae67a2e7c25bb7d915a772fb27dc59f6d5a54482801a2fa997251524988d5fa",
-      "bytes": 2379
+      "sha256": "db7cbe2b6eff61fc2b70374efd94460e548f03fd5b1ff494262baabe93cfea0a",
+      "bytes": 2481
     }
   ],
   "versions": {
@@ -277,6 +277,20 @@
       "smoke": 10,
       "full": 60
     },
+    "session_order": [
+      [
+        "PI4",
+        "pipeline"
+      ],
+      [
+        "PI4",
+        "stages"
+      ],
+      [
+        "PI1",
+        "pipeline"
+      ]
+    ],
     "session_timeout_seconds": 14400,
     "total_timeout_seconds": 21600
   }
