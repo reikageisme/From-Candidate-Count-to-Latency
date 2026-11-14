@@ -101,6 +101,15 @@ cgroup counters đọc được; rawSHAhai phía khớp, cấu hình không đ�
 chưa có sham/matchedpredecessor nên không kết luận cơ chế NMS. Phương án
 USBnhàn đã soạn riêng, chưa có scienceendpoint mới hoặc retryV1.
 
+USBguard standalone mới đã có41hostregressions và một lần metadataQA thật
+trên Pi dưới465f6e5: hai frame/6USBdevices/sda+sdb/17statfields mỗi disk
+khớp; SD179:2, source/rawSHAhai phía và cấu hình trước–sau khớp. Xem
+`PI3B_USB_GUARD_METADATA_QA_20261115.md`. Chỉ APIhelper, frontend-before-lease/
+runtime sampler/child baseline/auditor/supervisor mới CHƯA tích hợp/qualify;
+không suy thành RSSbenefit/USBkhôngảnhhưởng hay mởscience. SSDuse ngoài
+phaseđược phép; counter/generationbaseline bindriêng mỗi phase, static
+identityregistered. RSS-V1zero/FAIL/fullcancel và NMSFAIL vẫn nguyên.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
