@@ -101,3 +101,11 @@ regressions. Reads disk/partition identities, all USB device descriptors
 bindings. Missing required metadata fails; optional manufacturer/product
 absence is explicitNone. No older guard, renderer or protocol was changed.
 Actual-device metadata QA and runner/auditor integration are still required.
+Stage1 metadata QA has since passed under465f6e5 (two read-only frames,
+source/raw hashes retained). Stage2 now copies qualified runtime with source
+provenance: frontend USB/original-state validation before directory allocation,
+payload recheck before lease, fixed preflight hash in collector/children and
+independent auditor validation. Non-USB guard/algorithm/statistics AST unchanged.
+Host regression final130PASS; initial129PASS/one UTF8 test-loader failure kept
+and corrected without relaxing assertions. New-namespace sleeping-supervisor
+QA remains pending, no new scientific registration or endpoint.

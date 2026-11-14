@@ -102,6 +102,10 @@ sponge-sim/tests/test_pi3b_usb_guard.py -text
 sponge-sim/results/pi3b_usb_guard_qa_20261115/** -text
 sponge-sim/prereg/QA_PI3B_USB_GUARD_METADATA_20261115.md -text
 docs/reports/PI3B_USB_GUARD_METADATA_QA_20261115.md -text
+sponge-sim/results/pi3b_renderer_usb_integration_qa_20261115/** -text
+sponge-sim/tests/test_pi3b_renderer_usb_contracts.py -text
+sponge-sim/tests/test_pi3b_renderer_usb_supervisor.py -text
+sponge-sim/prereg/QA_PI3B_RENDERER_USB_INTEGRATION_20261115.md -text
 sponge-sim/studies/pi3b_renderer_prealloc_20261114/** -text
 sponge-sim/results/pi3b_renderer_prealloc_qa_20261114/** -text
 sponge-sim/tests/test_pi3b_renderer_preallocate.py -text
