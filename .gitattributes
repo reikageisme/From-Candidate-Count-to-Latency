@@ -97,6 +97,10 @@ sponge-sim/results/pi3b_nms_counter_device_qa_20261115/** -text
 sponge-sim/prereg/QA_PI3B_NMS_COUNTER_METADATA_20261115.md -text
 sponge-sim/prereg/DRAFT_PI3B_RENDERER_MEMORY_USB_20261115.md -text
 docs/reports/PI3B_NMS_COUNTER_METADATA_QA_20261115.md -text
+sponge-sim/studies/pi3b_renderer_memory_usb_20261115/** -text
+sponge-sim/tests/test_pi3b_usb_guard.py -text
+sponge-sim/results/pi3b_usb_guard_qa_20261115/** -text
+sponge-sim/prereg/QA_PI3B_USB_GUARD_METADATA_20261115.md -text
 sponge-sim/studies/pi3b_renderer_prealloc_20261114/** -text
 sponge-sim/results/pi3b_renderer_prealloc_qa_20261114/** -text
 sponge-sim/tests/test_pi3b_renderer_preallocate.py -text

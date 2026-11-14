@@ -25,8 +25,11 @@ the SSD is already being used for the workspace or swap.
   edit/reuse closed V1 run directories. Copy qualified source with original
   file/range/SHA; document every difference and test before a new tag.
 - Keep both existing devices attached. Freeze identities/topology, vendor/
-  model, capacity, partition layout, mount/holder state and raw block-I/O
-  counters at registration. Require the same devices, no additions/removals,
+  model, capacity, partition layout and mount/holder state at registration.
+  Record raw block-I/O counters in metadata but bind a fresh counter/lifetime
+  baseline before EACH phase; using the SSD outside a measurement phase is
+  not an exclusion. This clarification is before any USB-present RSS data.
+  Require the same devices, no additions/removals,
   no media/reset/re-enumeration or unexpected mounted volume/holder.
 - Keep caches and measurement logs on their existing SD paths; original
   cache-manifest SHA remains
@@ -40,6 +43,10 @@ the SSD is already being used for the workspace or swap.
   unchanged. Any I/O, hotplug, missing/malformed readback or topology change
   aborts once and preserves all data. Metadata sampling is included in the
   declared child/parent overhead; no claim of exact operator-only cost.
+  Compare all available block-stat fields, including discards/flushes when
+  present, not just read/write totals. Bind diskseq, USB device addresses and
+  mount namespace within each phase to detect reset/re-enumeration. Static
+  model/topology identifiers are not a cryptographic proof of physical identity.
 - Add read-only USB/topology/I/O/workspace checks BEFORE any swap/governor
   lease or run-directory allocation. This fixes the preflight ordering gap;
   initial mismatches do not start a scientific attempt. Keep runtime checks
@@ -87,3 +94,10 @@ timestamps and that this was designed after the physical V1 guard failure.
 If the user needs a mounted/active SSD during measurements, review that
 different condition instead of weakening the idle-USB gate after failure.
 No workload has been started from this draft.
+
+Implementation stage1: new standalone `usb_guard.py` and41synthetic host
+regressions. Reads disk/partition identities, all USB device descriptors
+(including internal hub/Ethernet), holders/mounts, diskseq/stat and SD path
+bindings. Missing required metadata fails; optional manufacturer/product
+absence is explicitNone. No older guard, renderer or protocol was changed.
+Actual-device metadata QA and runner/auditor integration are still required.
