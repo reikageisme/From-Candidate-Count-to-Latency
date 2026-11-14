@@ -1,0 +1,60 @@
+# Pi — tối ưu đã làm, việc còn thiếu và khó khăn
+
+## Đã xong
+
+| Việc | Trạng thái và chứng cứ |
+|---|---|
+|Giữ swapOFF|runtime mask hẹp, stop trước mask, guard trước/sau clock; QA-c5/5 và v2smoke72guardrecords đạt. Chưa suy mọi thời điểm giữa hai lần đọc.|
+|Giảm thao tác cấu hình lặp|mask/unmask theo batch, một daemonreload mỗi batch; không tuyên bố đã đo tăng FPS vì đây là setup ngoài timer.|
+|Khôi phục khi tiến trình/kết nối chết|sleep-only QA main/child/timeout/disconnect đạt, cả helper zram được kiểm; không power-loss test.|
+|Giảm phụ thuộc trên Pi|không cài scipy; t-critical sums khóa trên laptop, Pi gate công thức tương ứng; inferential analysis trên laptop sau phiên.|
+|Giữ RAM đầu vào nhỏ|runner Pi đã nạp1cặp/ảnh từ trước, giữ nguyên; không nhận đây là tối ưu mới. Một cặp RGBFP32/640 có9.375MiB tensor,20cặp187.5MiB là phép tính kích thước, không RSS.|
+|Giữ bộ dựng mask đã có chunk|giữ đúng source opsSHA828de5d2… của baseline; không đổi precision/resolution/backend/cap để tăng hiệu ứng.|
+|Ghi log ngoài clock|cheapfastguard không subprocess trong timer; vcgencmd ở khối. Overhead ngoài clock vẫn có thể đổi cache/drift, được khai báo và kiểm reference/A/A.|
+|Noise control chi tiết|A/A toàn trình và A/A riêng NMS/mask đã code+test; stage chưa có dữ liệu full, không gọi là đạt chỉ từ tests.|
+
+Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
+`results/pi3b_swapguard_v2*_20261114/`. Các source/estimator/tensors cũ nguyên.
+
+## Phát hiện cần biết
+
+- Thiếu scipy, lỗi stop sau mask, helper reset busy và recovery đều giữ log;
+  không giấu các thử kỹ thuật lỗi. Builder trên laptop từng có OSError22 khi
+  ghi metadata trước tag; lock cũ còn nguyên/valid, chuyển ghi atomic. Không
+  biết nguyên nhân gốc lỗi Windows, không gán cho phần mềm bảo vệ.
+- Smoke đủ24timing nhưng MDElog0.1335>0.05 trên2ảnh: không phải kết luận nhiễu
+  runtime14%. Protocol v2 đã đóng, full không chạy. Người dùng đã duyệt thiết
+  kế full20 riêng giữ ngưỡng; không đo lại smoke hoặc chọn n nhỏ vừa đủ PASS.
+- Nguồn thiếu áp ghi nhận, powersave600MHz, thẻ8GB và RAM1GB là giới hạn thật.
+  Chưa có peakRSS/timing full20 đạt; không bảo đảm mọi ảnh/K sẽ vừa RAM.
+- NMS stage là wrapper Ultralytics khóa backend torchvision, gồm lọc/sắp
+  xếp/chuẩn bị và kernel; không tự gọi thời gian đó là bare-C++kernel time.
+- Bản thảo đã có hai mục Pi bị loại. Source số/negative-section checks đạt;
+  không có TeXcompiler trên PATH nên chưa build/render toàn bài. Main vốn
+  dirty được giữ, hai thay đổi của việc này có patch/receipt riêng, không
+  commit lẫn thay đổi người dùng. BIB/PDFcũ không ghi đè.
+
+## Việc tiếp theo — chọn 1 trong các cách sau
+
+A. Đang thực hiện theo yêu cầu: baseline full20 mới, finite/no-retry, sau đó
+audit/plots/tách NMS-MASK/Kdose/AA-MDE/parity → gõ: "Tiếp tục đúng protocol".
+
+B. Sau baseline, đánh giá tối ưu renderer thành một nhánh riêng có output
+parity và đăng ký trước timing → gõ: "So sánh renderer tối ưu sau baseline".
+
+Ứng viên hợp lý là preallocate đầu ra uint8 thay list+cat, giữ phép tính từng
+chunk/crop/interpolation nguyên. Tại K300/640, một outputuint8 là117.1875MiB;
+tránh thêm một bản output ở bước concat có thể giảm lượng tensor sống theo
+phân tích tĩnh, **chưa phải peakRSS tiết kiệm hay tốc độ đã đo**. Cần copyops
+cóSHA, test exactoutputs/edgecases, rồi cohort/tag/contrasts mới; không đổi
+baseline giữa một protocol hoặc dùng timing cũ như baseline ghép cặp mới.
+
+NCNN/FP16/INT8 hay đổi ảnh/threads là điều kiện khác, không tự thay cho baseline
+đang khóa; hiện không cài thêm gói hoặc đánh đổi chất lượng đầu ra để lấy số
+đẹp. Bất kỳ biến thể nào cũng phải báo cả overhead/accuracy/parity/âm tính.
+
+## Đang chờ gì ở tôi
+
+Không cần duyệt lại code/QA/full20 đã cho phép. Các khó khăn và việc chưa có
+bằng chứng sẽ tiếp tục ghi ở đây; mọi estimate phải có raw. Một board và20ảnh
+không bảo đảm kết luận tổng quát hoặc khả năng được nhận ở tạp chí Q1.
