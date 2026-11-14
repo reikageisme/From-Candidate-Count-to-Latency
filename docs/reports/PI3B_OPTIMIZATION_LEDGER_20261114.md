@@ -110,6 +110,13 @@ không suy thành RSSbenefit/USBkhôngảnhhưởng hay mởscience. SSDuse ngo�
 phaseđược phép; counter/generationbaseline bindriêng mỗi phase, static
 identityregistered. RSS-V1zero/FAIL/fullcancel và NMSFAIL vẫn nguyên.
 
+USBpresent runtime đã tích hợp trướclease/parent/child/auditor;130hosttests
+và nămcase ngủ thật dưới c6a9747PASS,44rawSHAmatch/restorePASS. Xem
+`PI3B_RENDERER_USB_INTEGRATION_QA_20261115.md`.16filegói+metadataold47ee
+giữ nguyên. Cảnh báo transientunitfile17:58:31UTCdisconnect giữ lại/unknown.
+KhôngRSS/timing/modelendpoint; bước tiếp là đăng ký khoa học trước một
+technicalsmoke, review sau kết quả cụ thể, không tự mởfull hay V1retry.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
