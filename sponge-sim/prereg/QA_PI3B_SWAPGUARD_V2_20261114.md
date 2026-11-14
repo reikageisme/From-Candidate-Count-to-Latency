@@ -9,9 +9,9 @@ model, matmul, tải kiểm ghim hay timing suy luận.
 
 - Source mới `studies/pi3b_600mhz_swapguard_v2/`: guard, worker copy có provenance,
   structural audit, analyzer copy/estimators nguyên, control, build_lock, stats.
-- Host tests42PASS3.08s; kiểm AST các hàm tính toán/estimator trùng nguồn cũ.
+- Host tests49PASS3.38s trên bản sửa phụ thuộc; kiểm AST các hàm tính toán/estimator trùng nguồn cũ (chỉ chuyển import thống kê vào hàm).
   Thời gian test là thời gian kỹ thuật trên laptop, không endpoint nghiên cứu.
-- Commit/tag kỹ thuật `qa-pi3b-swapguard-v2-20261114` TRƯỚC thực hiện QA bên dưới.
+- Commit/tag kỹ thuật mới `qa-pi3b-swapguard-v2b-20261114` TRƯỚC thực hiện QA bên dưới.
   `lock.json` bind tất cả source và20input/weights nguyên; lock chưa là giấy
   phép đo. Model/inputs trên Pi được liên kết chỉ đọc từ workspace cũ, không
   ghi đè hoặc tái tạo vật liệu.
@@ -30,7 +30,7 @@ model, matmul, tải kiểm ghim hay timing suy luận.
 Mỗi case output riêng `~/sponge-sim/pi3b_600mhz_swapguard_v2/runs/<name>`;
 chỉ một case đang chạy. Cú pháp launcher:
 
-`~/sponge-venv/bin/python ~/sponge-sim/pi3b_600mhz_swapguard_v2/control.py launch --mode qa --name NAME --tag qa-pi3b-swapguard-v2-20261114 --commit COMMIT --qa-seconds SECONDS --qa-timeout TIMEOUT`
+`~/sponge-venv/bin/python ~/sponge-sim/pi3b_600mhz_swapguard_v2/control.py launch --mode qa --name NAME --tag qa-pi3b-swapguard-v2b-20261114 --commit COMMIT --qa-seconds SECONDS --qa-timeout TIMEOUT`
 
 1. `qa_normal_01`: seconds5, timeout90. Yêu cầu start swap của chính systemd
    phải bị mask từ chối; readiness ghi mainPID/childPID/startticks/invocation.
@@ -74,6 +74,14 @@ gian khoa học. Không chạy code khác song song khi sau này bắt đầu be
   chỉ kiểm những dạng dừng có systemd còn hoạt động đã liệt kê.
 
 ## Sau QA
+
+Lịch sử chuẩn bị: tag kỹ thuật đầu `qa-pi3b-swapguard-v2-20261114`/1aafc852
+đã deploy nhưng preflight phát hiện Pi không có scipy; CHƯA case nào chạy,
+chưa đổi governor/swap/mask. Giữ `deployment_preflight.json` lỗi và42test receipt.
+Bản b chuyển import thống kê đầy đủ sang lazy và khóa t-critical sums cho
+n=2/20 trên laptop, cùng công thức/thứ tự nhân-chia MDE; test so khớp số và CLI
+với scipy bị cấm import đều đạt. Không cài gói trên Pi. Đây là sửa engineering
+trước scientific tag, không phải chạy lại benchmark lỗi hoặc nới cổng.
 
 Viết PREREG đo mới với mọi thay đổi guard/campaign đã công khai, giữ endpoint,
 cohort/model/cap/backends và ngưỡng cũ; tag mới trước smoke. Smoke và full hữu

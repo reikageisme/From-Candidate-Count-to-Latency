@@ -15,7 +15,6 @@ import numpy as np
 
 SIM = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SIM / 'src'))
-import stats_frozen as stats  # noqa: E402
 from audit import audit_session, sha  # noqa: E402
 
 SEED = 20261114
@@ -73,6 +72,7 @@ def gates(manifest, rows, lock, n_expected):
 
 
 def ratio_summary(logs, seed):
+    import stats_frozen as stats
     s = stats.paired_summary(logs, seed)
     s['geomean_ratio'] = math.exp(s['mean'])
     s['ratio_ci95'] = [math.exp(v) for v in s['ci95']]
@@ -80,6 +80,7 @@ def ratio_summary(logs, seed):
 
 
 def pipeline(run_dir, lock, reference_counts=None):
+    import stats_frozen as stats
     manifest, rows = load(run_dir)
     cfg = lock['smoke' if manifest['smoke'] else 'full']
     med, counts_n = medians(rows)
@@ -136,6 +137,7 @@ def pipeline(run_dir, lock, reference_counts=None):
 
 
 def stages(run_dir, lock):
+    import stats_frozen as stats
     manifest, rows = load(run_dir)
     cfg = lock['smoke' if manifest['smoke'] else 'full']
     med, _ = medians(rows)
@@ -184,7 +186,9 @@ def gate_session(directory, lock_path):
         med, _ = medians(rows)
         logs = [math.log(v['clean_total_A'] / v['clean_total_B']) for v in med.values()]
         g['aa_mean_log'] = float(np.mean(logs))
-        g['mde_log_80pct'] = stats.mde_paired(float(np.std(logs, ddof=1)), len(logs))
+        # Same operation order as stats_frozen.mde_paired; critical sum locked on laptop.
+        critical_sum = lock['mde_t_critical_sums'][str(len(logs))]
+        g['mde_log_80pct'] = float(critical_sum * float(np.std(logs, ddof=1)) / np.sqrt(len(logs)))
         g['aa_ok'] = abs(g['aa_mean_log']) <= lock['gates']['aa_abs_log']
         g['mde_ok'] = math.isfinite(g['mde_log_80pct']) and g['mde_log_80pct'] <= lock['gates']['mde_log']
         keys += ['aa_ok','mde_ok']

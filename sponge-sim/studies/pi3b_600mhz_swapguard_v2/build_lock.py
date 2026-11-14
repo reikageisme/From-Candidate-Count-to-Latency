@@ -6,6 +6,7 @@ SHA256 dda544961de8c24d6b49441800cab428dfd7d8ff27a061051bc8af252f792429.
 from pathlib import Path
 import hashlib
 import json
+from scipy import stats as sps
 
 HERE=Path(__file__).resolve().parent
 SIM=HERE.parents[1]
@@ -24,7 +25,8 @@ def main():
     rows += [dict(name=n,sha256=sha(HERE/n),bytes=(HERE/n).stat().st_size) for n in names]
     lock.update(experiment='PI3B-600MHZ-SWAPGUARD-V2',files=rows,
                 registration_tag='prereg-pi3b-swapguard-v2-20261114',
-                qa_tag='qa-pi3b-swapguard-v2-20261114',
+                qa_tag='qa-pi3b-swapguard-v2b-20261114',
+                mde_t_critical_sums={str(n):float(sps.t.ppf(.975,n-1)+sps.t.ppf(.8,n-1)) for n in (2,20)},
                 reference_counts_sha256=sha(SIM/'results'/'pi3b_600mhz_20261114'/'laptop_reference_counts.json'),
                 previous_lock_sha256=sha(old),
                 guard_policy='pre_post_every_clocked_call_v2',

@@ -210,7 +210,10 @@ def test_core_computation_and_estimators_unchanged_from_original():
     import ast
     old=STUDY.with_name('pi3b_600mhz')
     def fn(path,name):
-        return next(n for n in ast.walk(ast.parse(path.read_text(encoding='utf-8'))) if isinstance(n,ast.FunctionDef) and n.name==name)
+        node=next(n for n in ast.walk(ast.parse(path.read_text(encoding='utf-8'))) if isinstance(n,ast.FunctionDef) and n.name==name)
+        # Moving an unchanged stats import from module to function enables scipy-free Pi gates.
+        node.body=[n for n in node.body if not isinstance(n,(ast.Import,ast.ImportFrom))]
+        return node
     for name in ['arm_order','dose_levels','pred_proto','suppress','full','observed_suppression','load_pair','mask_job']:
         assert ast.dump(fn(STUDY/'run.py',name))==ast.dump(fn(old/'run.py',name)),name
     for name in ['medians','ratio_summary','pipeline','stages']:
@@ -237,3 +240,31 @@ def test_audit_refuses_changed_provenance(tmp_path,field):
     d,_=fixture(tmp_path);p=d/'manifest.json';m=json.loads(p.read_text());m[field]='changed'
     p.write_text(json.dumps(m),encoding='utf-8')
     assert not audit.audit_session(d,LOCK,audit.sha(STUDY/'lock.json'))['structure_ok']
+
+
+@pytest.mark.parametrize('n',[2,20])
+@pytest.mark.parametrize('sd',[0.,.007,.123])
+def test_locked_mde_constants_preserve_full_analyzer_formula(n,sd):
+    import numpy as np
+    import stats_frozen
+    assert float(LOCK['mde_t_critical_sums'][str(n)]*sd/np.sqrt(n))==stats_frozen.mde_paired(sd,n)
+
+
+def test_gate_only_cli_works_with_scipy_import_forbidden(tmp_path):
+    import subprocess
+    d,_=fixture(tmp_path)
+    code="""
+import sys,runpy
+class NoScipy:
+ def find_spec(self, fullname, path=None, target=None):
+  if fullname=='scipy' or fullname.startswith('scipy.'):
+   raise ImportError('scipy intentionally unavailable')
+sys.meta_path.insert(0,NoScipy())
+sys.argv=[sys.argv[1],sys.argv[2],'--gate-only']
+runpy.run_path(sys.argv[0],run_name='__main__')
+"""
+    import os
+    env=dict(os.environ,PYTHONPATH=str(STUDY))
+    r=subprocess.run([sys.executable,'-c',code,str(STUDY/'analyze.py'),str(d)],capture_output=True,text=True,env=env)
+    assert r.returncode==0,r.stderr
+    assert json.loads((d/'gates.json').read_text())['quality_pass'] is True
