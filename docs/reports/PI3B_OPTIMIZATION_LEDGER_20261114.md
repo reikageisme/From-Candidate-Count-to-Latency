@@ -82,7 +82,16 @@ disconnect16:54:23UTC giữ nguyên, chưa rõ nguyên nhân; restore/readback �
 Draft RSS định trước smoke kỹ thuật9+30/cóK300/36children, full20/360children;
 smoke AA/MDE chỉ chẩn đoán, full vẫn giữ cả hai cổngclean/adv. Chưa có
 scientificregistration hoặc sốRSS/timing mới. NMS counterreader10hosttests
-chỉ chuẩn bị mã, vẫn cần actualLinux/sham/matchedpredecessor qualification.
+  chỉ chuẩn bị mã, vẫn cần actualLinux/sham/matchedpredecessor qualification.
+
+RSS-V1 đã đăng ký dưới289c2e3 và dừng ngay guardUSB trước jobđầu:0/36RSS,
+fullhủy/no retry,10file gốc đối chiếuSHAhai phía/restorePASS. Xem
+`PI3B_RENDERER_MEMORY_V1_SMOKE_20261115.md`. Người dùng xác nhận SSD cắm
+để thêm dung lượng; USB là cấu hình chủ đích. Metadata nhận ADATA SP900/
+SupTronicsX89, workspace còn trên thẻnhớ; không tự mount/eject/tháo ổ.
+Preflight thiếu USBcheck trước lease là lỗi cần sửa tương lai; không nới
+cổng V1 hoặc suy0mẫu thành kết quả thuật toán. Phương án cóUSB phải tách
+điều kiện/PREREG, giữ nguyên mọi âm tính và ngưỡng full.
 
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
