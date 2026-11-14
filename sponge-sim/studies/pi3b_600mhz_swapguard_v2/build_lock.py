@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib
 import json
 from scipy import stats as sps
+from control import record
 
 HERE=Path(__file__).resolve().parent
 SIM=HERE.parents[1]
@@ -30,10 +31,11 @@ def main():
                 reference_counts_sha256=sha(SIM/'results'/'pi3b_600mhz_20261114'/'laptop_reference_counts.json'),
                 previous_lock_sha256=sha(old),
                 guard_policy='pre_post_every_clocked_call_v2',
+                stage_aa=dict(arms=['nms_adv_B','mask_adv_B'],full_required=True,smoke_descriptive_only=True),
                 campaign=dict(settle_seconds=dict(smoke=10,full=60),
                               session_timeout_seconds=14400,total_timeout_seconds=21600))
     # Operational preparation step, not a result file. Do not invoke after the new tag.
-    (HERE/'lock.json').write_text(json.dumps(lock,indent=2)+'\n',encoding='utf-8',newline='\n')
+    record(HERE/'lock.json',lock)
     print('new lock SHA256',sha(HERE/'lock.json'))
 
 

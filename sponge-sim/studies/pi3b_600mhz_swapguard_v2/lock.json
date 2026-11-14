@@ -133,8 +133,8 @@
     },
     {
       "name": "run.py",
-      "sha256": "dbe72bf077284cce1efd44af65c76207166c1e5003509755baf7846554353aaf",
-      "bytes": 19663
+      "sha256": "028a11f97f726941950be4dc406c8138cd3695a42b246a526d5c7519127c611b",
+      "bytes": 19854
     },
     {
       "name": "guard.py",
@@ -143,13 +143,13 @@
     },
     {
       "name": "audit.py",
-      "sha256": "579dca6ba922c12afa954adb201fb1d1d1063bc972ff74fb695919c0c40c0795",
-      "bytes": 7779
+      "sha256": "104b6f86ae11919591a09c8886120ea3de9a773accdb620858d6d6a0d3b4e4e7",
+      "bytes": 9381
     },
     {
       "name": "analyze.py",
-      "sha256": "1a8e288e023466b0aa2532d3b62cf00b15a5e6d1a6aff47039f9f8390a45e846",
-      "bytes": 12554
+      "sha256": "e3e891dae75bf50f7ca10f86c13241bdc65e593746e237c0caa0bd56877e815a",
+      "bytes": 14127
     },
     {
       "name": "control.py",
@@ -163,8 +163,8 @@
     },
     {
       "name": "build_lock.py",
-      "sha256": "87631f15a2d492aac140d04bdcd1081a7941021fdc1cf32d94d5358b3d6bb7bd",
-      "bytes": 1925
+      "sha256": "58cddc2682861109884a222534c123d9ce12e6144a1e5e80cf3832c86d589e2d",
+      "bytes": 2001
     }
   ],
   "versions": {
@@ -262,6 +262,14 @@
   "reference_counts_sha256": "917cd654ddf7ed83235b63f3d21aa64c465ce5b4827b31f8025ca47a2d26d83b",
   "previous_lock_sha256": "c645656a96a8faea160143159fcad7db253f93d6664c3c19baa78ed74e117099",
   "guard_policy": "pre_post_every_clocked_call_v2",
+  "stage_aa": {
+    "arms": [
+      "nms_adv_B",
+      "mask_adv_B"
+    ],
+    "full_required": true,
+    "smoke_descriptive_only": true
+  },
   "campaign": {
     "settle_seconds": {
       "smoke": 10,

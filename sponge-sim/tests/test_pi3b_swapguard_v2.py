@@ -139,11 +139,11 @@ def test_reject_unsafe_snapshot_before_mutation(tmp_path):
     assert not system.calls and not (tmp_path/'lease_state.json').exists()
 
 
-def fixture(tmp_path):
+def fixture(tmp_path,mode='pipeline',smoke=True,stage_b_factors=None):
     """A small *smoke* fixture in the real frozen ID/order/guard schema."""
-    d=tmp_path/'pipeline_PI4';d.mkdir()
-    cfg=LOCK['smoke'];cfg_n=cfg['n_images'];rows=[];gid=0;t=10000
-    pins=lambda kind:dict(kind=kind,passed=True,affinity=[0,1,2,3])
+    d=tmp_path/(mode+'_PI4');d.mkdir()
+    cfg=LOCK['smoke' if smoke else 'full'];cfg_n=cfg['n_images'];rows=[];gid=0;t=10000
+    pins=lambda kind:dict(kind=kind,passed=True,affinity=[0,1,2,3],busy=[.9]*4,inside=3.6,outside=0.,need=2.8)
     env=dict(governor='powersave',arm_clock_hz='frequency(48)=600000000',temp="temp=40.0'C",
              mem_kb=dict(SwapTotal=0,MemAvailable=200000),throttled='throttled=0x50005')
     def measured(ns):
@@ -161,22 +161,31 @@ def fixture(tmp_path):
         rows.append(dict(kind='environment',block=ix,**env))
         rows.append(dict(kind='condition',block=ix,fast=fast(),violations=[]))
         reference(ix)
-        c=dict(n_tau=10,kernel_n=10,k=3)
-        a=dict(n_tau=500,kernel_n=500,k=100)
-        rows.append(dict(kind='counts',image=im,block=ix,counts=dict(clean=c,adv=a,advcap=dict(n_tau=500,kernel_n=300,k=60))))
-        for rep in range(cfg['repeats']['pipeline_PI4']):
-            order=list(range(6));random.Random(LOCK['seed']+1000*ix+rep).shuffle(order)
+        c=dict(n_tau=10,kernel_n=10,k=3,prediction_sha256='a'*64)
+        a=dict(n_tau=500,kernel_n=500,k=100,prediction_sha256='b'*64)
+        rows.append(dict(kind='counts',image=im,block=ix,counts=dict(clean=c,adv=a,advcap=dict(n_tau=500,kernel_n=300,k=60,options=LOCK['defense']))))
+        arms=list(audit.ARMS if mode=='pipeline' else audit.STAGES)
+        if mode=='stages' and ix<cfg['dose_images']:
+            arms += [f'maskdose_{k}' for k in LOCK['dose_levels'] if k<=a['k']]
+        for rep in range(cfg['repeats'][mode+'_PI4']):
+            order=list(range(len(arms)));random.Random(LOCK['seed']+1000*ix+rep).shuffle(order)
             for pos,j in enumerate(order):
-                rows.append(dict(kind='timing',image=im,block=ix,arm=audit.ARMS[j],rep=rep,position=pos,**measured(100 if j<2 else 100+10*j)))
+                ns=100 if j<2 else 100+10*j
+                if mode=='stages':
+                    ns={'nms_clean':100,'nms_adv':200,'nms_adv_B':200,'mask_clean':300,'mask_adv':400,'mask_adv_B':400}.get(arms[j],500)
+                    if arms[j].endswith('_B'):
+                        ns=int(ns*(stage_b_factors or {}).get(arms[j].split('_')[0],1.))
+                rows.append(dict(kind='timing',image=im,block=ix,arm=arms[j],rep=rep,position=pos,**measured(ns)))
         rows.append(dict(kind='memory',image=im))
     reference('end');rows.extend([dict(kind='environment',block='end',**env),dict(kind='condition',block='end',fast=fast(),violations=[]),pins('pin_end'),dict(kind='done',environment_end=env)])
     # Equal clean A/B medians are not necessary for structural checks; gate estimates are separate.
     by={r['name']:r['sha256'] for r in LOCK['files']}
-    m=dict(mode='pipeline',profile='PI4',smoke=True,tag=LOCK['registration_tag'],prereg_commit='a'*40,
+    m=dict(mode=mode,profile='PI4',smoke=smoke,tag=LOCK['registration_tag'],prereg_commit='a'*40,
            lock_sha256=audit.sha(STUDY/'lock.json'),runner_sha256=by['run.py'],versions=LOCK['versions'],config=cfg,
-           cpu_set=[0,1,2,3],torch_threads=4,interop_threads=1,weights_sha256=by[LOCK['weights']],initial_fast=fast(),environment_start=env)
+           cpu_set=[0,1,2,3],torch_threads=4,interop_threads=1,weights_sha256=by[LOCK['weights']],initial_fast=fast(),environment_start=env,guard_policy=LOCK['guard_policy'])
     (d/'manifest.json').write_text(json.dumps(m),encoding='utf-8')
     (d/'terminal.json').write_text(json.dumps(dict(status='COMPLETED')),encoding='utf-8')
+    (d.parent/'registration.json').write_text(json.dumps(dict(tag=m['tag'],commit=m['prereg_commit'],lock_sha256=m['lock_sha256'],mode='smoke' if smoke else 'full')),encoding='utf-8')
     save_rows(d,rows)
     return d,rows
 
@@ -297,3 +306,37 @@ runpy.run_path(sys.argv[0],run_name='__main__')
     r=subprocess.run([sys.executable,'-c',code,str(STUDY/'analyze.py'),str(d)],capture_output=True,text=True,env=env)
     assert r.returncode==0,r.stderr
     assert json.loads((d/'gates.json').read_text())['quality_pass'] is True
+
+
+@pytest.mark.parametrize('change',[
+    lambda r:next(x for x in r if x['kind']=='pin_start').update(busy=[]),
+    lambda r:next(x for x in r if x['kind']=='pin_start').update(inside=4),
+    lambda r:next(x for x in r if x['kind']=='pin_end').update(need=0),
+    lambda r:next(x for x in r if x['kind']=='counts')['counts']['adv'].update(kernel_n=499),
+    lambda r:next(x for x in r if x['kind']=='counts')['counts']['advcap'].update(n_tau=1),
+    lambda r:next(x for x in r if x['kind']=='counts')['counts']['adv'].update(prediction_sha256='missing')])
+def test_recompute_pin_and_count_contracts_rather_than_trust_pass_flag(tmp_path,change):
+    d,rows=fixture(tmp_path);change(rows);save_rows(d,rows)
+    assert not audit.audit_session(d,LOCK,audit.sha(STUDY/'lock.json'))['structure_ok']
+
+
+def test_full_components_require_both_new_stage_noise_controls(tmp_path):
+    d,_=fixture(tmp_path,mode='stages',smoke=False)
+    result=analyze.gate_session(d,STUDY/'lock.json')
+    assert result['quality_pass'] and result['stage_aa_enforced'],result
+    assert set(result['stage_controls'])=={'nms','mask'}
+
+
+@pytest.mark.parametrize('stage',['nms','mask'])
+def test_bad_component_aa_rejects_full_without_rescuing_images(tmp_path,stage):
+    d,_=fixture(tmp_path,mode='stages',smoke=False,stage_b_factors={stage:.7})
+    result=analyze.gate_session(d,STUDY/'lock.json')
+    assert result['audit']['structure_ok']
+    assert not result['quality_pass'] and not result['stage_controls'][stage]['aa_ok']
+
+
+def test_smoke_component_controls_descriptive_not_full_qualification(tmp_path):
+    d,_=fixture(tmp_path,mode='stages',stage_b_factors={'nms':.7})
+    result=analyze.gate_session(d,STUDY/'lock.json')
+    assert not result['stage_aa_enforced'] and result['quality_pass']
+    assert not result['stage_controls']['nms']['aa_ok']

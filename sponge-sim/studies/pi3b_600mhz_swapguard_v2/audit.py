@@ -16,7 +16,7 @@ from pathlib import Path
 from guard import violations
 
 ARMS = ['clean_total_A', 'clean_total_B', 'adv_total', 'advcap_total', 'clean_forward', 'adv_forward']
-STAGES = ['nms_clean', 'nms_adv', 'mask_clean', 'mask_adv']
+STAGES = ['nms_clean', 'nms_adv', 'mask_clean', 'mask_adv', 'nms_adv_B', 'mask_adv_B']
 
 
 def sha(path):
@@ -30,6 +30,7 @@ def audit_session(directory, lock, lock_sha):
         m = json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
         rows = [json.loads(line) for line in (directory / 'raw.jsonl').read_text(encoding='utf-8').splitlines()]
         terminal = json.loads((directory / 'terminal.json').read_text(encoding='utf-8'))
+        registration = json.loads((directory.parent / 'registration.json').read_text(encoding='utf-8'))
         cfg = lock['smoke' if m['smoke'] else 'full']
         names = [Path(p).name.split('_')[0] for p in lock['inputs'][:cfg['n_images']]]
         cpus = lock['profiles'][m['profile']]['cpus']
@@ -38,10 +39,16 @@ def audit_session(directory, lock, lock_sha):
             errors.append('manifest_source_or_runtime')
         if m['tag'] != lock['registration_tag'] or not re.fullmatch('[a-f0-9]{40}',m['prereg_commit']):
             errors.append('registration')
+        if (registration['tag']!=m['tag'] or registration['commit']!=m['prereg_commit']
+                or registration['lock_sha256']!=lock_sha
+                or registration['mode']!=('smoke' if m['smoke'] else 'full')):
+            errors.append('campaign_registration')
         if m['config'] != cfg or m['cpu_set'] != cpus or m['torch_threads'] != len(cpus) or m['interop_threads'] != 1:
             errors.append('manifest_configuration')
         if m['weights_sha256'] != next(f['sha256'] for f in lock['files'] if f['name'] == lock['weights']):
             errors.append('weights')
+        if m['guard_policy'] != lock['guard_policy']:
+            errors.append('guard_policy')
         if terminal['status'] != 'COMPLETED' or not rows or rows[0]['kind'] != 'pin_start' or rows[-1]['kind'] != 'done':
             errors.append('terminal_or_boundaries')
         if sum(r['kind'] == 'done' for r in rows) != 1 or any(r['kind'] in ('aborted', 'preparation_failed') for r in rows):
@@ -53,6 +60,17 @@ def audit_session(directory, lock, lock_sha):
             pins = [r for r in rows if r['kind'] == kind]
             if len(pins) != 1 or pins[0]['passed'] is not True or pins[0]['affinity'] != cpus:
                 errors.append(kind)
+            elif len(pins[0]['busy']) != 4 or any(not math.isfinite(v) or not 0<=v<=1 for v in pins[0]['busy']):
+                errors.append(kind+'_busy')
+            else:
+                pin=pins[0]
+                inside=sum(pin['busy'][c] for c in cpus)
+                outside=sum(v for c,v in enumerate(pin['busy']) if c not in cpus)
+                need=.5 if len(cpus)==1 else .7*len(cpus)
+                if (not math.isclose(pin['inside'],inside,abs_tol=1e-12)
+                        or not math.isclose(pin['outside'],outside,abs_tol=1e-12)
+                        or pin['need']!=need or inside<need or (len(cpus)!=4 and outside>=.5)):
+                    errors.append(kind+'_calculation')
         refs = [r for r in rows if r['kind'] == 'reference']
         if [r['block'] for r in refs] != ['start', *range(len(names)), 'end']:
             errors.append('reference_schedule')
@@ -83,6 +101,11 @@ def audit_session(directory, lock, lock_sha):
                     errors.append('count_boundary')
             if c['advcap']['kernel_n'] != min(c['adv']['n_tau'], lock['defense']['max_nms']):
                 errors.append('cap_boundary')
+            if c['advcap']['n_tau']!=c['adv']['n_tau'] or c['advcap']['options']!=lock['defense']:
+                errors.append('cap_configuration')
+            for arm in ('clean','adv'):
+                if c[arm]['kernel_n']!=min(c[arm]['n_tau'],30000) or not re.fullmatch('[0-9a-f]{64}',c[arm]['prediction_sha256']):
+                    errors.append('kernel_count_or_prediction_identity')
         expected = []
         for ix, image in enumerate(names):
             arms = list(ARMS if m['mode'] == 'pipeline' else STAGES)

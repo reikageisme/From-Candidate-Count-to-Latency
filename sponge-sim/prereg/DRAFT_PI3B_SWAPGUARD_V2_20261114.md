@@ -1,5 +1,11 @@
 # DRAFT — Pi 3B 600 MHz, kiểm soát swap cho một protocol mới
 
+**Cập nhật14/11:** người dùng đã cho phép làm đầy đủ sau câu hỏi phê duyệt.
+Đề xuất lịch sử dưới đây được thay bằng `PREREG_PI3B_SWAPGUARD_V2_20261114.md`;
+QA/source/thay đổi stage A/A xem protocol chính và PROGRESS. Giữ nội dung
+"chưa duyệt" bên dưới như trạng thái tại thời điểm viết draft, không phải cổng
+quyền còn thiếu hiện tại. Chưa đo gì dưới tag mới tại checkpoint cập nhật này.
+
 **CHƯA ĐƯỢC PHÊ DUYỆT, CHƯA ĐĂNG KÝ, CHƯA TAG, CHƯA TRIỂN KHAI.**
 Tài liệu thiết kế sau khi đã thấy toàn bộ full_01. Không cho phép chạy lại dưới
 tag `prereg-pi3b-600mhz-20261114`, không đổi cách chấm phiên cũ. Cần người dùng

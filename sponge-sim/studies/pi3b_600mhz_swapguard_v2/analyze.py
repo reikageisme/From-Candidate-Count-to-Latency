@@ -192,6 +192,23 @@ def gate_session(directory, lock_path):
         g['aa_ok'] = abs(g['aa_mean_log']) <= lock['gates']['aa_abs_log']
         g['mde_ok'] = math.isfinite(g['mde_log_80pct']) and g['mde_log_80pct'] <= lock['gates']['mde_log']
         keys += ['aa_ok','mde_ok']
+    else:
+        med, _ = medians(rows)
+        controls = {}
+        for stage in ('nms','mask'):
+            logs = [math.log(v[stage+'_adv'] / v[stage+'_adv_B']) for v in med.values()]
+            mean = float(np.mean(logs))
+            mde = float(lock['mde_t_critical_sums'][str(len(logs))] * float(np.std(logs,ddof=1)) / np.sqrt(len(logs)))
+            controls[stage] = dict(mean_log=mean,geomean_ratio=math.exp(mean),mde_log_80pct=mde,
+                                   aa_ok=abs(mean)<=lock['gates']['aa_abs_log'],
+                                   mde_ok=math.isfinite(mde) and mde<=lock['gates']['mde_log'])
+        result['stage_controls'] = controls
+        # Two-image smoke checks execution and physical gates. New stage noise gates
+        # qualify full-cohort component claims only, prospectively, never retroactively.
+        result['stage_aa_enforced'] = not m['smoke']
+        if not m['smoke']:
+            g['stage_aa_mde_ok'] = all(c['aa_ok'] and c['mde_ok'] for c in controls.values())
+            keys += ['stage_aa_mde_ok']
     result['gates'] = g
     result['quality_pass'] = audit['conditions_ok'] and all(g[k] for k in keys)
     return result
@@ -216,6 +233,9 @@ def main():
     if not args.reference or sha(args.reference) != lock['reference_counts_sha256']:
         raise ValueError('explicit locked laptop count reference required')
     ref = json.loads(args.reference.read_text(encoding='utf-8'))
+    restore_path=campaign/'restore.json'
+    restore=json.loads(restore_path.read_text(encoding='utf-8')) if restore_path.exists() else {}
+    restored=restore.get('status')=='RESTORED' and restore.get('errors')==[]
     summary = {}
     for name in ('pipeline_PI4', 'pipeline_PI1', 'stages_PI4'):
         d = campaign / name
@@ -228,7 +248,12 @@ def main():
             continue
         summary[name] = stages(d, lock) if name.startswith('stages') else pipeline(d, lock, ref)
         summary[name]['audit'] = gate['audit']
-        summary[name]['quality_pass'] = gate['quality_pass']
+        summary[name]['gates'].update(gate['gates'])
+        summary[name]['campaign_restore_ok'] = restored
+        summary[name]['quality_pass'] = gate['quality_pass'] and restored
+        if 'stage_controls' in gate:
+            summary[name]['stage_controls'] = gate['stage_controls']
+            summary[name]['stage_aa_enforced'] = gate['stage_aa_enforced']
     with (campaign / 'summary.json').open('x', encoding='utf-8') as f:
         json.dump(summary, f, indent=2)
     for name, s in summary.items():

@@ -30,7 +30,7 @@ from pathlib import Path
 from guard import read_fast, violations, strict_temp
 
 ARMS = ['clean_total_A', 'clean_total_B', 'adv_total', 'advcap_total', 'clean_forward', 'adv_forward']
-STAGE_ARMS = ['nms_clean', 'nms_adv', 'mask_clean', 'mask_adv']
+STAGE_ARMS = ['nms_clean', 'nms_adv', 'mask_clean', 'mask_adv', 'nms_adv_B', 'mask_adv_B']
 POLICY = Path('/sys/devices/system/cpu/cpufreq/policy0')
 
 
@@ -355,7 +355,9 @@ def worker(args):
                     work = [('nms_clean', lambda p: suppress(p), lambda: (pc.clone(),)),
                             ('nms_adv', lambda p: suppress(p), lambda: (pa.clone(),)),
                             ('mask_clean', mask_job(prc, dc), lambda: ()),
-                            ('mask_adv', mask_job(pra, da), lambda: ())]
+                            ('mask_adv', mask_job(pra, da), lambda: ()),
+                            ('nms_adv_B', lambda p: suppress(p), lambda: (pa.clone(),)),
+                            ('mask_adv_B', mask_job(pra, da), lambda: ())]
                     assert [w[0] for w in work] == STAGE_ARMS
                     if ix < cfg['dose_images']:
                         for k in dose_levels(len(da), lock['dose_levels']):
