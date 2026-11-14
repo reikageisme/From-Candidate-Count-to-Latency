@@ -159,6 +159,10 @@ không chứng minh độ phức tạp O(K). Không dùng smoke hay GPU để đ
   hợp thức hóa chúng. Không retry phiên component/PI1 dưới tag này.
 
 Hình độc lập `full20_quality_and_effects.png/pdf` và `component_diagnostics.png/pdf` được kiểm hình;
+rà soát tiếp phát hiện chú thích hình component ghi nhầm thứ tự ảnh77 là15
+thay vì14. Hình sửa là `component_diagnostics_corrected.png/pdf`, lấy vị trí
+trực tiếp từ danh sách ID trong audit; hình cũ giữ nguyên. Tọa độ điểm, dữ liệu
+và mọi thống kê không đổi; `figure_label_correction.json` ghi việc sửa.
 nguồn từng điểm ở audit/rawmap. TeX tích hợp qua generator và source map;
 kiểm cấu trúc/tests không thay thế compile/render toàn bản thảo.
 

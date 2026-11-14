@@ -44,6 +44,13 @@ mô hình giảm đến207.421875MiB; đây không là peakRSS hay FPS. Giữ c�
 bất lợi, không dùng biến thể chưa đo để sửa kết quả full20. Draft so sánh
 riêng còn cần cache/collector/deviceQA/PREREGtag; chưa có tải Pi mới.
 
+Code cache/collector đã bổ sung và37hostcontrols cuối đạt; xem
+`PI3B_RENDERER_CACHE_COLLECTOR_QA_20261114.md`. Parent không import Torch,
+maskhash không nhân đôi outputbyte, parity thả output trước khi chạy biến thể
+kế tiếp. Lịch dự kiến360freshchild gồm cả clean/adv và hai baseline A/A;
+chưa có peakRSS/timing hay devicecgroup/restoreQA. Supervisor/analyzer/protocol
+cụ thể vẫn cần hoàn thiện trước đo, không coi hostcontrols là qualificationPi.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 

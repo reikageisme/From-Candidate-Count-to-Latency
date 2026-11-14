@@ -30,19 +30,28 @@ can exceed baseline. No unregistered chunk-size/performance search.
   one immutable CPU prototype/coefficient/box cache per image before timed
   execution. Bind caches, original inputs, package source and weight SHAs in
   a new lock. Record count parity and exact candidate/baseline mask hashes.
-- Require actual-device finite output parity on all20 cached attacked cases
+- Require actual-device finite output parity on all20 clean AND attacked cases
   before any latency experiment; failures stop, with raw outputs retained.
   Functional QA uses no clocked endpoint; it is not a performance PASS.
 - Memory endpoint: whole-process Linux `ru_maxrss` in fresh child processes
   which load only a single frozen renderer cache, import the same runtime and
   execute one locked renderer condition. No model loaded in that child. Read
-  high-water RSS at exit, including import/input/output/allocator/workspaces;
+  high-water RSS after rendering and the zero-copy output digest, including
+  imports, cache load/validation, same-renderer K1 warm-up if available,
+  input/output/allocator/workspaces;
   do NOT subtract startup RSS and label the difference renderer peak memory.
   A dominating startup high-water mark can hide differences and is a possible
   negative result. Exact masks must hash identically in every child.
-- Pair baseline/candidate fresh processes by image, fixed randomized order and
-  three repetitions, median perimage then candidate/baseline logratios. Primary
-  bootstrap20000 images, exact signflip2^20; record RNGs prospectively. Timing
+- Compare baselineA/baselineB/candidate16M in fresh processes on BOTH clean and
+  attacked cases, three repetitions, 20images (360 children maximum). Shuffle
+  the six arm/condition combinations with seed20261114+1000*image_index+rep.
+  Use perimage medians; pool the six baselineA+B samples for each denominator,
+  never divide across-image medians. Attacked candidate/baseline is primary;
+  clean is secondary to expose any regression. Both clean and attacked
+  baselineA/B controls must satisfy absmeanlog≤.02 and MDElog≤.05 on20images;
+  retain negative/partial results, never drop individual cases to pass.
+  Primary bootstrap20000 images, exact signflip2^20; analysis RNGs still to be
+  fixed before a scientific tag. Each child capped180s, campaign21600s. Timing
   and memory campaigns remain separate so sampling/profiling cannot distort
   a claimed latency endpoint. Static byte models are not empirical RSS.
 - Optional matched latency endpoint must be decided BEFORE registration:
@@ -65,6 +74,14 @@ can exceed baseline. No unregistered chunk-size/performance search.
    campaign after a gate failure; retain all outcomes and ask about any changed
    design rather than perform serial attempts until PASS.
 
-Current state: offline functional code/static model only. No deployment,
+Current state: offline code now includes cache.py/build_cache.py (functional
+material preparation only), memory_worker.py and memory_campaign.py. The
+collector remains torch-free; child processes alone load the runtime. Host
+tests cover source/registration binding, cache corruption/identity/schema,
+single-output parity lifetime and direct-child stop/reaping, including a
+journal error immediately after spawn. This is NOT actual Pi cgroup,
+SIGKILL-parent, restore or empirical RSS qualification. The new supervisor,
+full analyzer, cache/device QA and scientific registration still need work.
+No deployment,
 device load, new runtime masks/governor change or empirical endpoint recorded.
 No speed, measured RSS savings, accuracy equivalence or Q1 guarantee claimed.
