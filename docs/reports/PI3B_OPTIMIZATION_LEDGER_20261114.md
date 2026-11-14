@@ -93,6 +93,14 @@ Preflight thiếu USBcheck trước lease là lỗi cần sửa tương lai; kh�
 cổng V1 hoặc suy0mẫu thành kết quả thuật toán. Phương án cóUSB phải tách
 điều kiện/PREREG, giữ nguyên mọi âm tính và ngưỡng full.
 
+NMS counter API đã qua một lần QA chỉ đọc trên Linux/aarch64 dưới
+qatag2703f88: process/thread identity, affinity, fault/context-switch và CPU
+cgroup counters đọc được; rawSHAhai phía khớp, cấu hình không đổi. Xem
+`PI3B_NMS_COUNTER_METADATA_QA_20261115.md`. memory.events/pressure thiếu
+ở scopeSSH được giữUNAVAILABLE; chưa đo trong servicecgroup/Torchpool,
+chưa có sham/matchedpredecessor nên không kết luận cơ chế NMS. Phương án
+USBnhàn đã soạn riêng, chưa có scienceendpoint mới hoặc retryV1.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
