@@ -121,4 +121,6 @@ sponge-sim/results/pi3b_600mhz_20261114/protocol_status.json -text
 sponge-sim/results/pi3b_600mhz_20261114/final_verification.json -text
 docs/reports/HANDOFF_CODEX_PI3B_20261114.md -text
 docs/reports/PI3B_600MHZ_RESULTS_20261114.md -text
+sponge-sim/results/pi3b_swap_diagnosis_20261114/** -text
+sponge-sim/prereg/DRAFT_PI3B_SWAPGUARD_V2_20261114.md -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
