@@ -12,7 +12,7 @@ import sys
 import pytest
 
 PAPER = Path(__file__).parents[2]/'paper_en'
-SECTIONS = ('nested1500', 'laptop_cpu', 'laptop_defense', 'laptop_components', 'laptop_reference_trace', 'laptop_pcores')
+SECTIONS = ('nested1500', 'laptop_cpu', 'laptop_defense', 'laptop_components', 'laptop_reference_trace', 'laptop_pcores','pi3b_diagnostic','pi3b_swapguard_v2')
 
 
 def extension():
@@ -36,15 +36,29 @@ def test_saved_extension_regeneration_keeps_all_negative_controls(tmp_path, monk
     assert (PAPER/'segmentation_extension/extension.tex').read_bytes() == original
 
 
-def test_missing_failure_section_stops_before_writing_extension(tmp_path, monkeypatch):
+@pytest.mark.parametrize('missing',['laptop_components','pi3b_diagnostic','pi3b_swapguard_v2'])
+def test_missing_failure_section_stops_before_writing_extension(tmp_path, monkeypatch,missing):
     module = extension()
     for name in SECTIONS:
-        if name != 'laptop_components':
+        if name != missing:
             shutil.copyfile(module.OUT/f'{name}.tex', tmp_path/f'{name}.tex')
     monkeypatch.setattr(module, 'OUT', tmp_path)
     with pytest.raises(FileNotFoundError):module.main()
     assert not (tmp_path/'extension.tex').exists()
     assert not (tmp_path/'sources.json').exists()
+
+
+def test_pi_fragments_keep_rejected_status_and_complete_numeric_sources():
+    import hashlib
+    spec=importlib.util.spec_from_file_location('pi_builder',PAPER/'segmentation_extension/make_pi3b.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    texts,source=module.render()
+    for name,text in texts.items():
+        assert (module.OUT/(name+'.tex')).read_text(encoding='utf-8')==text
+    assert not source['old_attack_estimate_eligible'] and not source['new_attack_estimate_eligible']
+    for path,entry in source['sources'].items():
+        assert hashlib.sha256((module.ROOT/path).read_bytes()).hexdigest()==entry['sha256']
+    assert 'full run' in texts['pi3b_swapguard_v2'] and 'cancelled' in texts['pi3b_swapguard_v2']
 
 
 def test_numeric_registry_corruption_fails_even_when_table_text_matches(tmp_path):
