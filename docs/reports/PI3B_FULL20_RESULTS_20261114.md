@@ -128,6 +128,12 @@ nhiệm threadpool, hệ điều hành, IRQ hay tác vụ khác. Không bỏ ả
 lại lượt đo. Backend torchvision cố định vẫn không tự bảo đảm wrapper ổn định.
 NMS endpoint gồm lọc/chuẩn bị/sắp xếp và kernel, không phải bare-C++kernel.
 
+Chẩn đoán bổ sung toàn20ảnh/200NMSadv-B từ chính raw này được ghi riêng ở
+`PI3B_NMS_SAVED_DIAGNOSIS_20261114.md`: có sự trùng cửa sổ giữa counters
+pgmajfault toàn hệ thống, workload mask trước NMS và một số CPU/wall gaps.
+Đây là phân tích sau dữ liệu, chưa quy được nguyên nhân/process/lời gọi;
+không đổi cổng, không loại ảnh77 hay diễn giải lại các estimate đã đăng ký.
+
 Liều K trên5ảnh đầu có4/4/5/4/4 mức sẵn có; chỉ ảnh30 đủK300, không padding.
 Toàn bộ21median liều và fits nằm trong `summary.json:stages_PI4.{mask_dose_ms,mask_dose_linear_fit_descriptive}`,
 rawmap chỉ đúng từng dòng/lặp. Đây là mô tả trong phiên không đạt; R² cao

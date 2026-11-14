@@ -66,6 +66,15 @@ không là peak và không phải so sánh hiệu quả. All11Python giữsource
 chỉ plan/engineeringflag thay và cấu hình cũ được archive. Caches đã có đủ
 để khóa proposal cụ thể; không tự mở memorycampaign từ QA này.
 
+Chẩn đoán raw NMS đã bổ sung (không chạy mới): cả200adv/Bcalls giữ nguyên,
+11callsCPU<wall;10/71sau maskadv/B,0/80sau NMS,1/7lượtđầu sauwarmup.
+Globalpgmajfault tăng mạnh ở các khối73/74/77, nhưng không gán được cho
+process/call hoặc phân biệt paging/threadpool/scheduling. Xem
+`PI3B_NMS_SAVED_DIAGNOSIS_20261114.md`. Đây là lý do cần trace process-level
+và cân bằng workload trước NMS, không là bằng chứng đã giải thích xong cơ chế
+hoặc cớ loại ảnh/chấm lại cổng. RSSfreshprocess là trục bổ sung, không thay
+kiểm NMS dưới workload hỗn hợp và không tự suy thành speedup/DoS.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
