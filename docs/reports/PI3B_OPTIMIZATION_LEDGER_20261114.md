@@ -36,6 +36,14 @@ Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
 
 ## Việc tiếp theo — chọn 1 trong các cách sau
 
+Candidate renderer đã code và12functionaltests đạt trên laptop; xem
+`PI3B_RENDERER_PREALLOCATION_QA_20261114.md`. Phân tích tĩnh phát hiện
+preallocation giữ32Mchunk có thể TĂNG max tensor sống: K300640² baseline
+263.671875MiB so với candidate268.359375MiB. Chỉ khi dùng16Mchunk/directcopy
+mô hình giảm đến207.421875MiB; đây không là peakRSS hay FPS. Giữ cả trường hợp
+bất lợi, không dùng biến thể chưa đo để sửa kết quả full20. Draft so sánh
+riêng còn cần cache/collector/deviceQA/PREREGtag; chưa có tải Pi mới.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
