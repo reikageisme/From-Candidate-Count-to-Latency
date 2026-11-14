@@ -58,6 +58,14 @@ disconnect giữ nguyên/nguyênnhânchưa rõ; actualcache/model/RSS/timing v�
 chưa chạy. CacheflagFalse và scientificregistration chưa tồn tại; không dùng
 QA ngủ để nhận đã tối ưu RAM hoặc hoàn tất qualificationworkloadTorch.
 
+QAcache chức năng tiếp theo đã qua40/40case trên Pi và303guards,90original
+filesSHAhaiPhía, tagqa-pi3b-renderer-cache-20261114/b5304d2. Xem
+`PI3B_RENDERER_FUNCTIONAL_CACHE_RESULTS_20261114.md`. Input/mask/countparity
+hữu hạn được kiểm, nhưng chưa có empiricalRSS/latency mới; guardMemAvailable
+không là peak và không phải so sánh hiệu quả. All11Python giữsourceQA3409,
+chỉ plan/engineeringflag thay và cấu hình cũ được archive. Caches đã có đủ
+để khóa proposal cụ thể; không tự mở memorycampaign từ QA này.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
