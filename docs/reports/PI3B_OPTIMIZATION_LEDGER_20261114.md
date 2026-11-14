@@ -11,7 +11,7 @@
 |Giữ RAM đầu vào nhỏ|runner Pi đã nạp1cặp/ảnh từ trước, giữ nguyên; không nhận đây là tối ưu mới. Một cặp RGBFP32/640 có9.375MiB tensor,20cặp187.5MiB là phép tính kích thước, không RSS.|
 |Giữ bộ dựng mask đã có chunk|giữ đúng source opsSHA828de5d2… của baseline; không đổi precision/resolution/backend/cap để tăng hiệu ứng.|
 |Ghi log ngoài clock|cheapfastguard không subprocess trong timer; vcgencmd ở khối. Overhead ngoài clock vẫn có thể đổi cache/drift, được khai báo và kiểm reference/A/A.|
-|Noise control chi tiết|A/A toàn trình và A/A riêng NMS/mask đã code+test; stage chưa có dữ liệu full, không gọi là đạt chỉ từ tests.|
+|Noise control chi tiết|Full20 toàn trình4luồng720timings PASS; stage705timings đủ nhưng NMScontrol FAIL, MASKcontrol riêngPASS; jointstageFAIL. Không retry/loại ảnh. Xem PI3B_FULL20_RESULTS_20261114.md.|
 
 Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
 `results/pi3b_swapguard_v2*_20261114/`. Các source/estimator/tensors cũ nguyên.
@@ -26,7 +26,7 @@ Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
   runtime14%. Protocol v2 đã đóng, full không chạy. Người dùng đã duyệt thiết
   kế full20 riêng giữ ngưỡng; không đo lại smoke hoặc chọn n nhỏ vừa đủ PASS.
 - Nguồn thiếu áp ghi nhận, powersave600MHz, thẻ8GB và RAM1GB là giới hạn thật.
-  Chưa có peakRSS/timing full20 đạt; không bảo đảm mọi ảnh/K sẽ vừa RAM.
+  Đã có timing toàn trình full20 đạt, chưa có peakRSS; không bảo đảm mọi ảnh/K sẽ vừa RAM.
 - NMS stage là wrapper Ultralytics khóa backend torchvision, gồm lọc/sắp
   xếp/chuẩn bị và kernel; không tự gọi thời gian đó là bare-C++kernel time.
 - Bản thảo đã có hai mục Pi bị loại. Source số/negative-section checks đạt;
@@ -36,8 +36,8 @@ Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
 
 ## Việc tiếp theo — chọn 1 trong các cách sau
 
-A. Đang thực hiện theo yêu cầu: baseline full20 mới, finite/no-retry, sau đó
-audit/plots/tách NMS-MASK/Kdose/AA-MDE/parity → gõ: "Tiếp tục đúng protocol".
+A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
+giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
 B. Sau baseline, đánh giá tối ưu renderer thành một nhánh riêng có output
 parity và đăng ký trước timing → gõ: "So sánh renderer tối ưu sau baseline".

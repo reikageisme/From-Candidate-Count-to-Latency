@@ -1,4 +1,4 @@
-"""Generate the two rejected Pi sections from saved evidence, never smoke efficacy.
+"""Generate Pi sections from saved evidence, never smoke efficacy.
 
 No model/measurement, no change to raw. Full20 and the later two-image pilot
 remain separate; all their failed quality decisions are mandatory assertions.
@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=Path(__file__).resolve().parent
 OLD='sponge-sim/results/pi3b_600mhz_20261114/'
 NEW='sponge-sim/results/pi3b_swapguard_v2_20261114/'
+FULL='sponge-sim/results/pi3b_full20_20261114/'
 
 
 def load(name):
@@ -94,7 +95,74 @@ denial, physical-patch efficacy or performance at a different clock/device.
                  old_pin_lines=oldmap['pin_lines'],new_pin_lines=audit['pin_rows'],
                  old_attack_estimate_eligible=False,new_attack_estimate_eligible=False,
                  format=dict(aa_ratios='.4f',mde_log='.4f'))
-    return {'pi3b_diagnostic':first,'pi3b_swapguard_v2':second},sources
+    full=load(FULL+'runs/full_01/summary.json')
+    checked=load(FULL+'independent_audit.json')
+    transfer=load(FULL+'transfer_verification.json')
+    p=full['pipeline_PI4'];stage=full['stages_PI4']
+    assert p['quality_pass'] and p['campaign_restore_ok'] and p['audit']['structure_ok']
+    assert not stage['quality_pass'] and not stage['stage_controls']['nms']['mde_ok']
+    assert stage['stage_controls']['mask']['mde_ok'] and full['pipeline_PI1']['missing']
+    assert checked['status']=='INDEPENDENT_RAW_SCHEDULE_ARITHMETIC_VERIFIED'
+    assert transfer['n_files']==21 and not transfer['full02_exists']
+    h1=p['h1_adv_over_clean'];h2=p['h2_advcap_over_adv']
+    third=header+r'''\subsection{Post-pilot full cohort: accepted total time, rejected component precision}
+\label{app:seg-pi3b-full20}
+'''+f'''After inspecting the rejected pilot, an approved, separately preregistered
+protocol runs the originally planned {p['n_images']}-image cohort once, without another
+pilot or any relaxation of the full-cohort gates. It reuses the same frozen
+perturbations and images; it is neither an independent cohort nor a replication
+chosen before all Pi observations. Four-thread execution is pinned to the four
+Cortex-A53 CPUs, with FP32 inference and native full-resolution masks. The
+declared supply condition and powersave governor are retained; sampled clocks
+are 600~MHz, with both current-plus-historical and historical-only undervoltage
+flags. No conversion to performance at a different clock is made.
+
+The primary pipeline completes {p['audit']['n_timings']} trials. Both load checks pass,
+none of {p['gates']['n_reference']} reference points is flagged, and all logged condition guards
+pass with swap disabled. Its geometric A/A ratio is
+{p['aa_cleanA_over_cleanB']['geomean_ratio']:.4f} and the image-based 80\\%-power log-MDE is
+{p['mde_log_80pct']:.5f}, below 0.05. Independent configuration restoration also
+passes. The primary total-time ratios therefore qualify under this protocol:
+attacked/clean is {h1['geomean_ratio']:.3f} [95\\% CI
+{h1['ratio_ci95'][0]:.3f}, {h1['ratio_ci95'][1]:.3f}], and candidate-cap/attacked is
+{h2['geomean_ratio']:.3f} [{h2['ratio_ci95'][0]:.3f}, {h2['ratio_ci95'][1]:.3f}].
+Both two-sided exact sign-flip tests have raw $p={h1['p_sign_flip']:.8f}$ and
+Holm-adjusted $p={p['holm_h1_h2'][0]:.8f}$ in the two-hypothesis primary family.
+Intervals resample images 20,000 times; they do not cover perturbation-seed,
+board or supply variation. The median per-image forward share is
+{100*p['forward_share']['clean']:.1f}\\% for clean inputs and
+{100*p['forward_share']['adv']:.1f}\\% for perturbed inputs; separate timing medians
+are not subtracted to reconstruct components.
+
+The following component session completes {stage['audit']['n_timings']} trials on all
+{stage['n_images']} images, including the available mask-count doses on the first five.
+However, its attacked-workload NMS A/A geometric ratio is
+{stage['stage_controls']['nms']['geomean_ratio']:.4f}, with log-MDE
+{stage['stage_controls']['nms']['mde_log_80pct']:.4f}: both NMS precision gates fail.
+The corresponding mask control is {stage['stage_controls']['mask']['geomean_ratio']:.4f}, with log-MDE
+{stage['stage_controls']['mask']['mde_log_80pct']:.4f}, passing its own gates. The registered
+joint component gate nevertheless fails: all component and dose estimates
+remain diagnostic, and the not-yet-started single-thread session is cancelled.
+No image is dropped and no session is retried. Fixed torchvision dispatch does
+not by itself ensure stable wrapper timing; this endpoint includes filtering,
+preparation and the fixed kernel, rather than only the bare kernel.
+
+All {p['n_images']} pairs match the laptop candidate and retained-mask counts, but
+{p['parity_vs_laptop']['prediction_bytes_equal']} of {2*p['n_images']} clean/perturbed prediction tensors match byte for byte.
+The PyTorch/torchvision versions differ. This accepted total-time replay does
+not override either earlier rejected protocol, establish a service deadline
+failure or denial of service, or validate a physical patch or another device.
+'''
+    fullpaths=[FULL+n for n in ('runs/full_01/summary.json','runs/full_01/pipeline_PI4/raw.jsonl',
+        'runs/full_01/stages_PI4/raw.jsonl','runs/full_01/pipeline_PI4/gates.json','runs/full_01/stages_PI4/gates.json',
+        'runs/full_01/restore.json','runs/full_01/campaign_terminal.json','independent_audit.json','raw_source_map.json','transfer_verification.json')]
+    sources['sources'].update({path:dict(sha256=rawsha(path)) for path in fullpaths})
+    sources.update(status='SEPARATE_PI_PROTOCOLS_PRIMARY_FULL20_ACCEPTED_COMPONENTS_REJECTED',
+                   full_attack_estimate_eligible=True,full_component_estimate_eligible=False,
+                   full_selectors='pipeline_PI4.{audit,gates,h1_adv_over_clean,h2_advcap_over_adv,holm_h1_h2,aa_cleanA_over_cleanB,mde_log_80pct,forward_share,parity_vs_laptop}; stages_PI4.{audit,stage_controls,quality_pass}; pipeline_PI1.missing',
+                   full_raw_map=FULL+'raw_source_map.json',
+                   full_format=dict(primary_ratios='.3f',aa='.4f',mde_primary='.5f',mde_stage='.4f',p='.8f',forward_percent='.1f'))
+    return {'pi3b_diagnostic':first,'pi3b_swapguard_v2':second,'pi3b_full20':third},sources
 
 
 def main():
