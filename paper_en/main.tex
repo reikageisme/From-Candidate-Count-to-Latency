@@ -20,7 +20,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 
 % Float placement: keep tables/figures near their text instead of flushing to the end.
-\usepackage[section]{placeins}   % \FloatBarrier at each section boundary
+\usepackage{flafter}   % a float never appears before its reference
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
@@ -39,10 +39,10 @@
 \let\WriteBookmarks\relax
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
-\shorttitle{From candidate counts to milliseconds}
+\shorttitle{Do NMS resource-exhaustion attacks slow detectors?}
 \shortauthors{Pham, Mai and Dinh}
-\title[mode=title]{From Candidate Counts to Milliseconds: A Noise-Floor-Calibrated Budget Model for NMS Resource-Exhaustion Attacks on Object Detectors}
-\hypersetup{pdftitle={From Candidate Counts to Milliseconds: A Noise-Floor-Calibrated Budget Model for NMS Resource-Exhaustion Attacks on Object Detectors}}
+\title[mode=title]{Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector? A Pinned-Core CPU Measurement Study}
+\hypersetup{pdftitle={Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector? A Pinned-Core CPU Measurement Study}}
 \author[1]{Pham Tuan Anh}
 \ead{anh25807700004@hutech.edu.vn}
 \author[1]{Mai Quoc Bao}
