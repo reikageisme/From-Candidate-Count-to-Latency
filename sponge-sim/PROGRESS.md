@@ -1399,3 +1399,8 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Người dùng chọn giữ SSD, đăng ký điều kiện riêng. Mới: `studies/pi3b_pi1_ssd_600mhz_20261115/{run.py,analyze.py,campaign_pi1.sh,build_lock.py,lock.json}`, `tests/test_pi3b_pi1_ssd.py` (3 PASS), `prereg/PREREG_PI3B_PI1_SSD_20261115.md`.
 - run.py sao từ pi3b_600mhz/run.py (SHA 9cc349be), đổi DUY NHẤT: USB từ "từ chối" → ghi nhận thiết bị + đếm I/O /sys/block/<dev>/stat mỗi khối, yêu cầu ổ không mount. analyze thêm cổng ssd_idle (sectors_written không đổi). lock allow_usb_storage=true, PI1 cpus=[3], repeats pipeline_PI1=4. campaign_pi1.sh mask dev-zram0.swap (vá lỗi full01) + chỉ chạy pipeline_PI1.
 - Điều kiện RIÊNG, KHÔNG gộp với PI4 (no-USB). SSD sda ADATA SP900 chưa mount, 0 ghi. Tiếp: commit+tag prereg-pi3b-pi1-ssd-20261115 → copy vật liệu sang Pi (~/sponge-sim/pi3b_pi1_ssd) → smoke → full (~2h) → analyze. Trong lúc đo KHÔNG chạy việc khác trên Pi.
+
+### 15/11 — PI3B-PI1-SSD ĐẠT: 1 luồng 1.97×, SSD nằm im xác nhận
+- Full 20 ảnh chạy xong (~2.5h), quality_pass=True. ssd_idle=True (sda/sdb sectors_written=[0] suốt), swap_off suốt, clock 600MHz khóa, 0 cờ trôi, AA log -0.00043, MDE 1.002.
+- H1 adv/clean=1.967274 (20/20 cùng dấu, CI[1.902,2.030], p=1.9e-6) — tự tính lại khớp. H2 cap/adv=0.698813 (CI[0.682,0.718]). Trung vị sạch 10.06s/nhiễu 20.30s/chặn 13.77s/forward 9.92s; forward 98.7% ảnh sạch. 1 luồng > 4 luồng (1.97 vs 1.80) vì mask hưởng lợi đa luồng.
+- Điều kiện RIÊNG (có SSD), KHÔNG gộp PI4. Raw `results/pi3b_pi1_ssd_20261115/runs/full_01/`, báo cáo `docs/reports/PI3B_PI1_SSD_RESULTS_20261115.md`. Tiếp: ghép 1 dòng vào phần Pi của paper (điều kiện riêng), rebuild zip Overleaf.
