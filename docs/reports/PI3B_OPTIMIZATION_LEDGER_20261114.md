@@ -13,6 +13,7 @@
 |Ghi log ngoài clock|cheapfastguard không subprocess trong timer; vcgencmd ở khối. Overhead ngoài clock vẫn có thể đổi cache/drift, được khai báo và kiểm reference/A/A.|
 |Noise control chi tiết|Full20 toàn trình4luồng720timings PASS; stage705timings đủ nhưng NMScontrol FAIL, MASKcontrol riêngPASS; jointstageFAIL. Không retry/loại ảnh. Xem PI3B_FULL20_RESULTS_20261114.md.|
 |RSS thực trên Pi, chốt15/11|USB-present full20/360freshprocesses PASS. Preallocated/directcopy16M so với native32M: attacked whole-process RSS ratio0.8755043265545107, CI[0.867515845345165,0.8838846368082481]; AA/MDEcảclean+advPASS. Exactoutputdigests khớp40cache. Xem PI3B_RENDERER_MEMORY_USB_FULL20_20261115.md và independent_full_audit.json. Không là renderer-only/model-residentRSS hoặc speedup.|
+|NMS whole-pool/cgroup API,15/11|31hosttests vàONEserviceQA tag03999b2 PASS. Nativepool1→10TID dùTorchintraop4, allaffinity0–3; baancestor nodes giữnguyên. MemorycgfilesUNAVAILABLE, leafcpu.maxvắng; không gán0 hay suyparallelutilization/causalNMS. Raw+reportPI3B_NMS_SERVICE_POOL_QA_20261115.md. Cần stagepoolmapping/sham/matchedpredecessor trước scientifictrace.|
 
 Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
 `results/pi3b_swapguard_v2*_20261114/`. Các source/estimator/tensors cũ nguyên.
