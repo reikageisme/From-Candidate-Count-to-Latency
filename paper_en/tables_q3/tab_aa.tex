@@ -3,6 +3,7 @@
 \centering\small
 \caption{A/A calibration on the pinned laptop profile (logical CPU 2; 0.91 effective cores under load at 320 px): MDE (\%) and median time of each stage, 100 images $\times$ 20 repetitions. The A/A end-to-end time starts from the loaded image and includes pre-processing (resizing); the patch and injection measurements start from prepared tensors and therefore have a smaller $t_{\mathrm{total}}$. 640 px: the repeated A/A. Flagged blocks remain in the analysis.}
 \label{tab:aa}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{320 px} & \multicolumn{2}{c}{640 px} \\
@@ -19,4 +20,5 @@ End-to-end, first 640-px A/A (noisy) & & & 1.88 & 199 \\
 Flagged reference points / total & 2/11 & & 3/11 & \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}

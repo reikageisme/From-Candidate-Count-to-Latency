@@ -3,6 +3,7 @@
 \centering\small
 \caption{Median NMS latency at $\Ntau=10^2$ and $10^4$ (10\,000-anchor head, 80 classes, no cap) and their ratio, for all four implementations $\times$ three geometries. 95\% confidence interval: bootstrap over repetitions (30 per cell). Last column: lower bound above $1+\mathrm{MDE}$, with the MDE taken as the larger of the two A/A MDEs of the NMS stage (1.09\%).}
 \label{tab:dose}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
 Implementation & Geometry & $t_{\mathrm{NMS}}(10^2)$ (ms) & $t_{\mathrm{NMS}}(10^4)$ (ms) & Ratio & 95\% CI & Above MDE \\
@@ -21,4 +22,5 @@ Ultralytics native & mixed & 0.397 & 110 & 277 & 269--287 & yes \\
 Ultralytics native & dense cluster & 0.352 & 26.7 & 75.8 & 74.2--79.1 & yes \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}

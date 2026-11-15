@@ -3,6 +3,7 @@
 \centering\small
 \caption{Median NMS latency (ms) at $\Ntau=10^4$ (10\,000-anchor head, 80 classes) without a cap and with a top-300 cap, and the reduction factor (uncapped divided by capped; 95\% CI, bootstrap over repetitions).}
 \label{tab:cap}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llccc@{}}
 \toprule
 Geometry & Implementation & No cap & Cap 300 & Reduction \\
@@ -21,4 +22,5 @@ Dense cluster & pure PyTorch & 3.31 & 0.904 & 3.66 (2.59--3.83) \\
  & Ultralytics native & 26.7 & 0.527 & 50.7 (39.2--52.5) \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}

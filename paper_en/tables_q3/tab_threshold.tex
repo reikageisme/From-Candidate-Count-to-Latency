@@ -3,6 +3,7 @@
 \centering\small
 \caption{\textbf{Post hoc.} Threshold $\Delta t^{*}$ for the end-to-end ratio to exceed the MDE, and the prediction for the gradient baseline (B4, 320 px, 100 images $\times$ 5 seeds). $t_{\mathrm{total}}$ is the clean end-to-end time of the patch session itself (prepared tensors, no insertion step); the MDE comes from the separate A/A because this session has no two clean arms. $\Delta t_{\mathrm{NMS}}$ is a micro-benchmark measurement; $R_{\mathrm{pred}}$ is a prediction, not a measurement.}
 \label{tab:threshold}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
  & torchvision \texttt{nms} & pure PyTorch \\
@@ -19,4 +20,5 @@ Above $\Delta t^{*}$ (320 px) & no & yes \\
 $R_{\mathrm{pred}} = 1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$, predicted & 1.0003 (1.0003--1.0004) & 1.0199 (1.0174--1.0224) \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}

@@ -3,6 +3,7 @@
 \centering\small
 \caption{Adaptive variants of two whole-image attacks, after Overload and Phantom Sponges (YOLOv5s, 640 px, additive whole-image perturbation, white box; 50 images $\times$ 5 seeds), measured on one pinned CPU core, float32. Median $\Ntau$ clean $\to$ perturbed and mean $\Ntau$ ratio ($\tau=0.25$); end-to-end ratio (95\% CI, two-level bootstrap); in-session end-to-end MDE (two clean arms); ``above MDE'' when the lower CI bound is $>1+\mathrm{MDE}$. All quantities come from this YOLOv5s session; nothing is compared with the YOLOv8n threshold $N^{*}$. $^{\dagger}$\textbf{Post hoc}, descriptive: the YOLOv5s-specific threshold $\Delta t^{*}=\mathrm{MDE}\times t_{\mathrm{total}}$ (median clean end-to-end time of the same session) and the median increase of the NMS stage. The Amdahl model for these cells is in Table~\ref{tab:amdahl}.}
 \label{tab:attacks}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcclccccc@{}}
 \toprule
 Variant & $\Ntau$ clean $\to$ attack & $\Ntau$ ratio (95\% CI) & Implementation & End-to-end ratio (95\% CI) & MDE (\%) & Above MDE & $\Delta t^{*}$ (ms)$^{\dagger}$ & $\Delta t_{\mathrm{NMS}}$ (ms)$^{\dagger}$ \\
@@ -15,4 +16,5 @@ Phantom Sponges & 45.0 $\to$ 4811.5 & 340 (104--678) & torchvision \texttt{nms} 
  & &  & Ultralytics native & 1.033 (1.020--1.046) & 2.44 & no & 7.7 & 7.4 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}

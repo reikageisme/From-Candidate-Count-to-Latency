@@ -48,6 +48,9 @@ REG = {}
 
 def write(t, body):
     REG[t.name] = [dict(text=s, source=src) for s, src in t.cells]
+    # Shrink any table wider than the text block to fit; narrower tables are untouched.
+    body = body.replace('\\begin{tabular}', '\\begin{adjustbox}{max width=\\textwidth}\n\\begin{tabular}', 1)
+    body = body.replace('\\end{tabular}', '\\end{tabular}\n\\end{adjustbox}', 1)
     return t.name, body
 
 

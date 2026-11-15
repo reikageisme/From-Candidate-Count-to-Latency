@@ -3,6 +3,7 @@
 \centering\small
 \caption{Amdahl-type model $R_{\mathrm{pred}} = 1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ against the measured end-to-end ratio $R_{\mathrm{meas}}$. Error is $|\ln(R_{\mathrm{meas}}/R_{\mathrm{pred}})|$. \textbf{Part A is post hoc}: the model was written after the full-pipeline injection had been seen; over all 156 cells (four implementations, three geometries, two caps, two resolutions) the median error is 0.012, the 90th percentile 0.040, and the predicted $N^{*}$ equals the measured $N^{*}$ in 35/48 cells. The measured $N^{*}$ in part A is a \textbf{sensitivity analysis} (non-preregistered aggregation): it uses the mean log ratio against the median of the three $\Ntau=0$ cells (the same computation as the prediction), so it differs from Table~\ref{tab:nstar} (mean ratio) in 3/48 cells, e.g.\ Ultralytics, disjoint, 320 px: 300 vs.\ 100. Part B is computed for YOLOv5s alone: $t_{\mathrm{total}}$ is the clean end-to-end time of the YOLOv5s session itself, and the NMS curve is the synthetic injection curve (it depends only on the candidate set, not on the model); specification and rule (upper bound of the 95\% CI of the median error $<0.05$) were preregistered before measurement; 3/6 cells pass, and the three failing cells are reported in full.}
 \label{tab:amdahl}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
  & $R_{\mathrm{pred}}$ & $R_{\mathrm{meas}}$ & Error (95\% CI) & $N^{*}$ predicted / measured & Rule \\
@@ -27,4 +28,5 @@ Phantom Sponges, torchvision batched & 1.023 & 1.031 & 0.024 (0.019--0.030) & --
 Phantom Sponges, Ultralytics native & 1.065 & 1.033 & 0.044 (0.033--0.054) & -- & \textbf{fail} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table*}
