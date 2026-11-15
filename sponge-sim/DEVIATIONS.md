@@ -416,3 +416,8 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 ### 15/11 — Integrated predecessor supervisor preparation (before native QA)
 - New controller/source namespace with original USB Lease/System/guard AST preserved; fixed local affinity/environment/offline config and independent restore, no global power/package/USB/SSH changes. Base flags functional/scientific/empirical False. Prospective five sleeping cases only; no model/performance endpoint.
 - Host64PASS, score backing storage zeros avoids undefined padding in future serialized strided views; no logical tensor/layout/endpoint change and no native material/timing data yet. This new controller lock supersedes historical prepared-core metadata while old locks/records remain unchanged. Five-case durations match unchanged qualified driver; draft timeout corrected to90s/cap45 BEFORE tag/device, not after outcomes.
+
+
+### 15/11 — Supervisor deployment connectivity stop, not a native QA outcome
+- Tagged925c544beforeONEdeploymentattempt, SSHconnecttimedoutbeforechannel/remoteexecution. Nativecasecount0/receiptabsent; cannotclaimPi state/readback orsupervisorPASS/FAIL. LocalTailscale savedNoState/nopeers, causeunconfirmed; no reset/package/networkchange/SSHshutdown. Askeduserreconnect; no experimentretry.
+- Added5posttaghostfaultinjectioncases (69totalPASS), no source/configchanges, no liveprocess/performancebenchmark. Original1814RSSfullSHA and23package/tag/archive/BIBverified. Initialpostdataofflineintegrityscriptmissing/original path gaveFileNotFoundError; correctionkeptseparatereceipt andreadonlyscript, rawunchanged. FunctionalplanremainsDRAFT/noactivation/notag, nativeandsci gatesnotwaived.
