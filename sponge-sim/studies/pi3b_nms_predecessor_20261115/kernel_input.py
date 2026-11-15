@@ -34,7 +34,9 @@ def copy_layout(t):
         raise ValueError('unsupported kernel layout')
     extent=offset+1+sum((d-1)*s for d,s in zip(shape,stride))
     if extent>MAX_NMS*116+116:raise ValueError('kernel storage extent exceeds bound')
-    storage=torch.empty(extent,dtype=t.dtype,device='cpu')
+    # Views are exported by torch.save with their backing storage. Initialize
+    # unused padding so artifacts do not contain indeterminate heap bytes.
+    storage=torch.zeros(extent,dtype=t.dtype,device='cpu')
     result=storage.as_strided(shape,stride,offset)
     result.copy_(t)
     if signature(result)!=signature(t):raise ValueError('kernel layout changed')
