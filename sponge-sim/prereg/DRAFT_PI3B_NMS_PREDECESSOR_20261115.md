@@ -119,3 +119,22 @@ no serial protocol search for PASS, clock/device conversion or DoS claim.
 Final PREREG requires the outstanding runner/material/sentry/reference/QA
 details and source/test hashes before scientific tag or timing. This draft
 neither launches a smoke nor waives any old gate.
+
+## Implementation checkpoint15November, not qualification of the full runner
+
+Core helpers now exist in studies/pi3b_nms_predecessor_20261115 with51host
+functional/fake-clock tests; source package is PREPARED_CORE_NOT_RUNNABLE,
+scientific/function-device flagsFalse in engineering_lock_v2.json. Explicit
+resource setup, immediate pair/lifetime, factorial schedule, true kernel input
+capture with stride/offset and cache-content/count parity are implemented.
+Host functional source matches installed Pi nms.py but Torch/torchvision
+compiled versions differ. No native40-case or real timing evidence yet.
+
+Fresh model prototype/coefficients/boxes may replace the loaded cache tensor
+objects ONLY after exact value parity; preserve original cache files. Finalize
+the resident clean+adv buffer contract and release the validation duplicate
+before trials, rather than silently changing model-memory context after
+observations. Warmup/reference/sentry/model worker/guard/supervisor/restore,
+material export/auditor and full analyzer remain prerequisites, not optional
+work to omit because core unit tests pass. Initial distribution-metadata lock
+and two host-test failures remain archived; module versions bind future runtime.
