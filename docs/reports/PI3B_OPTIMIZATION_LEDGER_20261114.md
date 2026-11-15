@@ -117,6 +117,14 @@ giữ nguyên. Cảnh báo transientunitfile17:58:31UTCdisconnect giữ lại/un
 KhôngRSS/timing/modelendpoint; bước tiếp là đăng ký khoa học trước một
 technicalsmoke, review sau kết quả cụ thể, không tự mởfull hay V1retry.
 
+USBpresent smoke70c398a đã36/36RSS/2ảnh/194rawSHAs/physical-mask-USB-restore
+PASS; độc lập replay median/AA/units khớp. Xem
+`PI3B_RENDERER_MEMORY_USB_SMOKE_20261115.md`. Chỉ mô tả2ảnh, không efficacyCI;
+fullqualityflag vẫnFalse theo thiết kế. Sau budgetreview người dùng đã DUYỆT
+full20/360 (~2h21 ngoại suy, cap6h, SSDnhàn, mọi gate nguyên). Phê duyệt
+đã lưu; không hỏi lại. Full dùng đúng tag/runtime, không phải V1retry; mọi
+kết quả âm và NMSFAIL vẫn giữ. Theo dõi full ởPROGRESS/riêngoriginals.
+
 A. Baseline full20 đã đóng: mainPASS, stageFAIL, PI1hủy; audit/plots/source map
 giữ đủ âm tính → gõ: "Check báo cáo Pi full20".
 
