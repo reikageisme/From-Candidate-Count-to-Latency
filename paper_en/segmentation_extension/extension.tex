@@ -54,11 +54,8 @@ A separately registered count-only replay on the 20 frozen attacked inputs confi
 \input{segmentation_extension/nested1500}
 \input{segmentation_extension/laptop_cpu}
 \input{segmentation_extension/laptop_defense}
-\input{segmentation_extension/laptop_components}
-\input{segmentation_extension/laptop_reference_trace}
-\input{segmentation_extension/laptop_pcores}
-\input{segmentation_extension/pi3b_diagnostic}
-\input{segmentation_extension/pi3b_swapguard_v2}
 \input{segmentation_extension/pi3b_full20}
 \input{segmentation_extension/pi3b_pi1_ssd}
 \input{segmentation_extension/pi3b_memory}
+\subsection{Negative results and rejected controls}
+For transparency, the following controls were run but did \emph{not} meet their preregistered quality gates; they are retained only as diagnostic evidence in the repository and are not used as estimates. (i) Prepared-input component controls on the laptop (NMS and mask rendering timed separately) failed the reference-drift gate (20 of 22 blocks flagged for NMS; the mask smoke flagged). (ii) A forward-only diagnostic (no NMS or mask) still showed reference drift above 3\%, so the drift is not due to NMS or mask alone. (iii) A two-P-core pinning smoke was rejected for two of four flagged references. (iv) The first physical-Pi replay completed 720 trials but swap reactivated mid-session, violating the swap-off condition. (v) A later swap-guarded Pi pilot failed its precision gate (log-MDE 0.1335 on two images). Every failure remains rejected; none was retried to obtain a cleaner number, and none invalidates the quality-accepted sessions above.
