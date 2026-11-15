@@ -1394,3 +1394,8 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - check_manuscript.py: 31/31 citation khớp, môi trường/ngoặc cân bằng, 0 chỗ trống số, 0 nhãn trùng, ~20.1k từ. check_numbers_en.py: 12 bảng + 815 số khớp registry. Không thiếu \input hay figure nào.
 - Máy KHÔNG có LaTeX (rule 7: không cài). Đóng gói Overleaf-ready (main.tex + cls/sty/bst/bib + tables_q3 + segmentation_extension tex/pdf + figures pdf + COMPILE.txt), 0,47MB/45 file, gửi người dùng qua chat. Compile: Overleaf XeLaTeX hoặc MiKTeX `xelatex→bibtex→xelatex×2`.
 - Chỗ dữ liệu 600MHz còn thiếu DUY NHẤT: phiên PI1 1 luồng (đã hủy ở full20). Muốn bù phải: rút SSD (điều kiện đăng ký cấm USB ngoài) + PREREG/tag mới + máy rảnh. Bài hiện báo trung thực là "chưa có số 1 luồng"; đây là bổ sung, không phải lỗi chặn compile.
+
+### 15/11 — PI3B-PI1-SSD: đăng ký đo 1 luồng với SSD cấp nguồn riêng nằm im (điều kiện RIÊNG)
+- Người dùng chọn giữ SSD, đăng ký điều kiện riêng. Mới: `studies/pi3b_pi1_ssd_600mhz_20261115/{run.py,analyze.py,campaign_pi1.sh,build_lock.py,lock.json}`, `tests/test_pi3b_pi1_ssd.py` (3 PASS), `prereg/PREREG_PI3B_PI1_SSD_20261115.md`.
+- run.py sao từ pi3b_600mhz/run.py (SHA 9cc349be), đổi DUY NHẤT: USB từ "từ chối" → ghi nhận thiết bị + đếm I/O /sys/block/<dev>/stat mỗi khối, yêu cầu ổ không mount. analyze thêm cổng ssd_idle (sectors_written không đổi). lock allow_usb_storage=true, PI1 cpus=[3], repeats pipeline_PI1=4. campaign_pi1.sh mask dev-zram0.swap (vá lỗi full01) + chỉ chạy pipeline_PI1.
+- Điều kiện RIÊNG, KHÔNG gộp với PI4 (no-USB). SSD sda ADATA SP900 chưa mount, 0 ghi. Tiếp: commit+tag prereg-pi3b-pi1-ssd-20261115 → copy vật liệu sang Pi (~/sponge-sim/pi3b_pi1_ssd) → smoke → full (~2h) → analyze. Trong lúc đo KHÔNG chạy việc khác trên Pi.
