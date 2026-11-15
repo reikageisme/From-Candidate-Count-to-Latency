@@ -237,4 +237,7 @@ sponge-sim/results/pi3b_trial_runtime_host_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_trial_runtime.py -text
 docs/reports/PI3B_NMS_TRIAL_RUNTIME_PREP_20261115.md -text
 docs/reports/PI3B_READY_OBSERVER_DEVICE_20261115.md -text
+sponge-sim/results/pi3b_predecessor_material_qa_20261115/** -text
+sponge-sim/tests/test_pi3b_material_phase.py -text
+sponge-sim/prereg/QA_PI3B_NMS_PREDECESSOR_MATERIAL_20261115.md -text
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text
