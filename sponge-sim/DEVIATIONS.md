@@ -421,3 +421,9 @@ PREREG_E6 (tag prereg-e6-20261101) chỉ có nhánh `clean` ở 320 px; C2 và C
 ### 15/11 — Supervisor deployment connectivity stop, not a native QA outcome
 - Tagged925c544beforeONEdeploymentattempt, SSHconnecttimedoutbeforechannel/remoteexecution. Nativecasecount0/receiptabsent; cannotclaimPi state/readback orsupervisorPASS/FAIL. LocalTailscale savedNoState/nopeers, causeunconfirmed; no reset/package/networkchange/SSHshutdown. Askeduserreconnect; no experimentretry.
 - Added5posttaghostfaultinjectioncases (69totalPASS), no source/configchanges, no liveprocess/performancebenchmark. Original1814RSSfullSHA and23package/tag/archive/BIBverified. Initialpostdataofflineintegrityscriptmissing/original path gaveFileNotFoundError; correctionkeptseparatereceipt andreadonlyscript, rawunchanged. FunctionalplanremainsDRAFT/noactivation/notag, nativeandsci gatesnotwaived.
+
+
+### 15/11 — Prospective offline numerical analysis while route unavailable
+- SameSSHconnectblock revalidated once withreadonlyprintf, no nativecase/job/model or devicechange. SnapshotNoState/nopeers/starting remainsunconfirmednetworkcause, notsupervisorFAIL/PASS. No newscientificregistration/activation.
+- Separate numerical analyzer prepared fromalready-proposed factorial/AA12/cal6/pooled10/seed/gates BEFOREnewtimingdata; onlysyntheticfixtures consumed, no oldNMSoutcomefitting/selection. Partial/corruptnoinference; completequalityfailednumericaldiagnosticretained; always source/physical/restore/registrationqualityunassessed. Newfilesdonotchangefrozen925c544runtime/oldraw.
+- 30initial+31finalanalysis tests inclindependentfull20binomialcheck; combined100PASS with69prior. Bootstrap/MDE/signflip/mapping and18allrequiredcontextschecked; zeroSDdznull/shamzero/CPUwall>1 retained. SyntheticPASSnotdevicequalification/efficacy; no prototype numberinsertedpaper. SourceSHA/AST provenance andlock captured,23runtimetagfiles+BIBunchanged.
