@@ -12,6 +12,7 @@
 |Giữ bộ dựng mask đã có chunk|giữ đúng source opsSHA828de5d2… của baseline; không đổi precision/resolution/backend/cap để tăng hiệu ứng.|
 |Ghi log ngoài clock|cheapfastguard không subprocess trong timer; vcgencmd ở khối. Overhead ngoài clock vẫn có thể đổi cache/drift, được khai báo và kiểm reference/A/A.|
 |Noise control chi tiết|Full20 toàn trình4luồng720timings PASS; stage705timings đủ nhưng NMScontrol FAIL, MASKcontrol riêngPASS; jointstageFAIL. Không retry/loại ảnh. Xem PI3B_FULL20_RESULTS_20261114.md.|
+|RSS thực trên Pi, chốt15/11|USB-present full20/360freshprocesses PASS. Preallocated/directcopy16M so với native32M: attacked whole-process RSS ratio0.8755043265545107, CI[0.867515845345165,0.8838846368082481]; AA/MDEcảclean+advPASS. Exactoutputdigests khớp40cache. Xem PI3B_RENDERER_MEMORY_USB_FULL20_20261115.md và independent_full_audit.json. Không là renderer-only/model-residentRSS hoặc speedup.|
 
 Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
 `results/pi3b_swapguard_v2*_20261114/`. Các source/estimator/tensors cũ nguyên.
@@ -26,7 +27,7 @@ Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
   runtime14%. Protocol v2 đã đóng, full không chạy. Người dùng đã duyệt thiết
   kế full20 riêng giữ ngưỡng; không đo lại smoke hoặc chọn n nhỏ vừa đủ PASS.
 - Nguồn thiếu áp ghi nhận, powersave600MHz, thẻ8GB và RAM1GB là giới hạn thật.
-  Đã có timing toàn trình full20 đạt, chưa có peakRSS; không bảo đảm mọi ảnh/K sẽ vừa RAM.
+  Đã có timing toàn trình full20 đạt; cập nhật15/11 đã có whole-process high-water RSS cache-only dưới điều kiệnUSB riêng, không bảo đảm mọi ảnh/K/pipeline sẽ vừa RAM.
 - NMS stage là wrapper Ultralytics khóa backend torchvision, gồm lọc/sắp
   xếp/chuẩn bị và kernel; không tự gọi thời gian đó là bare-C++kernel time.
 - Bản thảo đã có hai mục Pi bị loại. Source số/negative-section checks đạt;
@@ -35,6 +36,22 @@ Nguồn: báo cáo QA/v2, code/PREREG/tag và các receipt trong
   commit lẫn thay đổi người dùng. BIB/PDFcũ không ghi đè.
 
 ## Việc tiếp theo — chọn 1 trong các cách sau
+
+**Checkpoint15/11 sau full RSS (các đoạn chuẩn bị cũ dưới đây là lịch sử):**
+full đã chạy đúngmộtlần theo phê duyệt, không còn chờ mở smoke/full. Thu1814
+originalfiles/30153532bytes, SHAremote/local/remote khớp; independent replay
+schedule/medians/bootstrap/all2^20signpatterns/units/6238guardframes/mask
+hashes đạt. Fullgiữsource70c398a, không sửa runtime để lấyPASS. SSHfrontend
+ngắt255 nhưng ownedservice vẫn chạy; chỉ chờ cùnginvocationđếnterminal rồi
+mới thu raw, không restart. KeepSSHOPEN, restore/readbackPASS. OldUSBabsentV1
+0RSS/FAIL/fullcancel và NMSstageFAIL/PI1cancel giữ nguyên.
+
+Việc tiếp theo thực sự: (1) kiểm workerpool/TID+actualservice/ancestorcgroup
+counters vàshamobserver trước controlledNMS trace; (2) QA/tách protocol mới
+cho renderer tích hợp modelresident, RSS+latencytradeoff. Hiện chưa có số
+cho hai việc này. GiảmRSS không chứng minh giảmpaging/NMScarryover/DoS;
+đổi chunk+assembly cùnglúc chưa định lượng riêng hai thànhphần. Thay đổi
+nguồn/clock/NCNN/FP16/INT8 sẽ là điều kiện mới, không đổi nhãn kết quả hiện tại.
 
 Candidate renderer đã code và12functionaltests đạt trên laptop; xem
 `PI3B_RENDERER_PREALLOCATION_QA_20261114.md`. Phân tích tĩnh phát hiện

@@ -79,6 +79,10 @@ paper_en/tables_q3/check_numbers_en.py -text
 paper_en/apa7num.bst -text
 paper_en/segmentation_extension/make_extension.py -text
 paper_en/segmentation_extension/sources.json -text
+paper_en/segmentation_extension/make_pi3b_memory.py -text
+paper_en/segmentation_extension/pi3b_memory.tex -text
+paper_en/segmentation_extension/pi3b_memory_sources.json -text
+docs/reports/PI3B_RENDERER_MEMORY_USB_FULL20_20261115.md -text
 # Preserve the isolated RSS-V1 and counter-reader engineering receipts exactly.
 sponge-sim/studies/pi3b_renderer_memory_v1_20261114/** -text
 sponge-sim/studies/pi3b_nms_trace_20261114/** -text
