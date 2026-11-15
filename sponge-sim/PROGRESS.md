@@ -1388,3 +1388,9 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Mới: `studies/pi3b_600mhz/figure_mechanism.py` + `results/pi3b_full20_20261114/pi3b_mask_mechanism.png` (dựng từ raw đã khóa), `docs/reports/PI3B_MECHANISM_CONSOLIDATED_20261115.md` (tổng hợp verified, có nguồn raw từng số).
 - Đánh giá việc Codex: core khoa học vững (main 1.80×, defense 0.73×, cơ chế mask sạch, +RSS prealloc 0.876× đạt cổng 15/11). Nhánh NMS-predecessor/observer 15/11 vẫn QA chức năng, chưa ra số; khuyến nghị dừng/chờ duyệt phương pháp. Stage "FAIL" chỉ do cổng NMS A/A nhiễu, phần mask sạch.
 - Tiếp (chờ người dùng chọn): A đưa kết quả Pi vào paper_en; B PREREG 1200MHz khi có nguồn; C chốt dừng nhánh observer.
+
+### 15/11 — Ráp + kiểm toàn bài tiếng Anh, đóng gói Overleaf (Claude)
+- Xác nhận `paper_en/main.tex` ĐÃ ghép sẵn toàn bộ: thân NMS + `\input{segmentation_extension/extension}` (dòng 435, \appendix) gom laptop CPU 4-proc, GPU RTX 5060 Ti, Pi 3B 600MHz full20, bộ nhớ prealloc, defense, val500, nested1500. Không cần viết mới; số do Codex sinh từ raw.
+- check_manuscript.py: 31/31 citation khớp, môi trường/ngoặc cân bằng, 0 chỗ trống số, 0 nhãn trùng, ~20.1k từ. check_numbers_en.py: 12 bảng + 815 số khớp registry. Không thiếu \input hay figure nào.
+- Máy KHÔNG có LaTeX (rule 7: không cài). Đóng gói Overleaf-ready (main.tex + cls/sty/bst/bib + tables_q3 + segmentation_extension tex/pdf + figures pdf + COMPILE.txt), 0,47MB/45 file, gửi người dùng qua chat. Compile: Overleaf XeLaTeX hoặc MiKTeX `xelatex→bibtex→xelatex×2`.
+- Chỗ dữ liệu 600MHz còn thiếu DUY NHẤT: phiên PI1 1 luồng (đã hủy ở full20). Muốn bù phải: rút SSD (điều kiện đăng ký cấm USB ngoài) + PREREG/tag mới + máy rảnh. Bài hiện báo trung thực là "chưa có số 1 luồng"; đây là bổ sung, không phải lỗi chặn compile.
