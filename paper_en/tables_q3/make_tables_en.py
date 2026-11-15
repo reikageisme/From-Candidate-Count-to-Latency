@@ -74,7 +74,7 @@ def t_aa():
     fl = lambda p, f: t.n(len(p['drift']['flagged']), f'{f}:profiles.P1_cpu2.drift.flagged(len)') + '/' + t.n(p['drift']['reference_points'], f'{f}:profiles.P1_cpu2.drift.reference_points')  # noqa: E731
     lines.append('Flagged reference points / total & ' + fl(a, f320) + ' & & ' + fl(b, f640) + ' & \\\\')
     eff = t.n(a['pin']['effective_cores'], f'{f320}:profiles.P1_cpu2.pin.effective_cores', d=2)
-    body = rf"""\begin{{table}}[t]
+    body = rf"""\begin{{table*}}[t]
 \centering\small
 \caption{{A/A calibration on the pinned laptop profile (logical CPU 2; {eff} effective cores under load at 320 px): MDE (\%) and median time of each stage, 100 images $\times$ 20 repetitions. The A/A end-to-end time starts from the loaded image and includes pre-processing (resizing); the patch and injection measurements start from prepared tensors and therefore have a smaller $t_{{\mathrm{{total}}}}$. 640 px: the repeated A/A. Flagged blocks remain in the analysis.}}
 \label{{tab:aa}}
@@ -84,7 +84,7 @@ def t_aa():
 \cmidrule(lr){{2-3}}\cmidrule(lr){{4-5}}
 Stage & MDE (\%) & Median (ms) & MDE (\%) & Median (ms) \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 
@@ -132,7 +132,7 @@ def t_cap():
                          + t.n(s['curves'][k0]['median_ms'], f'{f}:curves.{k0}.median_ms', sig=3) + ' & '
                          + t.n(s['curves'][k3]['median_ms'], f'{f}:curves.{k3}.median_ms', sig=3) + ' & '
                          + t.n(1 / c['ratio'], sel + '.ratio', sig=3) + ' (' + t.ci(1 / c['ci95'][1], 1 / c['ci95'][0], sel + '.ci95(inverted)', sig=3) + ') \\\\')
-    body = r"""\begin{table}[t]
+    body = r"""\begin{table*}[t]
 \centering\small
 \caption{Median NMS latency (ms) at $\Ntau=10^4$ (10\,000-anchor head, 80 classes) without a cap and with a top-300 cap, and the reduction factor (uncapped divided by capped; 95\% CI, bootstrap over repetitions).}
 \label{tab:cap}
@@ -140,7 +140,7 @@ def t_cap():
 \toprule
 Geometry & Implementation & No cap & Cap 300 & Reduction \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 
@@ -279,7 +279,7 @@ def t_spec():
         lines.append(f'{c.split("_")[0]} & {meth} & ' + t.n(sp['canvas'], src + '.canvas') + ' & ' + t.n(sp['size'], src + '.size') + ' & '
                      + t.n(sp['threshold'], src + '.threshold', d=2) + ' & ' + t.n(sp['n_train'], src + '.n_train') + ' \\\\')
     sd = f'{min(seeds)}--{max(seeds)}'
-    body = rf"""\begin{{table}}[t]
+    body = rf"""\begin{{table*}}[t]
 \centering\small
 \caption{{Conditions of the case study, read from the specification stored in the checkpoints of the patch generation run. $\tau_{{\mathrm{{obj}}}}$ is the threshold in the optimization objective. All conditions use software EOT, seeds {sd}, and three budget levels.}}
 \label{{tab:spec}}
@@ -287,7 +287,7 @@ def t_spec():
 \toprule
 Condition & Method & Input (px) & Patch (px) & $\tau_{{\mathrm{{obj}}}}$ & Training images \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 
@@ -304,7 +304,7 @@ def t_nk():
             sel = f'{f}:{key}.{be}'
             lines.append(f'{BE_EN[be]} & ' + t.n(v['median_abs_log_err_M_N'], sel + '.median_abs_log_err_M_N', d=2) + ' & ' + t.n(v['median_abs_log_err_M_NK'], sel + '.median_abs_log_err_M_NK', d=2)
                          + ' & ' + t.n(v['delta'], sel + '.delta', d=2) + ' (' + t.ci(v['delta_ci95'][0], v['delta_ci95'][1], sel + '.delta_ci95', d=2, sep=' to ') + ') \\\\')
-    body = r"""\begin{table}[t]
+    body = r"""\begin{table*}[t]
 \centering\small
 \caption{Median error $|\ln(t_{\mathrm{meas}}/t_{\mathrm{pred}})|$ of $M_N$ and $M_{NK}$ on real candidate sets, and the difference $\Delta$ ($M_N$ minus $M_{NK}$) with a 95\% two-level bootstrap CI (images, units within images). $\Delta>0$ means that adding $K$ reduces the error. The preregistered confirmation uses the first 640-px patch measurement (high noise).}
 \label{tab:nk}
@@ -312,7 +312,7 @@ def t_nk():
 \toprule
 Implementation & $M_N$ & $M_{NK}$ & $\Delta$ (95\% CI) \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 
@@ -367,7 +367,7 @@ def t_threshold():
     lines.append('$\\Delta t_{\\mathrm{NMS}}$ of the gradient baseline, measured (ms) & ' + ' & '.join(t.n(b[be]['delta_nms_ms_mean'], sb(be, 'delta_nms_ms_mean'), sig=2) + ' (' + t.ci(*b[be]['delta_nms_ms_ci95'], sb(be, 'delta_nms_ms_ci95'), sig=2) + ')' for be in b) + ' \\\\')
     lines.append('Above $\\Delta t^{*}$ (320 px) & ' + ' & '.join('yes' if b[be]['delta_nms_ms_mean'] > tc['threshold_ms'][be]['320']['threshold_ms'] else 'no' for be in b) + ' \\\\')
     lines.append('$R_{\\mathrm{pred}} = 1+\\Delta t_{\\mathrm{NMS}}/t_{\\mathrm{total}}$, predicted & ' + ' & '.join(t.n(b[be]['r_pred'], sb(be, 'r_pred'), d=4) + ' (' + t.ci(*b[be]['r_pred_ci95'], sb(be, 'r_pred_ci95'), d=4) + ')' for be in b) + ' \\\\')
-    body = r"""\begin{table}[t]
+    body = r"""\begin{table*}[t]
 \centering\small
 \caption{\textbf{Post hoc.} Threshold $\Delta t^{*}$ for the end-to-end ratio to exceed the MDE, and the prediction for the gradient baseline (B4, 320 px, 100 images $\times$ 5 seeds). $t_{\mathrm{total}}$ is the clean end-to-end time of the patch session itself (prepared tensors, no insertion step); the MDE comes from the separate A/A because this session has no two clean arms. $\Delta t_{\mathrm{NMS}}$ is a micro-benchmark measurement; $R_{\mathrm{pred}}$ is a prediction, not a measurement.}
 \label{tab:threshold}
@@ -375,7 +375,7 @@ def t_threshold():
 \toprule
  & torchvision \texttt{nms} & pure PyTorch \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 
@@ -390,7 +390,7 @@ def t_x2():
         lines.append(f'{name[d]} & ' + t.n(v['images'], sel + '.images') + ' & ' + t.n(v['clean_median'], sel + '.clean_median', d=1) + ' & '
                      + t.n(v['patched_median'], sel + '.patched_median', d=1) + ' & ' + t.n(v['ratio_mean'], sel + '.ratio_mean', d=3)
                      + ' (' + t.ci(*v['ratio_ci95'], sel + '.ratio_ci95', d=3) + ') \\\\')
-    body = r"""\begin{table}[t]
+    body = r"""\begin{table*}[t]
 \centering\small
 \caption{\textbf{Post hoc, historical data}: pre-NMS candidate counts ($\tau=0.01$, 320 px) of five YOLO detectors with five earlier SG-GA patches inserted (seeds 0--4, optimized on YOLOv8n in an earlier run, budget 2500 queries). Counts only, deterministic, no timing; no preregistration. Ratios are computed per image and then averaged; 95\% CI, two-level bootstrap over images $\times$ seeds. The image set differs from the 100 images of Table~\ref{tab:patches}. The two-stage and SSD detectors of the same run count after their internal NMS and are not reported.}
 \label{tab:x2}
@@ -398,7 +398,7 @@ def t_x2():
 \toprule
 Detector & Images & Clean $\Ntau$ (median) & Patched $\Ntau$ (median) & $\Ntau$ ratio (95\% CI) \\
 \midrule
-""" + '\n'.join(lines) + END + '\\end{table}\n'
+""" + '\n'.join(lines) + END + '\\end{table*}\n'
     return write(t, body)
 
 

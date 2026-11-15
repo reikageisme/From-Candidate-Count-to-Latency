@@ -38,7 +38,7 @@ Kiểm tra mã Ultralytics đã cài cho thấy dispatch phụ thuộc import: k
 
 \subsection{Độ chính xác dữ liệu sạch của các cap}
 Toàn bộ 5.000 ảnh COCO val2017 được đánh giá bằng chỉ số phân đoạn nhãn-polygon của Ultralytics, không phải điểm COCO API tính lại độc lập. Suy luận dùng letterbox $640$ px, FP32, batch size 8, confidence 0.001, IoU 0.7 và workers 0. Ngưỡng confidence thấp hơn là thiết lập đánh giá độ chính xác cố định, khác ngưỡng tấn công. Đầu vào chỉ số mức detection được giữ để replay.
-\begin{table}[t]\centering
+\begin{table*}[t]\centering
 \caption{mAP50--95 phân đoạn trên toàn tập xác nhận và thay đổi tuyệt đối theo điểm phần trăm.}
 \label{tab:seg-defense}
 \begin{tabular}{llrr}\toprule Mô hình & Thiết lập & mAP (\%) & $\Delta$ (pp)\\\midrule
@@ -50,7 +50,7 @@ yolo11n-seg & Cơ sở & 31.88 & +0.00 \\
 yolo11n-seg & Cap đầu ra 50 & 31.48 & -0.40 \\
 yolo11n-seg & Cap trước NMS 300 & 31.64 & -0.25 \\
 yolo11n-seg & Cap trước NMS 1000 & 31.88 & +0.00 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}\end{table*}
 Một cap đầu ra giới hạn số mask nhưng không chặn việc làm trước NMS. Một cap trước NMS giới hạn khối lượng ứng viên và có chi phí độ chính xác riêng. Các kết quả dữ liệu sạch này một mình không thiết lập độ bền chống tấn công hay tương đương thống kê. Không suy ra tuyên bố ý nghĩa nào từ chênh lệch mAP mô tả nhỏ. Một replay chỉ-đếm đăng ký riêng trên 20 đầu vào nhiễu đã khóa xác nhận phân biệt ranh giới: cap đầu ra 50 giữ nguyên số đầu vào kernel (1728--3744), còn cap trước NMS 300 giới hạn kernel về 300 ứng viên trên mọi ảnh. Trung vị số giữ lại sau cap trước NMS đó là 98; điều này không thiết lập việc loại bỏ chi phí mask hay một lợi ích độ trễ đo được.
 \paragraph{Khả năng tái lập và giới hạn.} Các lần chạy thiết bị và đếm-native được đăng ký trước riêng, có một bổ sung head-native tường minh trước khi quan sát số đếm. Đánh giá độ chính xác được đăng ký trước riêng; các bổ sung chỉ-cài-đặt và lần smoke thất bại được giữ. Nghiên cứu bao một host/GPU thuê, các cohort timing/tấn công nhỏ cố định, các đối chứng khối lượng mask tổng hợp, và tấn công toàn ảnh dạng số. Nó không thiết lập từ chối dịch vụ ở camera hay thiết bị biên.
 

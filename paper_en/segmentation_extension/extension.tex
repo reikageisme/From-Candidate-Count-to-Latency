@@ -35,7 +35,7 @@ The expanded study includes all outcomes at four cap settings and preserves floa
 Inspection of the installed Ultralytics source identifies import-dependent dispatch: when torchvision is present in \texttt{sys.modules}, the wrapper calls \texttt{torchvision.ops.nms}; otherwise it calls \texttt{TorchNMS.nms}. The original scripts differed in this import. A same-tensor kernel comparison reproduced the discrepancy, but that full diagnostic failed its reference-drift gate and is retained as diagnostic evidence rather than a clean headline latency estimate. This source-level distinction precludes attributing the historical large slowdown to mask construction alone.
 \subsection{Clean-data accuracy of output and candidate caps}
 All 5,000 COCO val2017 images are evaluated using Ultralytics polygon-label segmentation metrics, not an independently recomputed official COCO API score. Inference uses $640$-px letterboxing, FP32, batch size 8, confidence 0.001, IoU 0.7 and workers 0. The lower confidence threshold is the fixed accuracy-evaluation setting, distinct from the attack threshold. Detection-level metric inputs are retained for replay.
-\begin{table}[t]\centering
+\begin{table*}[t]\centering
 \caption{Full validation segmentation mAP50--95 and absolute change in percentage points.}
 \label{tab:seg-defense}
 \begin{tabular}{llrr}\toprule Model & Setting & mAP (\%) & $\Delta$ (pp)\\\midrule
@@ -47,7 +47,7 @@ yolo11n-seg & Baseline & 31.88 & +0.00 \\
 yolo11n-seg & Output cap 50 & 31.48 & -0.40 \\
 yolo11n-seg & Pre-NMS cap 300 & 31.64 & -0.25 \\
 yolo11n-seg & Pre-NMS cap 1000 & 31.88 & +0.00 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}\end{table*}
 An output cap limits the number of masks but does not bound work before NMS. A pre-NMS cap limits candidate workload and has a separate accuracy cost. These clean-data results alone do not establish attack resistance or statistical equivalence. No significance claim is inferred from small descriptive mAP differences.
 A separately registered count-only replay on the 20 frozen attacked inputs confirms the boundary distinction: an output cap of 50 leaves the kernel input count unchanged (1728--3744), whereas the pre-NMS cap of 300 restricts the kernel to 300 candidates on every image. The retained-count median after that pre-NMS cap is 98; this does not establish elimination of mask cost or a measured latency benefit.
 \paragraph{Reproducibility and limits.} The device and native-count runs are separately preregistered, with an explicit native-head amendment before count observations. The accuracy evaluation is preregistered separately; implementation-only amendments and failed smoke runs are retained. The generated source map lists every table input. The study covers one rented host/GPU, fixed small timing/attack cohorts, synthetic mask-workload controls, and digital full-image attacks. It does not establish camera or edge-device denial of service.
