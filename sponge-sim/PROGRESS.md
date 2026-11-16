@@ -1422,3 +1422,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Câu nối thêm ở: abstract (nay 284 từ — nếu tạp chí giới hạn 250 phải gọt), contributions (v), đầu mục test bench, Discussion (cấu hình thuận lợi thứ tư), Threats (phạm vi), Conclusion.
 - Nguồn số: `segmentation_extension/pi3b_full20.tex` (make_pi3b.py, pi3b_sources.json) và `pi3b_pi1_ssd.tex` (make_pi3b_pi1.py, pi3b_pi1_ssd_sources.json); script `add_pi.py` kiểm mọi số của mục mới đều có trong các file sinh đó. Mục Pi viết tay trong main.tex (chưa có generator riêng).
 - Tổng từ 11.774 → 12.614; ước ~16–17 trang. Vẫn CHƯA compile PDF. Gói `paper_en/sponge_paper.zip` đã dựng lại.
+
+### 16/11 — Hình bị dồn về cuối bài: nguyên nhân ở class cas-dc (Claude)
+- Người dùng báo sau khi compile: hình không nằm dọc bài mà dồn xuống cuối (bảng không bị).
+- Đọc `paper_en/cas-common.sty` dòng 2190–2259: class định nghĩa lại `figure`/`figure*` với tham số kiểu key-value. `[!t]` trần đi vào nhánh `unknown` (dòng 2205–2212), nhánh này gán `\l_fig_pos_tl` = `\l_keys_key_tl` (biến nội bộ l3keys, đã bị khai tử ở l3kernel mới) rồi `\csxdef{fps@figure}` → vị trí có thể rỗng → không hình nào đặt được cho tới cuối tài liệu. Với BẢNG, nhánh `unknown` (dòng 2108–2116) gán nhầm cũng vào `\l_fig_pos_tl` nên vị trí bảng luôn giữ mặc định "t" → bảng không bị. Khớp đúng triệu chứng "chỉ hình bị".
+- Sửa: mọi `\begin{figure}[!t]`/`\begin{figure*}[!t]` → `[pos=!t]` (khóa chính thức của class) ở main.tex và mainvi.tex; 3 bảng viết tay cũng đổi sang `[pos=!t]`.
+- Phòng ngừa: bỏ bảng một cột (NARROW = set() trong make_tables_en.py; tab:pi3b → table*). Trộn float một cột và hai cột cùng loại khiến LaTeX giữ thứ tự bằng cách hoãn float sau, mỗi lần xen kẽ trễ ~1 trang.
+- Kiểm: 12 bảng/815 số khớp; môi trường/ngoặc/nhãn cân; EN/VI cùng cấu trúc. CHƯA compile được (máy không có LaTeX) → chẩn đoán dựa trên đọc mã class, cần người dùng xác nhận trên Overleaf.

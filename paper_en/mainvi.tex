@@ -92,7 +92,7 @@ Dòng patch cục bộ chủ yếu nhắm tới phát hiện sai chứ không ph
 \paragraph{Kiến trúc bộ phát hiện và đo độ trễ.}
 Các bộ phát hiện dự đoán tập hợp như DETR loại NMS khỏi kiến trúc \cite{carion2020detr}, và AFOG nghiên cứu nhiễu attention chống lại bộ phát hiện transformer \cite{afog2025}; tấn công độ trễ NMS không áp dụng cho các thiết kế này. Câu hỏi của chúng tôi liên quan tới một họ được triển khai rộng rãi: bộ phát hiện một giai đoạn kiểu YOLO theo sau bởi greedy suppression \cite{redmon2016yolo,neubeck2006nms}. Độ trễ theo đồng hồ thực trên một hệ điều hành đa dụng chịu ảnh hưởng của điều chỉnh tần số, trạng thái nhiệt, hoạt động nền và bộ lập lịch, nên một mức chậm được báo cáo chỉ diễn giải được so với độ biến thiên giữa các lần chạy của hệ thống không bị tấn công. Vì vậy chúng tôi dùng so sánh A/A, trong đó cả hai nhánh là cùng một điều kiện, để có hiệu ứng nhỏ nhất mà thiết kế phát hiện được; mọi tỷ số trong bài đều được đọc so với giá trị này.
 
-\begin{table*}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{Định vị so với các công trình liên quan gần nhất. Các ô mô tả định tính từng công trình; các con số không được so sánh giữa các mô hình đe dọa.}
 \label{tab:related}
@@ -158,7 +158,7 @@ Hàm mục tiêu không chứa thành phần độ trễ: điểm cao có thể 
 \subsection{Test bench và pipeline}
 Trừ phần kiểm chéo trên Arm ở Mục~\ref{sec:pi3b}, mọi phép đo dùng một CPU laptop Intel Core i5-1335U chạy Windows ở chế độ nguồn Balanced (không đổi suốt nghiên cứu; không khóa tần số và turbo), với suy luận float32 trên một lõi được ghim. Bộ phát hiện chính là YOLOv8n từ thư viện Ultralytics\footnote{\url{https://github.com/ultralytics/ultralytics}}, một bộ phát hiện một giai đoạn thuộc họ YOLO \cite{redmon2016yolo}, chạy trong PyTorch \cite{paszke2019pytorch} ở 320 và 640 px; các tấn công toàn ảnh được đo trên YOLOv5s ở 640 px, mô hình mà nhiễu được tối ưu cho. Pipeline resize ảnh RGB trực tiếp về kích thước đầu vào của bộ phát hiện không padding, chạy mạng, giải mã đầu ra của head, áp ngưỡng điểm $\tau$ và một cap top-$k$ tùy chọn, rồi chạy NMS với ngưỡng IoU 0.45 và tối đa 300 đầu ra (Hình~\ref{fig:pipeline}). Mỗi công đoạn được đo riêng bằng đồng hồ đơn điệu cấp nano-giây, với garbage collection tắt trong vùng đo, sau các lượt warm-up bị loại. Thời gian toàn trình được đo trong một lời gọi và không bao giờ ghép từ các trung vị từng công đoạn. Mọi đầu vào là tensor đã chuẩn bị trong bộ nhớ, nên việc đọc file và thu ảnh camera nằm ngoài vùng đo thời gian.
 
-\begin{figure}[!t]
+\begin{figure}[pos=!t]
 \centering
 \begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=1pt, minimum height=5.5mm, inner sep=2pt, align=center}]
 \node[box] (a) {Resize};
@@ -203,7 +203,7 @@ Các patch đã đóng băng (hash được kiểm với bản ghi sinh patch; k
 \subsection{Đăng ký trước và sai lệch}
 Giả thuyết, endpoint và quy tắc quyết định của mỗi thí nghiệm được viết ra và cố định bằng một tag quản lý phiên bản trước phép đo tương ứng. Các sai lệch được liệt kê trong Bảng~\ref{tab:dev}; không sai lệch nào đổi endpoint hay quy tắc quyết định sau khi đã thấy dữ liệu, ngoại trừ việc bổ sung một đối chứng còn thiếu và việc đo lại bảng patch sau khi phát hiện lỗi chèn, cả hai đều được báo cáo là sai lệch.
 
-\begin{table*}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{Sai lệch và kết quả âm của nghiên cứu. Mọi bản ghi thô, gồm cả các lần chạy bị loại, được giữ trong kho mã.}
 \label{tab:dev}
@@ -233,7 +233,7 @@ Bảng~\ref{tab:aa} báo cáo MDE của từng công đoạn trên profile lapto
 \subsection{Q1: số ứng viên và thời gian NMS}
 \label{sec:q1}
 \input{tables_q3/tab_dose}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig2_dose_response.pdf}
 \caption{Độ trễ NMS theo $\Ntau$ trên profile laptop ghim lõi (lưới 10\,000 anchor, 80 lớp, không cap) cho bốn cài đặt và ba hình học hộp. Đường là trung vị; dải bóng là khoảng bootstrap 95\% qua các lần lặp. Cả hai trục là log.}
@@ -253,7 +253,7 @@ Bảng~\ref{tab:cap} cho trung vị độ trễ NMS ở $\Ntau=10^4$ khi không 
 \subsection{Q3: bao nhiêu ứng viên làm chậm toàn trình, và tấn công thật có đạt không}
 \label{sec:q3}
 \input{tables_q3/tab_nstar}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig4_pipeline_nstar.pdf}
 \caption{Tỷ số thời gian toàn trình so với $\Ntau=0$ khi tiêm ứng viên rời vào pipeline đầy đủ (20 ảnh, không cap top-$k$), ở 320 px và 640 px. Đường nét đứt là $1+\mathrm{MDE}$ toàn trình đăng ký trước; dải bóng là khoảng bootstrap 95\% qua ảnh. Cả hai trục là log.}
@@ -273,7 +273,7 @@ Từ $R \approx 1 + \Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (Mục~\ref{sec:
 trong đó $\mathrm{MDE}$ và $t_{\mathrm{total}}$ phải dùng chung định nghĩa toàn trình của phép so sánh. Với phiên đo patch ($t_{\mathrm{total}}$ sạch là 50.8~ms ở 320 px và 166~ms ở 640 px với torchvision; MDE lấy từ A/A, vì phiên này không có hai nhánh sạch), $\Delta t^{*}$ là 0.28~ms ở 320 px và 1.1~ms ở 640 px. Baseline gradient là điều kiện duy nhất rõ ràng làm tăng $\Ntau$. Với torchvision \texttt{nms} nó thêm 0.017~ms vào công đoạn NMS (micro-benchmark), dưới $\Delta t^{*}$, nên mô hình ngân sách \emph{dự đoán} một tỷ số toàn trình chỉ 1.0003, dưới $1+\mathrm{MDE}$. Với vòng lặp pure-PyTorch nó thêm 0.99~ms, trên $\Delta t^{*}$ (0.29~ms), và mô hình \emph{dự đoán} 1.0199, trên $1+\mathrm{MDE}$. Đây là dự đoán của mô hình ngân sách, không phải đo toàn trình (Mục~\ref{sec:attackdesign}).
 
 \input{tables_q3/tab_patches}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig6_patch_effects.pdf}
 \caption{Tỷ số giữa ảnh dán patch và ảnh sạch ở 320 px. Trái và giữa: $\Ntau$ và công đoạn NMS (torchvision), đo được, khoảng bootstrap hai tầng 95\%. Phải: tỷ số toàn trình \emph{dự đoán} bởi mô hình ngân sách $1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (vòng tròn: torchvision \texttt{nms}; vuông: pure PyTorch), không đo; dải xám là $\pm$ MDE A/A toàn trình.}
@@ -284,7 +284,7 @@ Mỗi điều kiện dùng 100 ảnh held-out và năm seed patch. Các tỷ s�
 
 \input{tables_q3/tab_attacks}
 \input{tables_q3/tab_decomp}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig9_attacks.pdf}
 \caption{Các biến thể thích ứng của hai tấn công toàn ảnh (YOLOv5s, 640 px) dưới giao thức ghim lõi. Trái: tỷ số $\Ntau$ ($\tau=0.25$) so với ảnh sạch, thang log. Phải: tỷ số toàn trình đo được (chấm, khoảng 95\%) và dự đoán của mô hình Amdahl đăng ký trước (dấu chéo) theo cài đặt NMS; dải xám là MDE trong phiên.}
@@ -296,7 +296,7 @@ Phiên qua kiểm chứng ghim ở đầu và cuối (0.85 và 0.98) và 0/11 đ
 
 \subsection{Q4: một bộ dự đoán chỉ từ $\Ntau$ chính xác đến đâu}
 \label{sec:q4}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig3_pred_vs_measured.pdf}
 \caption{Độ trễ NMS đo được của các tập ứng viên thật ($\tau=0.01$, điều kiện 320 px) so với dự đoán chỉ từ $\Ntau$ dùng đường cong dose-response hình học hỗn hợp, theo cài đặt. Đường nét đứt là đẳng thức. Chấm xanh là ảnh sạch, chấm đỏ là ảnh dán patch.}
@@ -316,11 +316,11 @@ Trên phép tiêm toàn pipeline, mô hình Amdahl với các đường cong ti�
 
 \subsection{Kiểm chéo trên một board Arm nơi hậu xử lý chiếm ưu thế}
 \label{sec:pi3b}
-\begin{table}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{Tỷ số độ trễ toàn trình trên Raspberry Pi 3B ở xung nhịp 600~MHz đã khai báo (YOLOv8n-seg, 20 cặp ảnh đóng băng; trung bình nhân của tỷ số theo ảnh, CI 95\% từ 20\,000 lần lấy mẫu lại ảnh). Hai phiên là hai điều kiện đăng ký trước riêng và không được gộp.}
 \label{tab:pi3b}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Phiên & Bị tấn công / sạch & Có cap / bị tấn công \\
@@ -330,7 +330,7 @@ Một luồng, gắn SSD USB nằm im & 1.967 [1.902, 2.030] & 0.699 [0.682, 0.7
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\end{table}
+\end{table*}
 Các kết quả phát hiện ở trên đến từ một cấu hình trong đó forward pass chiếm ưu thế. Để quan sát chế độ ngược lại trên một thiết bị Arm, chúng tôi chạy lại, theo các giao thức đăng ký trước riêng, 20 nhiễu toàn ảnh đã đóng băng (PGD, $L_\infty=16/255$, 100 bước, cỡ bước $2/255$) trên YOLOv8n-seg, một mô hình phân đoạn thực thể có hậu xử lý dựng một mask độ phân giải đầy đủ cho mỗi phát hiện được giữ lại, nên khối lượng hậu xử lý phụ thuộc số phát hiện được giữ lại cũng như $\Ntau$. Thiết bị là một Raspberry Pi 3B (bốn lõi Cortex-A53) bị firmware ép xung nhịp về 600~MHz do thiếu áp; đây là điểm vận hành đã khai báo, xung nhịp lấy mẫu là 600~MHz suốt phiên, và không quy đổi sang xung nhịp nào khác. Suy luận là FP32 ở $640\times640$ với ngưỡng tin cậy 0.25, IoU 0.45 và backend NMS torchvision cố định, và endpoint là thời gian từ tensor đã chuẩn bị tới khi trả về mask gốc. Trên mô hình này các nhiễu nâng trung vị số phát hiện được giữ lại từ 2.5 lên 270, và các số đếm trên board khớp với trên laptop ở cả 20 cặp.
 
 Bảng~\ref{tab:pi3b} cho hai phiên đạt mọi cổng chất lượng đã đăng ký trước (kiểm tải, trôi tham chiếu, tắt swap, sàn nhiễu A/A, khôi phục cấu hình). Với bốn luồng ghim vào bốn lõi (720 lần đo, không điểm nào trong 22 điểm tham chiếu bị cờ, tỷ số A/A 0.9990), đầu vào bị tấn công mất thời gian gấp 1.798 lần đầu vào sạch (CI 95\% từ 1.747 tới 1.848; kiểm định đảo dấu chính xác $p=0.00000191$). Với một lõi được ghim, tỷ số là 1.967 (1.902 tới 2.030; cả 20 ảnh đều dương), và trung vị thời gian toàn trình là 10.05~s khi sạch so với 20.30~s khi bị tấn công. Phiên một lõi là một điều kiện khai báo riêng: có gắn một SSD USB nằm im, cấp nguồn riêng và không mount, bộ đếm sector ghi của nó giữ nguyên bằng không suốt phiên, và kết quả của nó không được gộp với phiên bốn luồng. Ở phiên bốn luồng, trung vị tỷ trọng forward pass theo ảnh giảm từ 98.6\% trên đầu vào sạch xuống 54.0\% trên đầu vào bị nhiễu: sau tấn công gần một nửa thời gian là hậu xử lý, đúng chế độ mà H4 cho phép một tác động toàn trình nhìn thấy được. Giới hạn số ứng viên đưa vào NMS ở 300 giảm thời gian toàn trình khi bị tấn công xuống còn 0.729 (0.713 tới 0.746) và 0.699 (0.682 tới 0.718) so với khi không cap, cùng chiều với H3.

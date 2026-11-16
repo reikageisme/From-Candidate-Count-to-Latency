@@ -93,7 +93,7 @@ The local-patch line mostly aims at misdetection rather than slowdown. Benchmark
 \paragraph{Detector architecture and latency measurement.}
 Set-prediction detectors such as DETR remove NMS from the architecture \cite{carion2020detr}, and AFOG studies attention perturbations against transformer detectors \cite{afog2025}; NMS latency attacks do not apply to these designs. Our question concerns one widely deployed family: one-stage YOLO-style detectors followed by greedy suppression \cite{redmon2016yolo,neubeck2006nms}. Wall-clock latency on a general-purpose operating system is affected by frequency scaling, thermal state, background activity and the scheduler, so a reported slowdown can only be interpreted against the run-to-run variability of the unattacked system. We therefore use an A/A comparison, in which both arms are the same condition, to obtain the smallest effect the design can detect; every ratio in the paper is read against this value.
 
-\begin{table*}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{Positioning against the closest related work. Cells describe each work qualitatively; numbers are not compared across threat models.}
 \label{tab:related}
@@ -159,7 +159,7 @@ The objective contains no latency term: a high score can come from many candidat
 \subsection{Test bench and pipeline}
 Except for the Arm cross-check of Section~\ref{sec:pi3b}, all measurements use an Intel Core i5-1335U laptop CPU running Windows in the Balanced power mode (unchanged throughout the study; frequency and turbo not locked), with float32 inference on one pinned core. The main detector is YOLOv8n from the Ultralytics library\footnote{\url{https://github.com/ultralytics/ultralytics}}, a one-stage detector of the YOLO family \cite{redmon2016yolo}, run in PyTorch \cite{paszke2019pytorch} at 320 and 640 px; the whole-image attacks are measured on YOLOv5s at 640 px, the model for which the perturbations were optimized. The pipeline resizes an RGB image directly to the detector input size without padding, runs the network, decodes the head output, applies the score threshold $\tau$ and an optional top-$k$ cap, and runs NMS with an IoU threshold of 0.45 and at most 300 outputs (Fig.~\ref{fig:pipeline}). Each stage is timed separately with a nanosecond monotonic clock, with garbage collection disabled in the timed region, after discarded warm-up runs. End-to-end time is measured in one call and is never assembled from per-stage medians. All inputs are tensors prepared in memory, so file reading and camera capture are outside the timed region.
 
-\begin{figure}[!t]
+\begin{figure}[pos=!t]
 \centering
 \begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=1pt, minimum height=5.5mm, inner sep=2pt, align=center}]
 \node[box] (a) {Resize};
@@ -204,7 +204,7 @@ To obtain real candidate sets in the $10^3$--$10^4$ range, we measure whole-imag
 \subsection{Preregistration and deviations}
 The hypotheses, endpoints and decision rules of each experiment were written down and fixed with a version-control tag before the corresponding measurement. Deviations are listed in Table~\ref{tab:dev}; none changed an endpoint or a decision rule after the data were seen, except the addition of a missing control and the re-measurement of the patch table after the insertion error was found, both reported as deviations.
 
-\begin{table*}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{Deviations and negative results of the study. All raw records, including rejected runs, are kept in the repository.}
 \label{tab:dev}
@@ -234,7 +234,7 @@ Table~\ref{tab:aa} reports the MDE of each stage on the pinned laptop profile. A
 \subsection{Q1: candidate count and NMS time}
 \label{sec:q1}
 \input{tables_q3/tab_dose}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig2_dose_response.pdf}
 \caption{NMS latency against $\Ntau$ on the pinned laptop profile (10\,000-anchor grid, 80 classes, no cap) for four implementations and three box geometries. Lines are medians; shaded bands are 95\% bootstrap intervals over repetitions. Both axes are logarithmic.}
@@ -254,7 +254,7 @@ Table~\ref{tab:cap} gives the median NMS latency at $\Ntau=10^4$ without a cap a
 \subsection{Q3: how many candidates slow end-to-end time, and do real attacks reach it}
 \label{sec:q3}
 \input{tables_q3/tab_nstar}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig4_pipeline_nstar.pdf}
 \caption{End-to-end time ratio against $\Ntau=0$ when disjoint candidates are injected into the full pipeline (20 images, no top-$k$ cap), at 320 px and 640 px. The dashed line is the preregistered end-to-end $1+\mathrm{MDE}$; shaded bands are 95\% bootstrap intervals over images. Both axes are logarithmic.}
@@ -274,7 +274,7 @@ From $R \approx 1 + \Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (Section~\ref{se
 where $\mathrm{MDE}$ and $t_{\mathrm{total}}$ must share the end-to-end definition of the comparison. For the patch session (clean $t_{\mathrm{total}}$ of 50.8~ms at 320 px and 166~ms at 640 px with torchvision; A/A MDE, because this session has no two clean arms), $\Delta t^{*}$ is 0.28~ms at 320 px and 1.1~ms at 640 px. The gradient baseline is the only condition that clearly raises $\Ntau$. With torchvision \texttt{nms} it adds 0.017~ms to the NMS stage (micro-benchmark), below $\Delta t^{*}$, so the budget model \emph{predicts} an end-to-end ratio of only 1.0003, below $1+\mathrm{MDE}$. With the pure-PyTorch loop it adds 0.99~ms, above $\Delta t^{*}$ (0.29~ms), and the model \emph{predicts} 1.0199, above $1+\mathrm{MDE}$. These are predictions of the budget model, not end-to-end measurements (Section~\ref{sec:attackdesign}).
 
 \input{tables_q3/tab_patches}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig6_patch_effects.pdf}
 \caption{Ratio between patched and clean images at 320 px. Left and middle: $\Ntau$ and the NMS stage (torchvision), measured, 95\% two-level bootstrap intervals. Right: end-to-end ratio \emph{predicted} by the budget model $1+\Delta t_{\mathrm{NMS}}/t_{\mathrm{total}}$ (circles: torchvision \texttt{nms}; squares: pure PyTorch), not measured; the grey band is $\pm$ the end-to-end A/A MDE.}
@@ -285,7 +285,7 @@ Every condition uses 100 held-out images and five patch seeds. The $\Ntau$ ratio
 
 \input{tables_q3/tab_attacks}
 \input{tables_q3/tab_decomp}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig9_attacks.pdf}
 \caption{Adaptive variants of two whole-image attacks (YOLOv5s, 640 px) under the pinned-core protocol. Left: $\Ntau$ ratio ($\tau=0.25$) against clean images, logarithmic scale. Right: measured end-to-end ratio (dots, 95\% intervals) and the prediction of the preregistered Amdahl model (crosses) by NMS implementation; the grey band is the in-session MDE.}
@@ -297,7 +297,7 @@ The session passed pinning verification at the start and end (0.85 and 0.98) and
 
 \subsection{Q4: how accurate is a predictor based on $\Ntau$ alone}
 \label{sec:q4}
-\begin{figure*}[!t]
+\begin{figure*}[pos=!t]
 \centering
 \includegraphics[width=\textwidth]{fig3_pred_vs_measured.pdf}
 \caption{Measured NMS latency of real candidate sets ($\tau=0.01$, 320-px conditions) against the prediction from $\Ntau$ alone using the mixed-geometry dose-response curve, by implementation. The dashed line is equality. Blue points are clean images, red points patched images.}
@@ -317,11 +317,11 @@ On the full-pipeline injection, the Amdahl model with the injection curves (2100
 
 \subsection{Cross-check on an Arm board where post-processing dominates}
 \label{sec:pi3b}
-\begin{table}[!t]
+\begin{table*}[pos=!t]
 \centering\small
 \caption{End-to-end latency ratios on the Raspberry Pi 3B at the declared 600~MHz clock (YOLOv8n-seg, 20 frozen image pairs; geometric means of per-image ratios, 95\% CI from 20\,000 resamples of images). The two sessions are separately preregistered conditions and are not pooled.}
 \label{tab:pi3b}
-\begin{adjustbox}{max width=\columnwidth}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Session & Attacked / clean & Capped / attacked \\
@@ -331,7 +331,7 @@ One thread, idle USB SSD attached & 1.967 [1.902, 2.030] & 0.699 [0.682, 0.718] 
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\end{table}
+\end{table*}
 The detection results above come from a configuration in which the forward pass dominates. To observe the opposite regime on an Arm device, we replay, under separately preregistered protocols, 20 frozen whole-image perturbations (PGD, $L_\infty=16/255$, 100 steps, step size $2/255$) on YOLOv8n-seg, an instance-segmentation model whose post-processing builds one full-resolution mask per retained detection, so that post-processing work depends on the retained count as well as on $\Ntau$. The device is a Raspberry Pi 3B (four Cortex-A53 cores) whose firmware clamps the clock to 600~MHz because of undervoltage; this is the declared operating point, the sampled clocks are 600~MHz throughout, and no conversion to another clock is made. Inference is FP32 at $640\times640$ with confidence 0.25, IoU 0.45 and a fixed torchvision NMS backend, and the endpoint is the time from the prepared tensor to the returned native masks. On this model the perturbations raise the median retained count from 2.5 to 270, and the counts on the board match those on the laptop for all 20 pairs.
 
 Table~\ref{tab:pi3b} gives the two sessions that pass every preregistered quality gate (load checks, reference drift, swap disabled, A/A noise floor, configuration restoration). With four threads pinned to the four cores (720 trials, none of 22 reference points flagged, A/A ratio 0.9990), attacked inputs take 1.798 times as long as clean ones (95\% CI 1.747 to 1.848; exact sign-flip $p=0.00000191$). With one pinned core the ratio is 1.967 (1.902 to 2.030; all 20 images positive), and the median total is 10.05~s clean against 20.30~s attacked. The single-core session is a distinct declared condition: an idle, separately powered and unmounted USB SSD was attached, its written-sector counters stayed at zero for the whole session, and its result is not pooled with the four-thread one. In the four-thread session the median per-image share of the forward pass falls from 98.6\% on clean inputs to 54.0\% on perturbed inputs: after the attack almost half of the time is post-processing, the regime in which H4 allows a visible end-to-end effect. Limiting the candidates passed to NMS to 300 reduces the attacked total to 0.729 (0.713 to 0.746) and 0.699 (0.682 to 0.718) of its uncapped value, in the direction of H3.

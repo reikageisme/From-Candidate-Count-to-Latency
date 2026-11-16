@@ -57,7 +57,7 @@ def write(t, body):
     return t.name, body
 
 
-NARROW = {'tab_aa', 'tab_cap', 'tab_nk'}
+NARROW = set()  # all tables full width: mixing one- and two-column floats delays later tables
 END = '\n\\bottomrule\n\\end{tabular}\n'
 
 
