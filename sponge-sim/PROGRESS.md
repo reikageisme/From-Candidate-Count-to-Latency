@@ -1404,3 +1404,14 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Full 20 ảnh chạy xong (~2.5h), quality_pass=True. ssd_idle=True (sda/sdb sectors_written=[0] suốt), swap_off suốt, clock 600MHz khóa, 0 cờ trôi, AA log -0.00043, MDE 1.002.
 - H1 adv/clean=1.967274 (20/20 cùng dấu, CI[1.902,2.030], p=1.9e-6) — tự tính lại khớp. H2 cap/adv=0.698813 (CI[0.682,0.718]). Trung vị sạch 10.06s/nhiễu 20.30s/chặn 13.77s/forward 9.92s; forward 98.7% ảnh sạch. 1 luồng > 4 luồng (1.97 vs 1.80) vì mask hưởng lợi đa luồng.
 - Điều kiện RIÊNG (có SSD), KHÔNG gộp PI4. Raw `results/pi3b_pi1_ssd_20261115/runs/full_01/`, báo cáo `docs/reports/PI3B_PI1_SSD_RESULTS_20261115.md`. Tiếp: ghép 1 dòng vào phần Pi của paper (điều kiện riêng), rebuild zip Overleaf.
+
+### 16/11 — Gọt bài theo góp ý thầy Nam (30 trang quá dài, hình nhảy, chỗ dư, dấu * chỉ thầy) (Claude)
+- Góp ý thầy 16/11: "* là chỉ mỗi thầy", "30 trang quá dài", "Tóm gọn lại", "Ảnh nhảy lộn xộn", "Sao chỗ dư nhiều vậy". Người dùng chốt: bỏ phụ lục, hình lồng theo từng phần, số liệu giữ nguyên.
+- `paper_en/main.tex` + `mainvi.tex` viết lại cấu trúc: BỎ `\appendix` + `\input{segmentation_extension/extension(_vi)}` (nhánh phân đoạn/CPU 4 tiến trình/GPU/Pi 3B là câu hỏi nghiên cứu khác, để dành bài thứ hai; file và raw GIỮ NGUYÊN trong repo, chỉ không còn được \input). Tổng từ (kể cả bảng) 19.274 → 11.774.
+- Gộp: Related work 5 mục → 4 đoạn (giữ đủ 31 trích dẫn); mục 3 gộp threat model + objective + GA + EOT thành 1 mục case study; protocol 9 mục → 7; Discussion 12 mục → 4; Threats/Conclusion rút gọn; bỏ Outline, bỏ ví dụ tổ hợp N(N-1)/2.
+- Bỏ khỏi bài (file sinh vẫn còn): tab_spec, tab_threshold, tab_x2 (số chính đã có trong câu chữ), fig5_cap_effect (trùng tab_cap). Còn 11 bảng + 6 hình.
+- Float: mỗi bảng/hình đặt ngay đầu mục trích nó; `make_tables_en.py` thêm NARROW={tab_aa,tab_cap,tab_nk} → `table` một cột + adjustbox max width=\columnwidth; bỏ 2 `\clearpage`, thay bằng `\FloatBarrier` (placeins) trước tài liệu tham khảo; floatpagefraction/dblfloatpagefraction 0.75 → 0.8.
+- Tác giả: bỏ `\ead` của hai sinh viên, chú thích * chỉ còn email thầy Nam.
+- Kiểm: check_numbers_en 12 bảng/815 số khớp; check_manuscript 31/31 cite, môi trường/ngoặc/nhãn cân; script đối chiếu: KHÔNG số nào trong phần chữ mới mà bản trước không có (EN 578 số, VI 576 số); EN/VI cùng thứ tự cite/ref/label/hình/bảng.
+- CHƯA kiểm được: PDF thật (máy không có LaTeX) → số trang ước ~15–16, vị trí float phải xem trên Overleaf (pdfLaTeX, Recompile 2 lần). Gói: `paper_en/sponge_paper.zip` (21 file).
+- Quyết định chờ người dùng: (a) có đưa lại 1 đoạn ngắn Pi 3B/ARM vào thân bài không; (b) hướng bài thứ hai cho nhánh phân đoạn.

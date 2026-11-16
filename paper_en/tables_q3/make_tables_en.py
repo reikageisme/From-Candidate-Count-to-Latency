@@ -51,9 +51,13 @@ def write(t, body):
     # Shrink any table wider than the text block to fit; narrower tables are untouched.
     body = body.replace('\\begin{tabular}', '\\begin{adjustbox}{max width=\\textwidth}\n\\begin{tabular}', 1)
     body = body.replace('\\end{tabular}', '\\end{tabular}\n\\end{adjustbox}', 1)
+    # Narrow tables sit in one column so they stay next to their text.
+    if t.name in NARROW:
+        body = body.replace('table*', 'table').replace('\\textwidth', '\\columnwidth')
     return t.name, body
 
 
+NARROW = {'tab_aa', 'tab_cap', 'tab_nk'}
 END = '\n\\bottomrule\n\\end{tabular}\n'
 
 
