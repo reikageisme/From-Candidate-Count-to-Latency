@@ -1429,3 +1429,9 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Sửa: mọi `\begin{figure}[!t]`/`\begin{figure*}[!t]` → `[pos=!t]` (khóa chính thức của class) ở main.tex và mainvi.tex; 3 bảng viết tay cũng đổi sang `[pos=!t]`.
 - Phòng ngừa: bỏ bảng một cột (NARROW = set() trong make_tables_en.py; tab:pi3b → table*). Trộn float một cột và hai cột cùng loại khiến LaTeX giữ thứ tự bằng cách hoãn float sau, mỗi lần xen kẽ trễ ~1 trang.
 - Kiểm: 12 bảng/815 số khớp; môi trường/ngoặc/nhãn cân; EN/VI cùng cấu trúc. CHƯA compile được (máy không có LaTeX) → chẩn đoán dựa trên đọc mã class, cần người dùng xác nhận trên Overleaf.
+
+### 16/11 — Thêm hình Pi 3B (fig10) vào mục Pi của bài (Claude)
+- Người dùng hỏi chèn thêm hình cho có thêm số liệu. KHÔNG đưa lại fig7/fig8 (số liệu lịch sử, thầy đã yêu cầu cắt ở commit 5974c15) và fig5 (trùng tab_cap).
+- Mới: `sponge-sim/studies/figures/make_fig_pi3b.py` → `paper_en/figures/fig10_pi3b.{pdf,png}`. Chỉ ĐỌC `results/pi3b_full20_20261114/runs/full_01/pipeline_PI4/raw.jsonl` và `results/pi3b_pi1_ssd_20261115/runs/full_01/pipeline_PI1/raw.jsonl`; trung vị theo ảnh tính như analyze.py (clean gộp A+B). Script assert trung bình nhân tính lại khớp summary.json tới 1e-9 (1.798077 và 1.967274) và quality_pass=True.
+- Hình 3 ô: thời gian toàn trình theo ảnh (sạch/bị tấn công/có cap 300) cho phiên 4 luồng và phiên 1 luồng; tỷ số theo ảnh so với số phát hiện được giữ lại. Số mới đưa vào câu chữ (in ra từ script): tỷ số theo ảnh 1.577–1.939 (4 luồng), 1.678–2.144 (1 luồng); K khi bị tấn công 177–300. Ghi rõ "mô tả", không tách NMS/mask, hai phiên không gộp.
+- Bài nay 7 hình, 12 bảng. Chạy lại: `python -X utf8 sponge-sim/studies/figures/make_fig_pi3b.py paper_en/figures`.
