@@ -1415,3 +1415,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Kiểm: check_numbers_en 12 bảng/815 số khớp; check_manuscript 31/31 cite, môi trường/ngoặc/nhãn cân; script đối chiếu: KHÔNG số nào trong phần chữ mới mà bản trước không có (EN 578 số, VI 576 số); EN/VI cùng thứ tự cite/ref/label/hình/bảng.
 - CHƯA kiểm được: PDF thật (máy không có LaTeX) → số trang ước ~15–16, vị trí float phải xem trên Overleaf (pdfLaTeX, Recompile 2 lần). Gói: `paper_en/sponge_paper.zip` (21 file).
 - Quyết định chờ người dùng: (a) có đưa lại 1 đoạn ngắn Pi 3B/ARM vào thân bài không; (b) hướng bài thứ hai cho nhánh phân đoạn.
+
+### 16/11 — Đưa Pi 3B trở lại THÂN BÀI (người dùng: "đoạn pi là buộc có trong bài") (Claude)
+- Thêm mục kết quả `\label{sec:pi3b}` "Cross-check on an Arm board where post-processing dominates" ngay trước Discussion ở `paper_en/main.tex` và `mainvi.tex`, kèm bảng một cột `tab:pi3b` (2 dòng: 4 luồng không USB 1.798 [1.747, 1.848] / cap 0.729 [0.713, 0.746]; 1 luồng có SSD nằm im 1.967 [1.902, 2.030] / cap 0.699 [0.682, 0.718]). Hai điều kiện KHÔNG gộp.
+- Nêu rõ giới hạn trong mục: phiên thành phần 705 lần đo FAIL cổng NMS (A/A 0.9476, log-MDE 0.1652) nên KHÔNG quy mức chậm cho NMS hay mask; hai protocol trước FAIL giữ nguyên; 20 cặp đóng băng không phải cohort độc lập; không quy đổi 1.2 GHz; không kết luận DoS.
+- Câu nối thêm ở: abstract (nay 284 từ — nếu tạp chí giới hạn 250 phải gọt), contributions (v), đầu mục test bench, Discussion (cấu hình thuận lợi thứ tư), Threats (phạm vi), Conclusion.
+- Nguồn số: `segmentation_extension/pi3b_full20.tex` (make_pi3b.py, pi3b_sources.json) và `pi3b_pi1_ssd.tex` (make_pi3b_pi1.py, pi3b_pi1_ssd_sources.json); script `add_pi.py` kiểm mọi số của mục mới đều có trong các file sinh đó. Mục Pi viết tay trong main.tex (chưa có generator riêng).
+- Tổng từ 11.774 → 12.614; ước ~16–17 trang. Vẫn CHƯA compile PDF. Gói `paper_en/sponge_paper.zip` đã dựng lại.
