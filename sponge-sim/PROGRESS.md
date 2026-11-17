@@ -1447,3 +1447,10 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
   - Trích dẫn: bỏ 9 cite patch né phát hiện không liên quan đo độ trễ (còn 24 cite); thêm `amdahl1967`, `ultralytics2023` (thay footnote; YOLO 2016 chỉ còn trích cho "họ YOLO").
 - Kiểm: 12 bảng/815 số khớp; môi trường/ngoặc/nhãn cân; 0 cite thiếu.
 - CHƯA làm: (1) `mainvi.tex` CHƯA đồng bộ các sửa này (vẫn bản 16/11, Pi ở thân bài); (2) rút 9 caption > 60 từ (phải sửa generator); (3) vẽ lại hình (chồng điểm Fig. 3/6, Fig. 1); (4) DOI/arXiv và kỷ yếu chính thức EVADE + các mục 2026 (cần tra mạng, chưa được phép); (5) siêu tham số hai biến thể tấn công toàn ảnh (A11); (6) toàn bộ nhóm đo lại A1, A2, A7, A8, A6, A11 (cần Linux khoá tần số + PREREG/tag mới); (7) OSF/AsPredicted.
+
+### 17/11 — Phản biện thầy, mục D: caption và hình (chỉ bản tiếng Anh) (Claude)
+- Caption: sửa 6 caption trong `paper_en/tables_q3/make_tables_en.py` (aa, nstar, amdahl, attacks, patches, decomp) xuống dưới 60 từ; phần phương pháp bị cắt đã chuyển vào thân bài (ghi chú hàng 640 px và gộp baseline ở đoạn patch; 14/4 ảnh còn lại và cột dự đoán ở đoạn N*). Caption hình Pi rút còn < 60 từ. Sau sửa: không caption nào trong bài dài hơn 60 từ. 12 bảng/815 số vẫn khớp registry.
+- Hình: script mới `sponge-sim/studies/figures/make_figs_review.py` (chép khối fig6 và fig9 từ make_figs_v3.py:75-104, 141-162; chỉ đọc summary). fig6_patch_effects: chú giải thay cho ký hiệu trong tiêu đề, tách xa hai marker dự đoán, nhãn điều kiện ở math mode. fig9_attacks: dấu dự đoán vẽ cạnh điểm đo thay vì đè lên; ô ứng viên có cả trung bình tỉ số và tỉ số hai trung vị (từ results/review_20261117/e10_addon.json).
+- Sơ đồ pipeline (Fig. 1) vẽ lại bằng tikz, trải hai cột: 5 công đoạn kèm tên bộ đếm, thanh t_total, đường tiêm ứng viên tổng hợp. CHƯA compile nên chưa thấy hình thật.
+- Hình cap (Fig. 3 trong PDF của thầy) đã bỏ khỏi bài từ 16/11 nên không sửa.
+- Chạy lại: `python -X utf8 sponge-sim/studies/figures/make_figs_review.py paper_en/figures`.
