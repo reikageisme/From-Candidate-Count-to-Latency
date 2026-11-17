@@ -51,6 +51,8 @@ def write(t, body):
     # Shrink any table wider than the text block to fit; narrower tables are untouched.
     body = body.replace('\\begin{tabular}', '\\begin{adjustbox}{max width=\\textwidth}\n\\begin{tabular}', 1)
     body = body.replace('\\end{tabular}', '\\end{tabular}\n\\end{adjustbox}', 1)
+    # House style (supervisor review 16/11): plain hyphens, no en dashes.
+    body = body.replace('--', '-')
     # Narrow tables sit in one column so they stay next to their text.
     if t.name in NARROW:
         body = body.replace('table*', 'table').replace('\\textwidth', '\\columnwidth')
