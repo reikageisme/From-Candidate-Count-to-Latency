@@ -71,8 +71,10 @@ sponge-sim/results/laptop_components_20261107/** -text
 sponge-sim/prereg/PREREG_FORWARD_REFERENCE_TRACE_20261107.md -text
 sponge-sim/results/laptop_reference_trace_20261107/** -text
 sponge-sim/tests/test_laptop_reference_trace.py -text
+
 paper_en/segmentation_extension/laptop_reference_trace* -text
 paper_en/segmentation_extension/make_reference_trace.py -text
+
 paper_en/tables_q3/*.tex -text
 paper_en/tables_q3/numbers_en.json -text
 paper_en/tables_q3/check_numbers_en.py -text
@@ -154,11 +156,14 @@ docs/reports/PI3B_RENDERER_FUNCTIONAL_CACHE_RESULTS_20261114.md -text
 docs/reports/PI3B_NMS_SAVED_DIAGNOSIS_20261114.md -text
 sponge-sim/tests/test_paper_saved_artifacts.py -text
 docs/reports/research_readiness_20261107_01/** -text
+
 sponge-sim/prereg/PREREG_LAPTOP_PCORES_20261107.md -text
 sponge-sim/results/laptop_pcores_20261107/** -text
 sponge-sim/tests/test_laptop_pcores.py -text
+
 paper_en/segmentation_extension/laptop_pcores* -text
 paper_en/segmentation_extension/make_pcores.py -text
+
 sponge-sim/studies/arm_preflight_v2/qa_session.py -text
 sponge-sim/studies/arm_preflight_v2/qa_local_check.py -text
 sponge-sim/tests/test_arm_qa_session.py -text
@@ -171,6 +176,7 @@ sponge-sim/prereg/PREREG_ARM_POWER_A0C_20261107.md -text
 sponge-sim/results/phone_a36/power_a0c_20261107_01/** -text
 sponge-sim/studies/arm_preflight_v2/termux_power.py -text
 sponge-sim/tests/test_arm_termux_power.py -text
+sponge-sim/studies/arm_preflight_v2/posix_runtime.py -text
 sponge-sim/studies/arm_preflight_v2/parent_death_local_check.py -text
 sponge-sim/tests/test_arm_posix_runtime.py -text
 sponge-sim/results/arm_parent_death_local_20261107/** -text
@@ -181,6 +187,8 @@ sponge-sim/results/phone_a36/hardware_a0d_20261107_01/** -text
 sponge-sim/studies/arm_preflight_v2/guard_a0e_lock.json -text
 sponge-sim/prereg/PREREG_ARM_GUARD_A0E_20261107.md -text
 sponge-sim/results/phone_a36/guard_a0e_20261107_01/** -text
+sponge-sim/studies/arm_preflight_v2/checks.py -text
+sponge-sim/studies/arm_preflight_v2/session.py -text
 sponge-sim/tests/test_arm_session.py -text
 sponge-sim/prereg/DRAFT_ARM_EXTERNAL_FULL100_20261108.md -text
 sponge-sim/results/arm_full100_policy_20261108/** -text
@@ -216,28 +224,38 @@ paper_en/segmentation_extension/make_pi3b.py -text
 paper_en/segmentation_extension/pi3b_full20.tex -text
 docs/reports/PI3B_FULL20_RESULTS_20261114.md -text
 paper_en/segmentation_extension/extension.tex -text
+paper_en/segmentation_extension/sources.json -text
+
 sponge-sim/results/pi3b_predecessor_supervisor_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_predecessor_supervisor.py -text
 sponge-sim/prereg/QA_PI3B_NMS_PREDECESSOR_SUPERVISOR_20261115.md -text
 docs/reports/PI3B_NMS_PREDECESSOR_SUPERVISOR_20261115.md -text
+
 sponge-sim/tests/test_pi3b_predecessor_campaign.py -text
 sponge-sim/prereg/DRAFT_QA_PI3B_NMS_PREDECESSOR_MATERIAL_20261115.md -text
+
 sponge-sim/studies/pi3b_nms_predecessor_analysis_20261115/** -text
 sponge-sim/results/pi3b_predecessor_analysis_host_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_predecessor_analysis.py -text
 docs/reports/PI3B_NMS_PREDECESSOR_ANALYSIS_PREP_20261115.md -text
+
 docs/reports/PI3B_NMS_PREDECESSOR_SUPERVISOR_DEVICE_20261115.md -text
+
 sponge-sim/studies/pi3b_ready_observer_20261115/** -text
 sponge-sim/results/pi3b_ready_observer_host_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_ready_observer.py -text
 sponge-sim/prereg/DRAFT_QA_PI3B_READY_OBSERVER_20261115.md -text
 docs/reports/PI3B_READY_OBSERVER_PREP_20261115.md -text
+
 sponge-sim/studies/pi3b_nms_trial_runtime_20261115/** -text
 sponge-sim/results/pi3b_trial_runtime_host_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_trial_runtime.py -text
 docs/reports/PI3B_NMS_TRIAL_RUNTIME_PREP_20261115.md -text
+
 docs/reports/PI3B_READY_OBSERVER_DEVICE_20261115.md -text
+
 sponge-sim/results/pi3b_predecessor_material_qa_20261115/** -text
 sponge-sim/tests/test_pi3b_material_phase.py -text
 sponge-sim/prereg/QA_PI3B_NMS_PREDECESSOR_MATERIAL_20261115.md -text
+
 sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl filter=lfs diff=lfs merge=lfs -text

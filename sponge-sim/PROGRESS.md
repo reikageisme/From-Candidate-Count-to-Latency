@@ -1454,3 +1454,9 @@ Quyết định người dùng: để bảng chính SẠCH cho môi trường �
 - Sơ đồ pipeline (Fig. 1) vẽ lại bằng tikz, trải hai cột: 5 công đoạn kèm tên bộ đếm, thanh t_total, đường tiêm ứng viên tổng hợp. CHƯA compile nên chưa thấy hình thật.
 - Hình cap (Fig. 3 trong PDF của thầy) đã bỏ khỏi bài từ 16/11 nên không sửa.
 - Chạy lại: `python -X utf8 sponge-sim/studies/figures/make_figs_review.py paper_en/figures`.
+
+### 17/11 — Bàn giao cho đồng đội qua GitHub `reikageisme/Sponge-patch-nms` (Claude)
+- File bàn giao: `docs/HANDOFF_20261117.md` (trạng thái, lệnh kiểm, việc còn lại theo 3 nhóm, những gì không có trên GitHub). Bản phản biện của thầy chép vào `docs/REVIEW/PHAN_BIEN_THAY_NAM_20261116.md`.
+- Script dựng gói Overleaf đưa vào repo: `paper_en/make_bundle.py` (trước đó chỉ nằm ở scratchpad).
+- Không đẩy nguyên nhánh `harness/step1` được: commit b53e60f chứa `sponge-sim/results/e11/E11_P1cpu2_20261103/raw_P1_cpu2.jsonl` 122 MB (> 100 MB của GitHub). Cách đẩy: lịch sử thật tới b53e60f^ lên `harness/step1`; một commit chụp trạng thái HEAD (file 122 MB thay bằng `.jsonl.gz`) lên nhánh `handoff/20261117`. Lịch sử và tag cục bộ KHÔNG bị viết lại.
+- Chưa commit (cố ý, theo quy tắc cứng 1-3, 8): thay đổi cũ ở core/, experiments/, outputs/**, project_yolov13/**; file *.pt; các file nén.
