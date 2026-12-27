@@ -1,4 +1,4 @@
-# Do Resource-Exhaustion Attacks Through NMS Really Slow a Detector? A Pinned-Core CPU Measurement Study
+# From Candidate Count to Latency: A Controlled CPU Study of NMS Resource-Exhaustion Attacks on Object Detectors
 
 Code, preregistrations, raw timing records and analysis scripts for the paper of the same title.
 
