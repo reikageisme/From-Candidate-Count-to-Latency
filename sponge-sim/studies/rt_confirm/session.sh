@@ -21,6 +21,8 @@ quiet() { local t f a; for t in "${timers[@]}"; do systemctl is-active --quiet "
 dev=("39 xhci_hcd 1" "90 rtw88_pci 2" "64 enp8s0 3")                                    # số ngắt, thiết bị, lõi lúc khởi động: USB hệ thống, Wi-Fi, mạng dây
 place() { local s i n c; for s in "${dev[@]}"; do read -r i n c <<< "$s"; [ -d "/proc/irq/$i/$n" ] || return 1; echo "$c" | sudo -n tee "/proc/irq/$i/smp_affinity_list" > /dev/null || return 1; done; }
 where() { local s i n c; for s in "${dev[@]}"; do read -r i n c <<< "$s"; [ "$1" = yen ] && c=0; echo "$i $n cần $c đang $(cat "/proc/irq/$i/effective_affinity_list")"; [ "$(cat "/proc/irq/$i/effective_affinity_list")" = "$c" ] || return 1; done; }
+# Kernel chỉ dời ngắt khi thiết bị phát ngắt kế tiếp: gợi mỗi thiết bị hoạt động rồi chờ, tối đa 90 giây, TRƯỚC khi bấm giờ.
+settle() { local j; for j in $(seq 45); do where "$1" > /dev/null && return 0; sync; for d in enp8s0 wlp7s0; do ping -c 1 -W 1 -I "$d" 224.0.0.1 > /dev/null 2>&1 || true; done; sleep 1; done; return 1; }
 ordinary() { local t; irq_back; for t in ${stopped[@]+"${stopped[@]}"}; do sudo -n systemctl start "$t" || true; done; stopped=(); }
 fin() { [ -n "$cur" ] && { sudo -n "$py" "$lock" unlock "$cur" >> "$log" 2>&1 || say "mở khóa lỗi"; }; ordinary; sudo -n systemctl unmask --runtime sleep.target suspend.target hibernate.target > /dev/null 2>&1; say "đã trả lại máy"; }
 trap fin EXIT
@@ -41,7 +43,7 @@ for spec in "5 1,2,3,4,5 yen thuong thuong yen" "4 2,3,4,5 thuong yen yen thuong
   for env in $e1 $e2 $e3 $e4; do
     k=$((k + 1)); out="$root/cores$lv/${k}_$env"; mkdir -p "$out"; if [ "$env" = yen ]; then quiet; else ordinary; place || { say "đặt ngắt lỗi"; exit 4; }; fi
     cat /proc/interrupts > "$out/interrupts_truoc.txt"; cat /proc/irq/[0-9]*/effective_affinity_list | sort | uniq -c > "$out/irq_effective.txt"
-    where "$env" > "$out/ngat_truoc.txt" || { say "ngắt sai chỗ trước cores$lv $k $env"; exit 4; }
+    settle "$env" || true; where "$env" > "$out/ngat_truoc.txt" || { say "ngắt sai chỗ trước cores$lv $k $env"; exit 4; }
     gate "$cpus" "$out/xung_truoc.log" || { say "gate trước lỗi cores$lv $k $env"; exit 4; }
     say "start stream cores$lv $k $env"
     (cd sponge-sim; "$py" -X utf8 "$q/stream.py" --run-dir "$out/run" --attacks-dir "$att" --attacks-index "$q/attacks_index_confirm.json" --order-seed $((14000 + lv * 10 + k)) "${sx[@]}" > "$out/run.log" 2>&1); rc=$?
