@@ -21,7 +21,7 @@ Phiên thử nhỏ trên điện thoại A36 (PREREG_RT_A36_20261230) chạy cù
 - 200 ảnh val2017 mới, chọn bằng luật ghi trong `images_confirm.json` (không trùng 100 ảnh của các phiên đo trước). Không loại ảnh nào.
 - Nhánh: clean_a, clean_b, overload_img (Overload riêng từng ảnh, cùng mã, 160 bước, L2 <= 35), inject_max (đúng bộ 2100 hộp rời nhau của full-01). Không đo lại hai nhiễu loạn chung: full-01 cho thấy chúng hầu như không tăng số ứng viên.
 - Đơn vị = ảnh × nhánh × backend × cap, 2 lần khởi động bỏ đi rồi 5 lần đo LIÊN TIẾP; thứ tự đơn vị xáo trong mỗi ảnh.
-- Môi trường YÊN (như full-01) và THƯỜNG (ngắt ở nơi hệ điều hành đặt, các timer fwupd / anacron / sysstat chạy; vẫn khóa xung, tắt SMT, tắt cập nhật apt). Mỗi mức lõi 4 lượt: 5 lõi Y T T Y, 4 lõi T Y Y T. Hai lượt cùng môi trường gộp thành 10 lần lặp.
+- Môi trường YÊN (như full-01) và THƯỜNG (ngắt USB hệ thống ở CPU 1, Wi-Fi ở CPU 2, mạng dây ở CPU 3, đúng nơi kernel đặt khi máy khởi động; các timer fwupd / anacron / sysstat chạy; vẫn khóa xung, tắt SMT, tắt cập nhật apt). Mỗi mức lõi 4 lượt: 5 lõi Y T T Y, 4 lõi T Y Y T. Hai lượt cùng môi trường gộp thành 10 lần lặp.
 
 **Endpoint chính:** DMR ở 33,3 ms và phán quyết "gây trễ hạn" theo đúng luật của full-01 (DMR sạch <= 1% và cận dưới 95% của mức tăng > 1 điểm phần trăm; bootstrap ảnh), cho từng ô backend × cap × mức lõi × môi trường.
 **Phụ:** p50/p95/p99, p99,9; mức tăng DMR và thời gian thêm; hiệu DMR THƯỜNG trừ YÊN ghép cặp theo ảnh, KTC 95%; số khung chậm ngoài NMS (dài hơn trung vị cùng backend × cap quá 5 ms).
@@ -44,6 +44,9 @@ Sai dự đoán nào cũng báo. Nếu P2 hoặc P3 sai ở kernel thư viện t
 Tạo nhiễu loạn một lần (index SHA-256 commit trước tag) → e2e và smoke (chỉ xem mã thoát, số khung, số ứng viên, không xem độ trễ) → commit, tag, push công khai → phiên `confirm-01`. Không loại khung nào; điểm tham chiếu lệch quá 3% được gắn cờ và báo.
 Phiên hỏng kỹ thuật được giữ, ghi `DEVIATIONS_RT_CONFIRM_20261229.md`, chạy lại với RUN_ID mới. Không đổi cấu hình, không tạo lại nhiễu loạn, không thêm ảnh sau khi thấy số. Trong lúc đo không SSH vào máy.
 Kết quả của phiên này KHÔNG gộp với full-01; hai phiên báo cạnh nhau.
+
+## Sửa trước tag
+`smoke-1` (1 ảnh, không đọc độ trễ) cho thấy trả mặt nạ gốc không làm ngắt rời CPU 0, nên hai môi trường giống nhau. Đã sửa: đặt ngắt vào lõi lúc khởi động và kiểm vị trí trước, sau mỗi lượt; sai chỗ thì phiên dừng. Trong lúc đo không ai dùng mạng, nên lượng ngắt ở THƯỜNG là của máy để không.
 
 ## Phân tích
 `studies/rt_confirm/analyze_confirm.py` (dùng nguyên `analyse` của full-01), kiểm bằng `tests/test_rt_confirm_analysis.py`; commit trước tag.
