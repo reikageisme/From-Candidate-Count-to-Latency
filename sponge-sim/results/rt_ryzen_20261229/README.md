@@ -22,7 +22,7 @@ Máy: Ryzen 5 5500 khóa 3,6 GHz, YOLOv8n 320 px, FP32, 50 ảnh val2017. Thời
   **Đã thử trực tiếp** (luật đọc đẩy lên trước khi chạy, `diagnostics/`): khung chậm 29/30 000 khi ngay trước là NMS khoảng 7 ms, 0/30 000 khi không có, và còn 1/30 000 khi bắt luồng phụ không ngủ (`OMP_WAIT_POLICY=ACTIVE`). Giả thuyết được ủng hộ.
   Hệ quả thiết kế: khối Latin vòng giữ gần như cố định lời gọi liền trước của từng backend, nên các khung này không rơi đều giữa các backend.
 - **Kết luận 3 mới đúng cho máy đã giảm nhiễu.** Ở dữ liệu 04/12 (cùng máy, không dồn ngắt phần cứng khỏi lõi đo, thiết kế khác), `batched_nms` trễ 1 đến 5% số khung khi bơm từ 100 ứng viên, `nms` tới 0,5%, Ultralytics tới 2,5%.
-  Chưa chứng minh khác biệt là do ngắt. Phiên xác nhận trên 200 ảnh mới, chạy cả hai môi trường, đang được chuẩn bị (`prereg/PREREG_RT_CONFIRM_20261229.md`).
+  Chưa chứng minh khác biệt là do ngắt. Phiên xác nhận trên 200 ảnh mới, chạy cả hai môi trường, đã xong 30/12: `../rt_confirm_20261229/README.md`. Kết quả 2 lặp lại; ở kernel thư viện có khung trễ hiếm khi bơm 2100 (tối đa 0,25%), không khác rõ giữa hai môi trường.
 - Vòng lặp PyTorch là cài đặt tham chiếu; kết quả 2 không áp dụng cho pipeline dùng kernel thư viện.
 - Một máy, một mô hình, 50 ảnh. Overload từng ảnh là white-box và là biến thể thích ứng, không phải tái lập bài gốc.
 
