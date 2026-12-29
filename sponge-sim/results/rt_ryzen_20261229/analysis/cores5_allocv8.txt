@@ -1,0 +1,16 @@
+torch_pure|None      sạch p50 20.3 p95 21.2 p99 21.6 trễ 0.0% kịp=True
+   overload         N 21 p50 20.2 p95 21.2 p99 21.4 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   phantom_sponges  N 17 p50 20.2 p95 21.0 p99 21.2 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   clean_reuse      N 21 p50 20.2 p95 21.2 p99 21.4 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+tv_batched|None      sạch p50 20.1 p95 20.9 p99 21.2 trễ 0.0% kịp=True
+   overload         N 21 p50 20.1 p95 20.8 p99 21.1 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   phantom_sponges  N 17 p50 20.1 p95 20.8 p99 21.1 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   clean_reuse      N 21 p50 20.1 p95 20.7 p99 21.1 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+tv_nms|None          sạch p50 20.0 p95 20.8 p99 21.1 trễ 0.0% kịp=True
+   overload         N 21 p50 20.0 p95 20.8 p99 21.1 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   phantom_sponges  N 17 p50 20.0 p95 20.8 p99 21.0 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   clean_reuse      N 21 p50 20.0 p95 20.7 p99 21.0 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+ultra_native|None    sạch p50 20.4 p95 21.2 p99 21.5 trễ 0.0% kịp=True
+   overload         N 21 p50 20.4 p95 21.1 p99 21.3 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   phantom_sponges  N 17 p50 20.4 p95 21.2 p99 21.3 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   clean_reuse      N 21 p50 20.3 p95 21.0 p99 21.3 trễ 0.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False

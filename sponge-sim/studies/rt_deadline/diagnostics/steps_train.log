@@ -1,0 +1,8 @@
+same tensor as runner preprocessing: True
+images 24 skipped (no detection) 2 453s
+steps      clean 10 20 40 80 160
+q0.1 N [9.0, 69.0, 187.0, 381.0, 503.0, 577.0]
+q0.5 N [18.0, 203.0, 370.0, 598.0, 917.0, 1194.0]
+q0.9 N [51.0, 309.0, 456.0, 727.0, 1162.0, 1458.0]
+L2 at 160 steps: median 24.1 max 32.0
+exit=0

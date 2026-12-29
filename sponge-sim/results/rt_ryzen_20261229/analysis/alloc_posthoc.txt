@@ -1,0 +1,20 @@
+đơn vị 700
+mức page fault phổ biến [(12700, 4850), (21200, 3852), (20400, 1352), (23600, 1264), (26800, 629), (22000, 410), (21600, 350), (15900, 169), (18000, 147), (18800, 126), (19600, 106), (19100, 100)]
+đơn vị có số fault đổi >500 giữa các lần lặp: 143
+overload 250 | fault mức: [(21000.0, 75), (13000.0, 67), (20000.0, 32), (22000.0, 20), (24000.0, 20)] | trung bình ms: {'tot': 314.71, 'fwd': 299.51, 'dec': 4.5, 'flt': 0.19, 'nms': 8.48, 'rest': 2.03}
+phantom_sponges 250 | fault mức: [(13000.0, 81), (21000.0, 65), (20000.0, 37), (24000.0, 28), (22000.0, 11)] | trung bình ms: {'tot': 314.11, 'fwd': 298.72, 'dec': 4.42, 'flt': 0.18, 'nms': 8.89, 'rest': 1.85}
+sạch dùng lại 100 | fault mức: [(13000.0, 65), (21000.0, 30), (20000.0, 3), (22000.0, 1), (14000.0, 1)] | trung bình ms: {'tot': 298.51, 'fwd': 293.01, 'dec': 4.28, 'flt': 0.11, 'nms': 0.13, 'rest': 0.96}
+sạch bản sao 100 | fault mức: [(13000.0, 44), (21000.0, 23), (20000.0, 11), (24000.0, 10), (22000.0, 6)] | trung bình ms: {'tot': 303.37, 'fwd': 297.28, 'dec': 4.34, 'flt': 0.11, 'nms': 0.13, 'rest': 1.51}
+mức fault 13000.0 n 257 forward trung vị 287.6
+mức fault 21000.0 n 193 forward trung vị 303.0
+mức fault 20000.0 n 83 forward trung vị 300.8
+mức fault 24000.0 n 58 forward trung vị 309.7
+mức fault 22000.0 n 38 forward trung vị 304.6
+mức fault 27000.0 n 31 forward trung vị 316.7
+Spearman fault~forward 0.954
+overload tỷ lệ đơn vị fault = 0: 0 / 250 ; forward ở mức chậm (> 275 ms): 1.0 ; min-max fwd 285.3 317.3
+phantom_sponges tỷ lệ đơn vị fault = 0: 0 / 250 ; forward ở mức chậm (> 275 ms): 1.0 ; min-max fwd 284.7 317.1
+sạch dùng lại tỷ lệ đơn vị fault = 0: 0 / 100 ; forward ở mức chậm (> 275 ms): 1.0 ; min-max fwd 285.2 304.7
+sạch bản sao tỷ lệ đơn vị fault = 0: 0 / 100 ; forward ở mức chậm (> 275 ms): 1.0 ; min-max fwd 286.0 317.2
+nửa 1 {'attack': 315.8, 'clean_reuse': 298.6, 'clean': 302.7}
+nửa 2 {'clean': 304.0, 'clean_reuse': 298.5, 'attack': 313.1}

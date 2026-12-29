@@ -1,0 +1,11 @@
+cores5/rt25 {'pin': 1, 'perturbations': 1, 'inject': 1, 'reference': 11, 'frame': 112000, 'pin_end': 1} số lần/ô {20} tổng công đoạn lệch >50us: 0 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 2 [('ultra_native|None', 'inject_max', 37.8), ('tv_batched|300', 'inject_max', 38.3)]
+cores5/rt01 {'pin': 1, 'perturbations': 1, 'inject': 1, 'reference': 11, 'frame': 56000, 'pin_end': 1} số lần/ô {10} tổng công đoạn lệch >50us: 0 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 3 [('torch_pure|None', 'inject_max', 54.9), ('ultra_native|300', 'clean_a', 54.1), ('tv_batched|300', 'overload_img', 49.0)]
+cores5/allocv8 {'pin': 1, 'perturbations': 1, 'reference': 11, 'frame': 56000, 'pin_end': 1} số lần/ô {20} tổng công đoạn lệch >50us: 0 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 0 []
+cores4/rt25 {'pin': 1, 'perturbations': 1, 'inject': 1, 'reference': 11, 'frame': 112000, 'pin_end': 1} số lần/ô {20} tổng công đoạn lệch >50us: 0 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 7 [('tv_batched|None', 'inject_max', 51.3), ('ultra_native|300', 'inject_max', 65.4), ('ultra_native|300', 'overload_img', 53.3), ('tv_batched|300', 'inject_max', 39.6), ('ultra_native|300', 'inject_max', 45.6), ('tv_batched|None', 'inject_max', 36.2), ('tv_batched|300', 'inject_max', 62.5)]
+cores4/rt01 {'pin': 1, 'perturbations': 1, 'inject': 1, 'reference': 11, 'frame': 56000, 'pin_end': 1} số lần/ô {10} tổng công đoạn lệch >50us: 0 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 3 [('tv_batched|None', 'inject_max', 34.9), ('ultra_native|300', 'inject_max', 34.4), ('tv_batched|300', 'phantom_sponges', 40.7)]
+cores1/allocv5 {'pin': 1, 'perturbations': 1, 'reference': 11, 'frame': 14000, 'pin_end': 1} số lần/ô {20} tổng công đoạn lệch >50us: 8423 số vào NMS không ổn định: 0 khung có phần NGOÀI NMS > 33,3 ms: 0 []
+so khớp 900 giá trị, lệch 0
+cores5/rt25 ảnh có DMR=100%: 7 0%: 42 giữa: 1 N nhỏ nhất của ảnh trễ: 1241 N lớn nhất của ảnh kịp: 1381
+cores4/rt25 ảnh có DMR=100%: 10 0%: 39 giữa: 1 N nhỏ nhất của ảnh trễ: 1241 N lớn nhất của ảnh kịp: 1381
+cores5/rt01 ảnh có DMR=100%: 36 0%: 12 giữa: 2 N nhỏ nhất của ảnh trễ: 1248 N lớn nhất của ảnh kịp: 1403
+cores4/rt01 ảnh có DMR=100%: 45 0%: 5 giữa: 0 N nhỏ nhất của ảnh trễ: 1167 N lớn nhất của ảnh kịp: 1386

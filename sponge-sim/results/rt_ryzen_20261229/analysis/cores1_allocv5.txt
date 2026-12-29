@@ -1,0 +1,4 @@
+tv_nms|None          sạch p50 307.8 p95 317.5 p99 325.5 trễ 100.0% kịp=False
+   overload         N 5578 p50 316.6 p95 331.5 p99 338.1 trễ 100.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   phantom_sponges  N 4812 p50 315.6 p95 330.6 p99 339.0 trễ 100.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False
+   clean_reuse      N 45 p50 293.1 p95 311.6 p99 312.4 trễ 100.0% (+0.0%, 0.0% đến 0.0%) gây trễ=False

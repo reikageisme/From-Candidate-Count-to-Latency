@@ -1,0 +1,12 @@
+A. one image repeated 122 steps (is the optimiser able to raise N at all?)
+0 clean 58 overload 734 (l2 20.4) phantom 1079 (l2 26.9)
+1 clean 11 overload 1135 (l2 21.8) phantom 759 (l2 25.5)
+2 clean 52 overload 743 (l2 21.6) phantom 968 (l2 25.0)
+3 clean 48 overload 693 (l2 13.4) phantom 950 (l2 26.9)
+4 clean 16 overload 1059 (l2 22.4) phantom 930 (l2 25.7)
+B. gradient magnitude of the two Phantom terms on clean images (l1*margin vs l2*area)
+mean|grad| margin 1.73e-07 area 1.26e-03 ratio 105184 ; sign of total agrees with margin 0.51
+C. objective actually moves in the right direction for the STORED universal perturbations, first 60 train images
+overload_seed0 objective clean 19.786 attacked 19.318 moved the intended way on 28/60
+phantom_sponges_seed0 objective clean 2.593 attacked 2.369 moved the intended way on 42/60
+exit=0
