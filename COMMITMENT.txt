@@ -1,0 +1,13 @@
+Commitment to a preregistration made before the measurement (Ryzen deadline session).
+Only hashes are published here; the files follow later in this repository.
+tag    prereg-rt-ryzen-20261229
+commit 3c647e5816898f87c3e88b8a47da9ab4c40fc469
+tag object 46fc03c64d401f096329c61e30e4bd22baea1575
+sha256:
+59d1005e8148d98769a131a1f1da3e682119baac266aab5e724becde32446bc3  sponge-sim/prereg/PREREG_RT_RYZEN_20261229.md
+5a555ab5fae45188c08775ede67326dcfe8f57b36de71e33c32be6cf6210ff80  sponge-sim/studies/rt_deadline/run.py
+b74f48b6c48b75ae9805fbf0ed1e6c48b304655ce01b01905e1a45c5d3a9266f  sponge-sim/studies/rt_deadline/analyze.py
+40aa3bee09edb253745dedb4298a24051c8f5468451a5f6d506c3d5f900b1eae  sponge-sim/studies/rt_deadline/gen_attacks.py
+95010db4f64d1a72813ff95a53f9a2d86bf154664afc6f72863d968724fe32f0  sponge-sim/studies/rt_deadline/attacks_index.json
+04058f90bf766098c6ab9c2492b26db470c2a669ed3b291a75918d006685ac2a  sponge-sim/studies/rt_deadline/attacks_index_img.json
+82a556655ba43db29767f0e5aecd87f7caefb5b0c92209d99967da11508a2de4  sponge-sim/studies/linux_profile/rt_session.sh
