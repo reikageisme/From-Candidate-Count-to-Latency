@@ -13,6 +13,9 @@ Phiên `full-01` (PREREG_RT_RYZEN_20261229) để lại ba chỗ yếu:
 **Chẩn đoán đã thấy trước khi chốt bản này** (`full-diag-01`, luật đọc viết trước ở `results/rt_ryzen_20261229/diagnostics/`): khung sạch bị kéo dài quá 5 ms ở 29/30000 lần khi ngay trước là NMS dài khoảng 7 ms, 0/30000 khi không có;
 với `OMP_WAIT_POLICY=ACTIVE` còn 1/30000. Phần thời gian thêm xấp xỉ thời gian luồng xếp hàng chờ CPU (schedstat). Tỷ lệ khoảng 0,1% nên tự nó chưa đủ đẩy DMR qua 1%. Phiên này giữ chính sách OpenMP mặc định như full-01.
 
+**Số ứng viên của 200 ảnh mới, đã thấy trước khi đo** (ghi lúc tạo nhiễu loạn, `attacks_index_confirm.json`; không có độ trễ): ngưỡng 0,25 trung vị sạch 20, bị tấn công 1173,5 (543 đến 1760); 50 ảnh cũ là 21 và 1089 (676 đến 1952).
+Phiên thử nhỏ trên điện thoại A36 (PREREG_RT_A36_20261230) chạy cùng đêm; kết quả của nó không dùng để đổi gì trong bản này.
+
 ## Phần 1: dòng khung (`studies/rt_confirm/stream.py`)
 - Máy, khóa xung 3,6 GHz, biến glibc cố định, đồng hồ, bốn backend × {không cap, top-300}, ngưỡng 0,25: như full-01. 5 lõi {1..5} và 4 lõi {2..5}.
 - 200 ảnh val2017 mới, chọn bằng luật ghi trong `images_confirm.json` (không trùng 100 ảnh của các phiên đo trước). Không loại ảnh nào.
