@@ -1,0 +1,960 @@
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 320815966, "gap_ns": 3150, "release_ns": 3327497, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 324625769, "gap_ns": 3132889, "release_ns": 900, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 322404483, "gap_ns": 1650, "release_ns": 3189851, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 325061371, "gap_ns": 3254144, "release_ns": 810, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 321631795, "gap_ns": 1980, "release_ns": 3243073, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 324733154, "gap_ns": 3275005, "release_ns": 810, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 321684789, "gap_ns": 1690, "release_ns": 3274095, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 324713130, "gap_ns": 3579098, "release_ns": 920, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 321993350, "gap_ns": 1980, "release_ns": 3258794, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 325367949, "gap_ns": 3293135, "release_ns": 1010, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 322199348, "gap_ns": 1640, "release_ns": 3367149, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 326029716, "gap_ns": 3337177, "release_ns": 580, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 322209037, "gap_ns": 1830, "release_ns": 3318556, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 325980964, "gap_ns": 3361678, "release_ns": 840, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 322202505, "gap_ns": 1730, "release_ns": 3256583, "minflt": 22784}
+{"image_id": 139, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 325761101, "gap_ns": 3299965, "release_ns": 850, "minflt": 22784}
+{"image_id": 139, "arm": "None", "rep": 0, "v": "giu", "total_ns": 307706555, "gap_ns": 1730, "release_ns": 2757101, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 309669009, "gap_ns": 2736889, "release_ns": 1100, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 2, "v": "giu", "total_ns": 306434298, "gap_ns": 1700, "release_ns": 2837865, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 309033382, "gap_ns": 2834284, "release_ns": 1100, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 4, "v": "giu", "total_ns": 306655688, "gap_ns": 1820, "release_ns": 2831364, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 308950010, "gap_ns": 2751111, "release_ns": 780, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 6, "v": "giu", "total_ns": 305972677, "gap_ns": 1860, "release_ns": 2350, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 312820776, "gap_ns": 2920597, "release_ns": 760, "minflt": 20710}
+{"image_id": 139, "arm": "None", "rep": 8, "v": "giu", "total_ns": 308817438, "gap_ns": 2060, "release_ns": 2714408, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 309409416, "gap_ns": 2734770, "release_ns": 940, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 10, "v": "giu", "total_ns": 306298629, "gap_ns": 1920, "release_ns": 2744430, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 306655767, "gap_ns": 3090, "release_ns": 830, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 12, "v": "giu", "total_ns": 293878656, "gap_ns": 2350, "release_ns": 2909047, "minflt": 12736}
+{"image_id": 139, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 308466101, "gap_ns": 2775741, "release_ns": 1030, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 14, "v": "giu", "total_ns": 305520944, "gap_ns": 1920, "release_ns": 2737039, "minflt": 21184}
+{"image_id": 139, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 308938596, "gap_ns": 2733999, "release_ns": 840, "minflt": 21184}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 321546398, "gap_ns": 1850, "release_ns": 2884746, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 324949516, "gap_ns": 3276672, "release_ns": 1090, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 321130872, "gap_ns": 2461, "release_ns": 3072743, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 324631880, "gap_ns": 3029972, "release_ns": 940, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 321207841, "gap_ns": 2320, "release_ns": 3096594, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 323865480, "gap_ns": 2986759, "release_ns": 740, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 321193648, "gap_ns": 2150, "release_ns": 3017770, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 324199069, "gap_ns": 3126545, "release_ns": 990, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 320814548, "gap_ns": 1860, "release_ns": 3100914, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 324133334, "gap_ns": 3100174, "release_ns": 880, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 320736977, "gap_ns": 2500, "release_ns": 3020481, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 323532765, "gap_ns": 3103144, "release_ns": 1170, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 320490455, "gap_ns": 1610, "release_ns": 2875884, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 323668432, "gap_ns": 2929047, "release_ns": 900, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 320778187, "gap_ns": 1710, "release_ns": 3071912, "minflt": 21984}
+{"image_id": 139, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 323623108, "gap_ns": 2882134, "release_ns": 1040, "minflt": 21984}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 322753979, "gap_ns": 2360, "release_ns": 3524371, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 324878880, "gap_ns": 3549963, "release_ns": 850, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 321757636, "gap_ns": 2650, "release_ns": 3552033, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 324996836, "gap_ns": 3514691, "release_ns": 941, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 321215820, "gap_ns": 2720, "release_ns": 3563893, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 325227463, "gap_ns": 3519682, "release_ns": 830, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 321775377, "gap_ns": 2610, "release_ns": 3422047, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 325466361, "gap_ns": 3604515, "release_ns": 780, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 321864667, "gap_ns": 2330, "release_ns": 3606214, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 324589548, "gap_ns": 3529751, "release_ns": 730, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 321227277, "gap_ns": 2120, "release_ns": 3594733, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 324675675, "gap_ns": 3508740, "release_ns": 1320, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 321012535, "gap_ns": 2930, "release_ns": 3416166, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 324987747, "gap_ns": 3604714, "release_ns": 1171, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 321318030, "gap_ns": 2330, "release_ns": 3449148, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 324348797, "gap_ns": 3564042, "release_ns": 930, "minflt": 22784}
+{"image_id": 139, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 307906809, "gap_ns": 1841, "release_ns": 2971587, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 310484115, "gap_ns": 2887753, "release_ns": 840, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 307533759, "gap_ns": 1680, "release_ns": 2871832, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 311017535, "gap_ns": 2872963, "release_ns": 780, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 309323215, "gap_ns": 1600, "release_ns": 2881062, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 311357011, "gap_ns": 2883973, "release_ns": 830, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 308095162, "gap_ns": 1880, "release_ns": 2875022, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 312153435, "gap_ns": 2879702, "release_ns": 830, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 309649027, "gap_ns": 1850, "release_ns": 2877593, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 310881100, "gap_ns": 2953635, "release_ns": 720, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 307732601, "gap_ns": 2200, "release_ns": 2940545, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 311148681, "gap_ns": 2986747, "release_ns": 1030, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 308112802, "gap_ns": 1920, "release_ns": 2926734, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 311004974, "gap_ns": 2926824, "release_ns": 810, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 308106471, "gap_ns": 2090, "release_ns": 2958225, "minflt": 21984}
+{"image_id": 139, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 312463056, "gap_ns": 2861732, "release_ns": 1040, "minflt": 21984}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 323065673, "gap_ns": 1860, "release_ns": 3278769, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 326490672, "gap_ns": 3351272, "release_ns": 720, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 323149765, "gap_ns": 1520, "release_ns": 3354412, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 326618062, "gap_ns": 3385373, "release_ns": 790, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 322986404, "gap_ns": 2030, "release_ns": 3558420, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 326410912, "gap_ns": 3562030, "release_ns": 1120, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 322540639, "gap_ns": 1670, "release_ns": 3369772, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 326081105, "gap_ns": 3652324, "release_ns": 1210, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 322218984, "gap_ns": 2280, "release_ns": 3610632, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 325828205, "gap_ns": 3584421, "release_ns": 850, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 323044347, "gap_ns": 1670, "release_ns": 3322640, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 326231551, "gap_ns": 3465305, "release_ns": 900, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 321919200, "gap_ns": 1630, "release_ns": 3334561, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 325101458, "gap_ns": 3337291, "release_ns": 990, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 322375658, "gap_ns": 2370, "release_ns": 3536588, "minflt": 22784}
+{"image_id": 139, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 325754950, "gap_ns": 3292558, "release_ns": 830, "minflt": 22784}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 305614704, "gap_ns": 2610, "release_ns": 3230, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 305865485, "gap_ns": 2890, "release_ns": 1290, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 306096615, "gap_ns": 1571, "release_ns": 2570, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 305928508, "gap_ns": 3941, "release_ns": 1260, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 305815639, "gap_ns": 2400, "release_ns": 2901, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 306010251, "gap_ns": 2990, "release_ns": 1570, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 305850084, "gap_ns": 2460, "release_ns": 3010, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 305638365, "gap_ns": 3630, "release_ns": 1100, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 305833365, "gap_ns": 2350, "release_ns": 2750, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 305945578, "gap_ns": 3110, "release_ns": 690, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 305508250, "gap_ns": 1890, "release_ns": 2510, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 305590160, "gap_ns": 3700, "release_ns": 1080, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 306100275, "gap_ns": 2360, "release_ns": 2750, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 305665037, "gap_ns": 3490, "release_ns": 1650, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 305677659, "gap_ns": 1580, "release_ns": 2650, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 305731150, "gap_ns": 2560, "release_ns": 870, "minflt": 12736}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 319944230, "gap_ns": 1510, "release_ns": 2727893, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 324260109, "gap_ns": 3161531, "release_ns": 810, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 320242129, "gap_ns": 1841, "release_ns": 2708842, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 324409174, "gap_ns": 2939622, "release_ns": 700, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 320341475, "gap_ns": 1920, "release_ns": 2820007, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 324755677, "gap_ns": 3144660, "release_ns": 730, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 320677599, "gap_ns": 2290, "release_ns": 2958633, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 324538338, "gap_ns": 3082507, "release_ns": 860, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 320503031, "gap_ns": 1680, "release_ns": 2736943, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 324227785, "gap_ns": 2961943, "release_ns": 800, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 320345764, "gap_ns": 1540, "release_ns": 2938032, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 324545558, "gap_ns": 3186492, "release_ns": 5710, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 320555034, "gap_ns": 1590, "release_ns": 2715762, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 324225613, "gap_ns": 3125029, "release_ns": 890, "minflt": 21984}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 320520491, "gap_ns": 1921, "release_ns": 2686131, "minflt": 21171}
+{"image_id": 785, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 324740178, "gap_ns": 2982543, "release_ns": 970, "minflt": 21984}
+{"image_id": 785, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 292246576, "gap_ns": 1990, "release_ns": 3090, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 291518497, "gap_ns": 3090, "release_ns": 840, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 292048769, "gap_ns": 1560, "release_ns": 3280, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 291823138, "gap_ns": 2760, "release_ns": 800, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 291491287, "gap_ns": 1820, "release_ns": 2860, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 291424715, "gap_ns": 3080, "release_ns": 1150, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 291647114, "gap_ns": 1480, "release_ns": 2750, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 291915672, "gap_ns": 3230, "release_ns": 890, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 292296431, "gap_ns": 2040, "release_ns": 3360, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 291523500, "gap_ns": 3240, "release_ns": 900, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 291571738, "gap_ns": 1510, "release_ns": 3240, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 291729250, "gap_ns": 3270, "release_ns": 990, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 291484400, "gap_ns": 1720, "release_ns": 2591, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 291532942, "gap_ns": 3390, "release_ns": 930, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 291858761, "gap_ns": 1651, "release_ns": 2710, "minflt": 12736}
+{"image_id": 785, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 291354416, "gap_ns": 2930, "release_ns": 780, "minflt": 12736}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 325692418, "gap_ns": 1590, "release_ns": 2848276, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 329758024, "gap_ns": 3193610, "release_ns": 1090, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 325871856, "gap_ns": 2420, "release_ns": 2735942, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 329823216, "gap_ns": 3037763, "release_ns": 1080, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 325605904, "gap_ns": 2240, "release_ns": 2822614, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 329417970, "gap_ns": 2967181, "release_ns": 730, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 325496289, "gap_ns": 1990, "release_ns": 2598346, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 330216871, "gap_ns": 3151528, "release_ns": 980, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 325703269, "gap_ns": 2170, "release_ns": 2746182, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 330665849, "gap_ns": 3129977, "release_ns": 730, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 325856153, "gap_ns": 1330, "release_ns": 2831095, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 330009944, "gap_ns": 2935750, "release_ns": 860, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 326024360, "gap_ns": 2780, "release_ns": 2768382, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 329818863, "gap_ns": 3111456, "release_ns": 930, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 326022952, "gap_ns": 2330, "release_ns": 2979021, "minflt": 21171}
+{"image_id": 785, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 330371485, "gap_ns": 2984411, "release_ns": 900, "minflt": 21984}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 329677117, "gap_ns": 1651, "release_ns": 2763612, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 332645616, "gap_ns": 2664898, "release_ns": 820, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 329721421, "gap_ns": 2261, "release_ns": 2741420, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 332561192, "gap_ns": 2761471, "release_ns": 880, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 329646204, "gap_ns": 2470, "release_ns": 2737901, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 332559275, "gap_ns": 2770281, "release_ns": 700, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 329899214, "gap_ns": 2230, "release_ns": 2820614, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 332651095, "gap_ns": 2727750, "release_ns": 930, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 330129837, "gap_ns": 1460, "release_ns": 2546072, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 331953396, "gap_ns": 2485340, "release_ns": 860, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 329739247, "gap_ns": 2460, "release_ns": 2621405, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 332728930, "gap_ns": 2700428, "release_ns": 1230, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 329724186, "gap_ns": 1710, "release_ns": 2529591, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 332344631, "gap_ns": 2553152, "release_ns": 780, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 329838403, "gap_ns": 2170, "release_ns": 2794162, "minflt": 23584}
+{"image_id": 785, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 332416084, "gap_ns": 2775351, "release_ns": 880, "minflt": 23584}
+{"image_id": 785, "arm": "None", "rep": 0, "v": "giu", "total_ns": 300507455, "gap_ns": 1760, "release_ns": 2023431, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 302646841, "gap_ns": 1926958, "release_ns": 1080, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 2, "v": "giu", "total_ns": 300860789, "gap_ns": 2000, "release_ns": 1952128, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 302482538, "gap_ns": 2069863, "release_ns": 861, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 4, "v": "giu", "total_ns": 300452524, "gap_ns": 1660, "release_ns": 1940668, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 302602391, "gap_ns": 1975329, "release_ns": 980, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 6, "v": "giu", "total_ns": 300693003, "gap_ns": 1760, "release_ns": 1957639, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 302883503, "gap_ns": 1949258, "release_ns": 930, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 8, "v": "giu", "total_ns": 300229427, "gap_ns": 1600, "release_ns": 1939267, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 302543894, "gap_ns": 1981639, "release_ns": 950, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 10, "v": "giu", "total_ns": 300604794, "gap_ns": 1760, "release_ns": 2055822, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 302379474, "gap_ns": 1938077, "release_ns": 930, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 12, "v": "giu", "total_ns": 300460448, "gap_ns": 1960, "release_ns": 1995100, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 302249551, "gap_ns": 2044632, "release_ns": 1020, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 14, "v": "giu", "total_ns": 300654757, "gap_ns": 1910, "release_ns": 1939078, "minflt": 19188}
+{"image_id": 785, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 302838014, "gap_ns": 1986269, "release_ns": 1130, "minflt": 19188}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 330508535, "gap_ns": 2881095, "release_ns": 560, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 1, "v": "giu", "total_ns": 327687070, "gap_ns": 2671, "release_ns": 2764959, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 330481523, "gap_ns": 2734828, "release_ns": 710, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 3, "v": "giu", "total_ns": 327696793, "gap_ns": 1920, "release_ns": 2754459, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 330916728, "gap_ns": 2987379, "release_ns": 1010, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 5, "v": "giu", "total_ns": 328046357, "gap_ns": 2651, "release_ns": 2792911, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 330647850, "gap_ns": 2872774, "release_ns": 780, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 7, "v": "giu", "total_ns": 327765713, "gap_ns": 2280, "release_ns": 2959016, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 330851637, "gap_ns": 2685916, "release_ns": 930, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 9, "v": "giu", "total_ns": 327542286, "gap_ns": 1540, "release_ns": 2764230, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 331092005, "gap_ns": 2967617, "release_ns": 770, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 11, "v": "giu", "total_ns": 327966734, "gap_ns": 2190, "release_ns": 2792820, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 330811386, "gap_ns": 2903664, "release_ns": 890, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 13, "v": "giu", "total_ns": 327705872, "gap_ns": 1441, "release_ns": 2892434, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 331012764, "gap_ns": 2859603, "release_ns": 1100, "minflt": 24371}
+{"image_id": 802, "arm": "('overload', 0)", "rep": 15, "v": "giu", "total_ns": 328068637, "gap_ns": 1800, "release_ns": 2915725, "minflt": 24371}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 304036561, "gap_ns": 2920, "release_ns": 1240, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "giu", "total_ns": 303971064, "gap_ns": 2650, "release_ns": 2560, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 304238691, "gap_ns": 2870, "release_ns": 940, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "giu", "total_ns": 303887356, "gap_ns": 2160, "release_ns": 3000, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 305662397, "gap_ns": 2790, "release_ns": 800, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "giu", "total_ns": 304051996, "gap_ns": 1820, "release_ns": 2490, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 303754274, "gap_ns": 3430, "release_ns": 620, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "giu", "total_ns": 303896089, "gap_ns": 2310, "release_ns": 3281, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 304136286, "gap_ns": 4050, "release_ns": 1310, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "giu", "total_ns": 303825508, "gap_ns": 2470, "release_ns": 3630, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 304436282, "gap_ns": 3180, "release_ns": 1620, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "giu", "total_ns": 304257018, "gap_ns": 1760, "release_ns": 2560, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 304174263, "gap_ns": 3710, "release_ns": 1250, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "giu", "total_ns": 303993316, "gap_ns": 1980, "release_ns": 2410, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 304044526, "gap_ns": 4271, "release_ns": 1240, "minflt": 12736}
+{"image_id": 802, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "giu", "total_ns": 303782920, "gap_ns": 1700, "release_ns": 2330, "minflt": 12736}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 327828129, "gap_ns": 2725666, "release_ns": 1240, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 1, "v": "giu", "total_ns": 325102373, "gap_ns": 1410, "release_ns": 2714076, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 327862021, "gap_ns": 2720506, "release_ns": 950, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 3, "v": "giu", "total_ns": 324967170, "gap_ns": 2460, "release_ns": 2590771, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 327718475, "gap_ns": 2503407, "release_ns": 890, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 5, "v": "giu", "total_ns": 325658865, "gap_ns": 1920, "release_ns": 2493267, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 328632334, "gap_ns": 2457906, "release_ns": 1110, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 7, "v": "giu", "total_ns": 325366464, "gap_ns": 2440, "release_ns": 2666904, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 327808689, "gap_ns": 2520598, "release_ns": 730, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 9, "v": "giu", "total_ns": 324867298, "gap_ns": 2260, "release_ns": 2552509, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 327688385, "gap_ns": 2632922, "release_ns": 970, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 11, "v": "giu", "total_ns": 325019522, "gap_ns": 2420, "release_ns": 2704675, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 327613377, "gap_ns": 2510978, "release_ns": 890, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 13, "v": "giu", "total_ns": 325334534, "gap_ns": 1940, "release_ns": 2507927, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 328213016, "gap_ns": 2736296, "release_ns": 630, "minflt": 23584}
+{"image_id": 802, "arm": "('overload', 1)", "rep": 15, "v": "giu", "total_ns": 325216126, "gap_ns": 2300, "release_ns": 2717195, "minflt": 23584}
+{"image_id": 802, "arm": "None", "rep": 0, "v": "nhu_cu", "total_ns": 313043909, "gap_ns": 3269237, "release_ns": 920, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 1, "v": "giu", "total_ns": 310310345, "gap_ns": 1700, "release_ns": 3280297, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 2, "v": "nhu_cu", "total_ns": 313353753, "gap_ns": 3288857, "release_ns": 840, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 3, "v": "giu", "total_ns": 310634921, "gap_ns": 2030, "release_ns": 3399271, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 4, "v": "nhu_cu", "total_ns": 313705538, "gap_ns": 3396571, "release_ns": 850, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 5, "v": "giu", "total_ns": 310427291, "gap_ns": 1910, "release_ns": 3403261, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 6, "v": "nhu_cu", "total_ns": 313505246, "gap_ns": 3397501, "release_ns": 730, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 7, "v": "giu", "total_ns": 310232046, "gap_ns": 2040, "release_ns": 3395231, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 8, "v": "nhu_cu", "total_ns": 313687399, "gap_ns": 3337249, "release_ns": 1000, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 9, "v": "giu", "total_ns": 310004056, "gap_ns": 1940, "release_ns": 3312777, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 10, "v": "nhu_cu", "total_ns": 313705421, "gap_ns": 3323738, "release_ns": 830, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 11, "v": "giu", "total_ns": 309798570, "gap_ns": 1510, "release_ns": 3395531, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 12, "v": "nhu_cu", "total_ns": 313925859, "gap_ns": 3399580, "release_ns": 1110, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 13, "v": "giu", "total_ns": 310358346, "gap_ns": 1580, "release_ns": 3387000, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 14, "v": "nhu_cu", "total_ns": 313846648, "gap_ns": 3386050, "release_ns": 1100, "minflt": 22784}
+{"image_id": 802, "arm": "None", "rep": 15, "v": "giu", "total_ns": 310528060, "gap_ns": 1970, "release_ns": 3375320, "minflt": 22784}
+{"image_id": 802, "arm": "reuse", "rep": 0, "v": "nhu_cu", "total_ns": 316871505, "gap_ns": 2581869, "release_ns": 810, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 1, "v": "giu", "total_ns": 314545057, "gap_ns": 1890, "release_ns": 2543757, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 2, "v": "nhu_cu", "total_ns": 316947149, "gap_ns": 2574408, "release_ns": 1260, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 3, "v": "giu", "total_ns": 314170534, "gap_ns": 1970, "release_ns": 2548378, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 4, "v": "nhu_cu", "total_ns": 316611801, "gap_ns": 2560708, "release_ns": 820, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 5, "v": "giu", "total_ns": 314124993, "gap_ns": 1930, "release_ns": 2540767, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 6, "v": "nhu_cu", "total_ns": 317206661, "gap_ns": 2555688, "release_ns": 1070, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 7, "v": "giu", "total_ns": 314514895, "gap_ns": 1891, "release_ns": 2544777, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 8, "v": "nhu_cu", "total_ns": 317313116, "gap_ns": 2558867, "release_ns": 800, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 9, "v": "giu", "total_ns": 314831371, "gap_ns": 1810, "release_ns": 2548658, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 10, "v": "nhu_cu", "total_ns": 317318186, "gap_ns": 2562868, "release_ns": 900, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 11, "v": "giu", "total_ns": 314770842, "gap_ns": 2001, "release_ns": 2546007, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 12, "v": "nhu_cu", "total_ns": 317226625, "gap_ns": 2576039, "release_ns": 820, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 13, "v": "giu", "total_ns": 314877365, "gap_ns": 1830, "release_ns": 2546497, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 14, "v": "nhu_cu", "total_ns": 317471528, "gap_ns": 2573988, "release_ns": 1060, "minflt": 23584}
+{"image_id": 802, "arm": "reuse", "rep": 15, "v": "giu", "total_ns": 314925719, "gap_ns": 1760, "release_ns": 2540316, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 324123730, "gap_ns": 2414822, "release_ns": 940, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "giu", "total_ns": 321880805, "gap_ns": 1631, "release_ns": 2447093, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 320556588, "gap_ns": 2411051, "release_ns": 930, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "giu", "total_ns": 321374860, "gap_ns": 2940, "release_ns": 2722793, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 324131554, "gap_ns": 2714352, "release_ns": 820, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "giu", "total_ns": 321331841, "gap_ns": 2860, "release_ns": 2835557, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 324061773, "gap_ns": 2513655, "release_ns": 850, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "giu", "total_ns": 321569229, "gap_ns": 1700, "release_ns": 2592898, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 323902701, "gap_ns": 2529455, "release_ns": 880, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "giu", "total_ns": 321690775, "gap_ns": 1870, "release_ns": 2645430, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 323767633, "gap_ns": 2499295, "release_ns": 740, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "giu", "total_ns": 321376229, "gap_ns": 2390, "release_ns": 2764794, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 323391340, "gap_ns": 2808196, "release_ns": 820, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "giu", "total_ns": 321396105, "gap_ns": 2580, "release_ns": 2740983, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 324019332, "gap_ns": 2630619, "release_ns": 850, "minflt": 23584}
+{"image_id": 802, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "giu", "total_ns": 321133957, "gap_ns": 2000, "release_ns": 2824356, "minflt": 23584}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 292514365, "gap_ns": 2880, "release_ns": 600, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 1, "v": "giu", "total_ns": 291993095, "gap_ns": 1620, "release_ns": 2500, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 293111826, "gap_ns": 2970, "release_ns": 660, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 3, "v": "giu", "total_ns": 292809426, "gap_ns": 1650, "release_ns": 3100, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 292541078, "gap_ns": 3090, "release_ns": 810, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 5, "v": "giu", "total_ns": 293247435, "gap_ns": 1760, "release_ns": 3080, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 292822618, "gap_ns": 2790, "release_ns": 1180, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 7, "v": "giu", "total_ns": 292139036, "gap_ns": 1670, "release_ns": 2790, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 293198226, "gap_ns": 2550, "release_ns": 700, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 9, "v": "giu", "total_ns": 292862124, "gap_ns": 2020, "release_ns": 2870, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 292384815, "gap_ns": 3360, "release_ns": 640, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 11, "v": "giu", "total_ns": 293678128, "gap_ns": 1890, "release_ns": 2720, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 289603246, "gap_ns": 2600, "release_ns": 510, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 13, "v": "giu", "total_ns": 291487353, "gap_ns": 1681, "release_ns": 2350, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 293299107, "gap_ns": 2920, "release_ns": 630, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 0)", "rep": 15, "v": "giu", "total_ns": 294901166, "gap_ns": 1970, "release_ns": 2930, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 318625274, "gap_ns": 2736052, "release_ns": 890, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "giu", "total_ns": 316425331, "gap_ns": 1930, "release_ns": 2745792, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 319166366, "gap_ns": 2737302, "release_ns": 1320, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "giu", "total_ns": 316661513, "gap_ns": 1950, "release_ns": 2741792, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 318996441, "gap_ns": 2773113, "release_ns": 990, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "giu", "total_ns": 316717397, "gap_ns": 2050, "release_ns": 2747912, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 318799524, "gap_ns": 2760742, "release_ns": 900, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "giu", "total_ns": 316009365, "gap_ns": 1790, "release_ns": 2745162, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 318907000, "gap_ns": 2770552, "release_ns": 1100, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "giu", "total_ns": 316530292, "gap_ns": 1850, "release_ns": 2752602, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 319109284, "gap_ns": 2762583, "release_ns": 970, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "giu", "total_ns": 316265575, "gap_ns": 1790, "release_ns": 2764573, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 319148792, "gap_ns": 2769133, "release_ns": 840, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "giu", "total_ns": 316250543, "gap_ns": 1780, "release_ns": 2758353, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 318837352, "gap_ns": 2772172, "release_ns": 820, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "giu", "total_ns": 316304639, "gap_ns": 1700, "release_ns": 2768693, "minflt": 24371}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 292992680, "gap_ns": 3120, "release_ns": 1000, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "giu", "total_ns": 292363787, "gap_ns": 1890, "release_ns": 2800, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 293112397, "gap_ns": 3520, "release_ns": 870, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "giu", "total_ns": 292935851, "gap_ns": 1910, "release_ns": 2660, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 293021684, "gap_ns": 3090, "release_ns": 1230, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "giu", "total_ns": 293726769, "gap_ns": 1860, "release_ns": 3051, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 293301669, "gap_ns": 3591, "release_ns": 680, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "giu", "total_ns": 292498329, "gap_ns": 2290, "release_ns": 2610, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 293157973, "gap_ns": 3310, "release_ns": 860, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "giu", "total_ns": 292638573, "gap_ns": 1860, "release_ns": 2750, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 292852046, "gap_ns": 3720, "release_ns": 960, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "giu", "total_ns": 293506080, "gap_ns": 1500, "release_ns": 3630, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 292888442, "gap_ns": 3290, "release_ns": 730, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "giu", "total_ns": 292346921, "gap_ns": 1580, "release_ns": 2620, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 293245964, "gap_ns": 3060, "release_ns": 781, "minflt": 12736}
+{"image_id": 872, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "giu", "total_ns": 292608231, "gap_ns": 1790, "release_ns": 2771, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 0, "v": "nhu_cu", "total_ns": 292387636, "gap_ns": 3330, "release_ns": 920, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 1, "v": "giu", "total_ns": 292643368, "gap_ns": 1890, "release_ns": 3200, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 2, "v": "nhu_cu", "total_ns": 292613148, "gap_ns": 3270, "release_ns": 1010, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 3, "v": "giu", "total_ns": 292877528, "gap_ns": 1680, "release_ns": 3291, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 4, "v": "nhu_cu", "total_ns": 292658599, "gap_ns": 3500, "release_ns": 750, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 5, "v": "giu", "total_ns": 293201444, "gap_ns": 1890, "release_ns": 3000, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 6, "v": "nhu_cu", "total_ns": 292610902, "gap_ns": 3140, "release_ns": 860, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 7, "v": "giu", "total_ns": 292669945, "gap_ns": 1760, "release_ns": 3121, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 8, "v": "nhu_cu", "total_ns": 292603311, "gap_ns": 3070, "release_ns": 710, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 9, "v": "giu", "total_ns": 292837574, "gap_ns": 1830, "release_ns": 3410, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 10, "v": "nhu_cu", "total_ns": 292603946, "gap_ns": 3310, "release_ns": 860, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 11, "v": "giu", "total_ns": 293091350, "gap_ns": 1800, "release_ns": 3100, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 12, "v": "nhu_cu", "total_ns": 292514697, "gap_ns": 3300, "release_ns": 780, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 13, "v": "giu", "total_ns": 292710103, "gap_ns": 2040, "release_ns": 3070, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 14, "v": "nhu_cu", "total_ns": 292298928, "gap_ns": 3540, "release_ns": 1190, "minflt": 12736}
+{"image_id": 872, "arm": "reuse", "rep": 15, "v": "giu", "total_ns": 292564116, "gap_ns": 2120, "release_ns": 3191, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 0, "v": "nhu_cu", "total_ns": 291125974, "gap_ns": 3370, "release_ns": 880, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 1, "v": "giu", "total_ns": 291341522, "gap_ns": 1880, "release_ns": 3081, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 2, "v": "nhu_cu", "total_ns": 291435485, "gap_ns": 3550, "release_ns": 1050, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 3, "v": "giu", "total_ns": 291557280, "gap_ns": 1900, "release_ns": 3550, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 4, "v": "nhu_cu", "total_ns": 291433940, "gap_ns": 3420, "release_ns": 1080, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 5, "v": "giu", "total_ns": 291348046, "gap_ns": 2220, "release_ns": 2930, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 6, "v": "nhu_cu", "total_ns": 291578705, "gap_ns": 3850, "release_ns": 1010, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 7, "v": "giu", "total_ns": 291605717, "gap_ns": 1870, "release_ns": 3400, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 8, "v": "nhu_cu", "total_ns": 291949203, "gap_ns": 3040, "release_ns": 970, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 9, "v": "giu", "total_ns": 291330740, "gap_ns": 1720, "release_ns": 2841, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 10, "v": "nhu_cu", "total_ns": 291299587, "gap_ns": 3400, "release_ns": 881, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 11, "v": "giu", "total_ns": 291177538, "gap_ns": 1870, "release_ns": 2980, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 12, "v": "nhu_cu", "total_ns": 291672557, "gap_ns": 3490, "release_ns": 1100, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 13, "v": "giu", "total_ns": 291536101, "gap_ns": 1570, "release_ns": 3060, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 14, "v": "nhu_cu", "total_ns": 291274352, "gap_ns": 3691, "release_ns": 850, "minflt": 12736}
+{"image_id": 872, "arm": "None", "rep": 15, "v": "giu", "total_ns": 291358719, "gap_ns": 1950, "release_ns": 2801, "minflt": 12736}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 318771932, "gap_ns": 2684267, "release_ns": 1020, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 1, "v": "giu", "total_ns": 316227550, "gap_ns": 1761, "release_ns": 2750600, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 318682814, "gap_ns": 2686637, "release_ns": 900, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 3, "v": "giu", "total_ns": 316403579, "gap_ns": 1820, "release_ns": 2691747, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 318886698, "gap_ns": 2742168, "release_ns": 1070, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 5, "v": "giu", "total_ns": 316802522, "gap_ns": 1710, "release_ns": 2697157, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 318758987, "gap_ns": 2754779, "release_ns": 770, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 7, "v": "giu", "total_ns": 316572658, "gap_ns": 1930, "release_ns": 2715367, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 318957744, "gap_ns": 2750329, "release_ns": 890, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 9, "v": "giu", "total_ns": 316361074, "gap_ns": 1710, "release_ns": 2707377, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 318726429, "gap_ns": 2761639, "release_ns": 1060, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 11, "v": "giu", "total_ns": 316663174, "gap_ns": 1790, "release_ns": 2714578, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 319351266, "gap_ns": 2761179, "release_ns": 1000, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 13, "v": "giu", "total_ns": 316610535, "gap_ns": 1620, "release_ns": 2721798, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 319111045, "gap_ns": 2768919, "release_ns": 940, "minflt": 24371}
+{"image_id": 872, "arm": "('overload', 1)", "rep": 15, "v": "giu", "total_ns": 316854912, "gap_ns": 1580, "release_ns": 2731667, "minflt": 24371}
+{"image_id": 1000, "arm": "reuse", "rep": 0, "v": "nhu_cu", "total_ns": 294597054, "gap_ns": 2910, "release_ns": 770, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 1, "v": "giu", "total_ns": 294094507, "gap_ns": 1870, "release_ns": 2720, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 2, "v": "nhu_cu", "total_ns": 294836434, "gap_ns": 2980, "release_ns": 1020, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 3, "v": "giu", "total_ns": 294317074, "gap_ns": 1890, "release_ns": 2590, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 4, "v": "nhu_cu", "total_ns": 294030619, "gap_ns": 3010, "release_ns": 750, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 5, "v": "giu", "total_ns": 294647351, "gap_ns": 1800, "release_ns": 2700, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 6, "v": "nhu_cu", "total_ns": 294700623, "gap_ns": 2780, "release_ns": 1200, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 7, "v": "giu", "total_ns": 294479575, "gap_ns": 1900, "release_ns": 2790, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 8, "v": "nhu_cu", "total_ns": 294534691, "gap_ns": 2910, "release_ns": 940, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 9, "v": "giu", "total_ns": 294638595, "gap_ns": 1660, "release_ns": 2940, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 10, "v": "nhu_cu", "total_ns": 293928406, "gap_ns": 2930, "release_ns": 960, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 11, "v": "giu", "total_ns": 294413471, "gap_ns": 1740, "release_ns": 2740, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 12, "v": "nhu_cu", "total_ns": 294556207, "gap_ns": 3090, "release_ns": 850, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 13, "v": "giu", "total_ns": 294453772, "gap_ns": 1790, "release_ns": 2990, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 14, "v": "nhu_cu", "total_ns": 294414708, "gap_ns": 3010, "release_ns": 710, "minflt": 12736}
+{"image_id": 1000, "arm": "reuse", "rep": 15, "v": "giu", "total_ns": 294435286, "gap_ns": 1740, "release_ns": 2490, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 300256357, "gap_ns": 3020, "release_ns": 740, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 1, "v": "giu", "total_ns": 301286113, "gap_ns": 2080, "release_ns": 2070, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 301119535, "gap_ns": 3030, "release_ns": 810, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 3, "v": "giu", "total_ns": 300326384, "gap_ns": 1580, "release_ns": 2270, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 300020803, "gap_ns": 3020, "release_ns": 950, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 5, "v": "giu", "total_ns": 299693041, "gap_ns": 2230, "release_ns": 2780, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 299199401, "gap_ns": 2950, "release_ns": 680, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 7, "v": "giu", "total_ns": 299736967, "gap_ns": 2020, "release_ns": 2300, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 299592162, "gap_ns": 3980, "release_ns": 1190, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 9, "v": "giu", "total_ns": 299469710, "gap_ns": 2320, "release_ns": 3080, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 299866466, "gap_ns": 3330, "release_ns": 800, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 11, "v": "giu", "total_ns": 299272775, "gap_ns": 1940, "release_ns": 2810, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 299131777, "gap_ns": 3780, "release_ns": 1130, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 13, "v": "giu", "total_ns": 299147455, "gap_ns": 2550, "release_ns": 3530, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 299193946, "gap_ns": 3680, "release_ns": 1210, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 0)", "rep": 15, "v": "giu", "total_ns": 299435505, "gap_ns": 2030, "release_ns": 2510, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 299704729, "gap_ns": 3120, "release_ns": 890, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 1, "v": "giu", "total_ns": 299356279, "gap_ns": 1950, "release_ns": 2540, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 299305809, "gap_ns": 2980, "release_ns": 930, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 3, "v": "giu", "total_ns": 300132788, "gap_ns": 1720, "release_ns": 2581, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 300193967, "gap_ns": 2660, "release_ns": 860, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 5, "v": "giu", "total_ns": 299800031, "gap_ns": 1660, "release_ns": 2441, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 300215095, "gap_ns": 3790, "release_ns": 880, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 7, "v": "giu", "total_ns": 299343354, "gap_ns": 1960, "release_ns": 2150, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 298994770, "gap_ns": 2860, "release_ns": 880, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 9, "v": "giu", "total_ns": 299500644, "gap_ns": 1900, "release_ns": 2610, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 299236885, "gap_ns": 3260, "release_ns": 780, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 11, "v": "giu", "total_ns": 299206966, "gap_ns": 1640, "release_ns": 2100, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 299279241, "gap_ns": 3650, "release_ns": 1330, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 13, "v": "giu", "total_ns": 299127356, "gap_ns": 2460, "release_ns": 2710, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 298983359, "gap_ns": 2880, "release_ns": 920, "minflt": 12736}
+{"image_id": 1000, "arm": "('overload', 1)", "rep": 15, "v": "giu", "total_ns": 299113839, "gap_ns": 2330, "release_ns": 3580, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "nhu_cu", "total_ns": 298837997, "gap_ns": 3230, "release_ns": 890, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "giu", "total_ns": 299015530, "gap_ns": 1620, "release_ns": 2650, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "nhu_cu", "total_ns": 299127475, "gap_ns": 2970, "release_ns": 680, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "giu", "total_ns": 299080716, "gap_ns": 2490, "release_ns": 3390, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "nhu_cu", "total_ns": 299395808, "gap_ns": 4190, "release_ns": 1110, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "giu", "total_ns": 299572205, "gap_ns": 2470, "release_ns": 3020, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "nhu_cu", "total_ns": 299328944, "gap_ns": 4150, "release_ns": 1080, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "giu", "total_ns": 299640802, "gap_ns": 1630, "release_ns": 3050, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "nhu_cu", "total_ns": 299190725, "gap_ns": 2780, "release_ns": 790, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "giu", "total_ns": 298990239, "gap_ns": 2560, "release_ns": 3780, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "nhu_cu", "total_ns": 299197195, "gap_ns": 3741, "release_ns": 1210, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "giu", "total_ns": 299664037, "gap_ns": 2860, "release_ns": 3030, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "nhu_cu", "total_ns": 299402117, "gap_ns": 3300, "release_ns": 680, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "giu", "total_ns": 299092871, "gap_ns": 2000, "release_ns": 2661, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "nhu_cu", "total_ns": 299295078, "gap_ns": 4050, "release_ns": 1050, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "giu", "total_ns": 299321579, "gap_ns": 2450, "release_ns": 2690, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "nhu_cu", "total_ns": 297163140, "gap_ns": 2910, "release_ns": 790, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "giu", "total_ns": 297020184, "gap_ns": 2270, "release_ns": 3090, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "nhu_cu", "total_ns": 298308748, "gap_ns": 2830, "release_ns": 1030, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "giu", "total_ns": 297188285, "gap_ns": 2510, "release_ns": 3200, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "nhu_cu", "total_ns": 297086701, "gap_ns": 3870, "release_ns": 1211, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "giu", "total_ns": 297341945, "gap_ns": 2110, "release_ns": 3270, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "nhu_cu", "total_ns": 297042885, "gap_ns": 2920, "release_ns": 1150, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "giu", "total_ns": 297402507, "gap_ns": 1770, "release_ns": 2890, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "nhu_cu", "total_ns": 297118637, "gap_ns": 2880, "release_ns": 790, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "giu", "total_ns": 297470184, "gap_ns": 1720, "release_ns": 2740, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "nhu_cu", "total_ns": 297195305, "gap_ns": 3200, "release_ns": 900, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "giu", "total_ns": 297111102, "gap_ns": 1840, "release_ns": 2780, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "nhu_cu", "total_ns": 297154504, "gap_ns": 2880, "release_ns": 740, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "giu", "total_ns": 297218881, "gap_ns": 2070, "release_ns": 2660, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "nhu_cu", "total_ns": 297198470, "gap_ns": 2860, "release_ns": 950, "minflt": 12736}
+{"image_id": 1000, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "giu", "total_ns": 297495445, "gap_ns": 1890, "release_ns": 2600, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 0, "v": "nhu_cu", "total_ns": 294452180, "gap_ns": 2810, "release_ns": 820, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 1, "v": "giu", "total_ns": 294806559, "gap_ns": 1780, "release_ns": 2640, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 2, "v": "nhu_cu", "total_ns": 293744873, "gap_ns": 2940, "release_ns": 780, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 3, "v": "giu", "total_ns": 294639956, "gap_ns": 1941, "release_ns": 2810, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 4, "v": "nhu_cu", "total_ns": 293968134, "gap_ns": 3510, "release_ns": 890, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 5, "v": "giu", "total_ns": 294510483, "gap_ns": 1550, "release_ns": 2730, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 6, "v": "nhu_cu", "total_ns": 294388897, "gap_ns": 3040, "release_ns": 910, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 7, "v": "giu", "total_ns": 294047672, "gap_ns": 1930, "release_ns": 2920, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 8, "v": "nhu_cu", "total_ns": 294392043, "gap_ns": 3020, "release_ns": 840, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 9, "v": "giu", "total_ns": 294334372, "gap_ns": 1830, "release_ns": 2660, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 10, "v": "nhu_cu", "total_ns": 294155055, "gap_ns": 3160, "release_ns": 910, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 11, "v": "giu", "total_ns": 294305736, "gap_ns": 1860, "release_ns": 2460, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 12, "v": "nhu_cu", "total_ns": 294500622, "gap_ns": 2730, "release_ns": 1100, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 13, "v": "giu", "total_ns": 294070134, "gap_ns": 1840, "release_ns": 2910, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 14, "v": "nhu_cu", "total_ns": 294237568, "gap_ns": 3310, "release_ns": 930, "minflt": 12736}
+{"image_id": 1000, "arm": "None", "rep": 15, "v": "giu", "total_ns": 294571980, "gap_ns": 1960, "release_ns": 2690, "minflt": 12736}
+{"image_id": 1503, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 308362495, "gap_ns": 1610, "release_ns": 3023273, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 311463831, "gap_ns": 3018243, "release_ns": 850, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 308404926, "gap_ns": 1741, "release_ns": 3039584, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 311334860, "gap_ns": 3005882, "release_ns": 1240, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 308450152, "gap_ns": 1490, "release_ns": 2942740, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 311628083, "gap_ns": 2937800, "release_ns": 750, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 308549860, "gap_ns": 1880, "release_ns": 2965090, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 311611205, "gap_ns": 2949850, "release_ns": 710, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 308328468, "gap_ns": 1380, "release_ns": 2973891, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 311557936, "gap_ns": 3052183, "release_ns": 930, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 308925638, "gap_ns": 1760, "release_ns": 3074514, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 311466332, "gap_ns": 3055313, "release_ns": 950, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 308476567, "gap_ns": 1780, "release_ns": 3061924, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 311355044, "gap_ns": 3058683, "release_ns": 990, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 308601901, "gap_ns": 1730, "release_ns": 3051364, "minflt": 21984}
+{"image_id": 1503, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 311437833, "gap_ns": 2961200, "release_ns": 700, "minflt": 21984}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 323074673, "gap_ns": 2351, "release_ns": 3483728, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 325728449, "gap_ns": 3173137, "release_ns": 1040, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 323069349, "gap_ns": 1650, "release_ns": 3194458, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 326391610, "gap_ns": 3307522, "release_ns": 1080, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 324690548, "gap_ns": 1530, "release_ns": 3452536, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 325998412, "gap_ns": 3468487, "release_ns": 720, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 323021961, "gap_ns": 1960, "release_ns": 3393544, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 325996336, "gap_ns": 3370304, "release_ns": 751, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 322875170, "gap_ns": 2330, "release_ns": 3528659, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 326185572, "gap_ns": 3445025, "release_ns": 910, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 323187415, "gap_ns": 1720, "release_ns": 3301501, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 326770446, "gap_ns": 3548750, "release_ns": 950, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 323439275, "gap_ns": 1490, "release_ns": 3555839, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 326601903, "gap_ns": 3505137, "release_ns": 950, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 322919110, "gap_ns": 2070, "release_ns": 3270070, "minflt": 22784}
+{"image_id": 1503, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 326584285, "gap_ns": 3261909, "release_ns": 760, "minflt": 22784}
+{"image_id": 1503, "arm": "None", "rep": 0, "v": "giu", "total_ns": 291923062, "gap_ns": 1360, "release_ns": 2785463, "minflt": 12736}
+{"image_id": 1503, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 308330750, "gap_ns": 2746432, "release_ns": 870, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 2, "v": "giu", "total_ns": 306518049, "gap_ns": 1570, "release_ns": 2748082, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 308767695, "gap_ns": 2843436, "release_ns": 770, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 4, "v": "giu", "total_ns": 306340369, "gap_ns": 1700, "release_ns": 2837154, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 308244562, "gap_ns": 2764982, "release_ns": 1270, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 6, "v": "giu", "total_ns": 305489830, "gap_ns": 1540, "release_ns": 2730301, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 305726847, "gap_ns": 3060, "release_ns": 920, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 8, "v": "giu", "total_ns": 291461837, "gap_ns": 1610, "release_ns": 2805854, "minflt": 12736}
+{"image_id": 1503, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 305535057, "gap_ns": 2910, "release_ns": 720, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 10, "v": "giu", "total_ns": 308610453, "gap_ns": 1690, "release_ns": 2911067, "minflt": 20710}
+{"image_id": 1503, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 307821208, "gap_ns": 2720751, "release_ns": 960, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 12, "v": "giu", "total_ns": 306298637, "gap_ns": 1560, "release_ns": 2843495, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 308763106, "gap_ns": 2824504, "release_ns": 950, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 14, "v": "giu", "total_ns": 305740743, "gap_ns": 1960, "release_ns": 2745411, "minflt": 21184}
+{"image_id": 1503, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 307147770, "gap_ns": 3450, "release_ns": 911, "minflt": 21184}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 301672054, "gap_ns": 2490, "release_ns": 2740, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 301580590, "gap_ns": 2990, "release_ns": 930, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 301821814, "gap_ns": 2181, "release_ns": 3360, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 301676239, "gap_ns": 2930, "release_ns": 840, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 301108228, "gap_ns": 1640, "release_ns": 2960, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 301445537, "gap_ns": 3081, "release_ns": 750, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 302002345, "gap_ns": 2440, "release_ns": 3100, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 301567181, "gap_ns": 2810, "release_ns": 920, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 303164240, "gap_ns": 2380, "release_ns": 2711, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 301920558, "gap_ns": 3570, "release_ns": 1230, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 301414631, "gap_ns": 2410, "release_ns": 3140, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 301707473, "gap_ns": 3490, "release_ns": 1070, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 301970135, "gap_ns": 1921, "release_ns": 2690, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 302070398, "gap_ns": 4230, "release_ns": 1060, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 302249471, "gap_ns": 1871, "release_ns": 3400, "minflt": 12736}
+{"image_id": 1503, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 301872388, "gap_ns": 3601, "release_ns": 1471, "minflt": 12736}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 324868030, "gap_ns": 2380, "release_ns": 3153213, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 329339827, "gap_ns": 3306629, "release_ns": 700, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 322436289, "gap_ns": 2430, "release_ns": 3614209, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 328802434, "gap_ns": 3679701, "release_ns": 960, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 325685491, "gap_ns": 2520, "release_ns": 3229536, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 329300059, "gap_ns": 3658930, "release_ns": 880, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 325237561, "gap_ns": 1920, "release_ns": 3285578, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 328648204, "gap_ns": 3404422, "release_ns": 1170, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 325586452, "gap_ns": 2530, "release_ns": 3563857, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 329566228, "gap_ns": 3771744, "release_ns": 940, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 325505704, "gap_ns": 1510, "release_ns": 3335920, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 328495572, "gap_ns": 3324899, "release_ns": 800, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 325535900, "gap_ns": 2020, "release_ns": 3736562, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 329714097, "gap_ns": 3695421, "release_ns": 720, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 325427307, "gap_ns": 1760, "release_ns": 3658410, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 329539245, "gap_ns": 3754043, "release_ns": 980, "minflt": 22784}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 320057450, "gap_ns": 1890, "release_ns": 3287867, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 323113820, "gap_ns": 3006828, "release_ns": 870, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 320167776, "gap_ns": 2190, "release_ns": 3363460, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 323405564, "gap_ns": 3217205, "release_ns": 1160, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 320085155, "gap_ns": 1840, "release_ns": 3378680, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 323481661, "gap_ns": 3074100, "release_ns": 1020, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 319888444, "gap_ns": 1920, "release_ns": 3140142, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 323769481, "gap_ns": 3387601, "release_ns": 890, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 320237052, "gap_ns": 1951, "release_ns": 3263936, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 323257928, "gap_ns": 3401800, "release_ns": 870, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 320516359, "gap_ns": 2080, "release_ns": 3225325, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 323885246, "gap_ns": 3455222, "release_ns": 780, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 320031208, "gap_ns": 1510, "release_ns": 3088340, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 323600504, "gap_ns": 3275147, "release_ns": 760, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 320448680, "gap_ns": 1970, "release_ns": 3435551, "minflt": 21984}
+{"image_id": 1503, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 323674182, "gap_ns": 3353329, "release_ns": 830, "minflt": 21984}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 328620266, "gap_ns": 2620, "release_ns": 2814671, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 332251263, "gap_ns": 3047158, "release_ns": 820, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 328794751, "gap_ns": 2160, "release_ns": 2957766, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 331638638, "gap_ns": 2840142, "release_ns": 890, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 329104446, "gap_ns": 2250, "release_ns": 2931444, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 331510684, "gap_ns": 2978627, "release_ns": 1140, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 329001118, "gap_ns": 1950, "release_ns": 2755109, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 331744596, "gap_ns": 2898093, "release_ns": 1000, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 328779030, "gap_ns": 2700, "release_ns": 2961575, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 331277416, "gap_ns": 2764349, "release_ns": 820, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 329176898, "gap_ns": 3000, "release_ns": 3006517, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 331678148, "gap_ns": 2745928, "release_ns": 850, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 329024438, "gap_ns": 2530, "release_ns": 3009237, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 331804487, "gap_ns": 2878912, "release_ns": 990, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 329397000, "gap_ns": 2140, "release_ns": 2864323, "minflt": 24371}
+{"image_id": 2157, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 331456160, "gap_ns": 3015207, "release_ns": 760, "minflt": 24371}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 307563211, "gap_ns": 1790, "release_ns": 2401, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 305970177, "gap_ns": 3930, "release_ns": 1180, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 306514995, "gap_ns": 2640, "release_ns": 3110, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 306057521, "gap_ns": 3320, "release_ns": 1280, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 306195550, "gap_ns": 1950, "release_ns": 2550, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 306915954, "gap_ns": 2780, "release_ns": 720, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 306241847, "gap_ns": 1940, "release_ns": 2260, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 305898037, "gap_ns": 4050, "release_ns": 1300, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 305988850, "gap_ns": 2521, "release_ns": 3620, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 306466404, "gap_ns": 4080, "release_ns": 1030, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 306017347, "gap_ns": 1960, "release_ns": 2810, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 305899593, "gap_ns": 2690, "release_ns": 810, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 306314796, "gap_ns": 2790, "release_ns": 3560, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 305724986, "gap_ns": 3270, "release_ns": 1010, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 306314952, "gap_ns": 3620, "release_ns": 2850, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 306277081, "gap_ns": 3220, "release_ns": 880, "minflt": 12736}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 325056805, "gap_ns": 2381, "release_ns": 2598813, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 327036251, "gap_ns": 2812480, "release_ns": 1100, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 324803132, "gap_ns": 1620, "release_ns": 2557381, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 326649241, "gap_ns": 2553371, "release_ns": 730, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 323992759, "gap_ns": 1550, "release_ns": 2606343, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 327450211, "gap_ns": 2586352, "release_ns": 1180, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 324452076, "gap_ns": 2110, "release_ns": 2657254, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 326857016, "gap_ns": 2733996, "release_ns": 830, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 324628037, "gap_ns": 2160, "release_ns": 2661644, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 326703403, "gap_ns": 2662215, "release_ns": 710, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 324113506, "gap_ns": 1840, "release_ns": 2420, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 313072686, "gap_ns": 2706516, "release_ns": 920, "minflt": 15936}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 325068706, "gap_ns": 2310, "release_ns": 2619223, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 326784896, "gap_ns": 2633363, "release_ns": 870, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 323816361, "gap_ns": 2190, "release_ns": 2657154, "minflt": 23584}
+{"image_id": 2157, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 326542557, "gap_ns": 2554340, "release_ns": 890, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 315540116, "gap_ns": 1870, "release_ns": 2420787, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 318112066, "gap_ns": 2426636, "release_ns": 1000, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 315352185, "gap_ns": 1940, "release_ns": 2555741, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 318185294, "gap_ns": 2408806, "release_ns": 810, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 315442388, "gap_ns": 1940, "release_ns": 2432977, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 318134681, "gap_ns": 2547661, "release_ns": 810, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 315480595, "gap_ns": 1760, "release_ns": 2402765, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 318016595, "gap_ns": 2411146, "release_ns": 780, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 315109833, "gap_ns": 1670, "release_ns": 2413336, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 317941498, "gap_ns": 2417926, "release_ns": 700, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 315741679, "gap_ns": 1950, "release_ns": 2416586, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 317881468, "gap_ns": 2420576, "release_ns": 1080, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 315537638, "gap_ns": 1980, "release_ns": 2412296, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 317678385, "gap_ns": 2423596, "release_ns": 990, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 315718738, "gap_ns": 2160, "release_ns": 2417365, "minflt": 23584}
+{"image_id": 2157, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 318417725, "gap_ns": 2524910, "release_ns": 1060, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 324529481, "gap_ns": 2080, "release_ns": 2488208, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 326323417, "gap_ns": 2360364, "release_ns": 890, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 319757861, "gap_ns": 2530, "release_ns": 2621462, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 326492118, "gap_ns": 2688374, "release_ns": 910, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 323177645, "gap_ns": 2211, "release_ns": 2496488, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 325742930, "gap_ns": 2412005, "release_ns": 1080, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 323547751, "gap_ns": 1920, "release_ns": 2408065, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 325900785, "gap_ns": 2587431, "release_ns": 860, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 323316101, "gap_ns": 1650, "release_ns": 2365324, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 325584551, "gap_ns": 2645743, "release_ns": 810, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 323490916, "gap_ns": 2241, "release_ns": 2364274, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 325671009, "gap_ns": 2426245, "release_ns": 870, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 323454330, "gap_ns": 2080, "release_ns": 2662553, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 325843594, "gap_ns": 2530239, "release_ns": 910, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 323764697, "gap_ns": 2560, "release_ns": 2462366, "minflt": 23584}
+{"image_id": 2157, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 326049666, "gap_ns": 2792737, "release_ns": 820, "minflt": 23584}
+{"image_id": 2157, "arm": "None", "rep": 0, "v": "giu", "total_ns": 311644504, "gap_ns": 1870, "release_ns": 3290492, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 314994729, "gap_ns": 3317123, "release_ns": 920, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 2, "v": "giu", "total_ns": 311729557, "gap_ns": 1670, "release_ns": 3328813, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 315168552, "gap_ns": 3340173, "release_ns": 890, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 4, "v": "giu", "total_ns": 311844306, "gap_ns": 1810, "release_ns": 3285702, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 315010795, "gap_ns": 3317913, "release_ns": 920, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 6, "v": "giu", "total_ns": 311447085, "gap_ns": 1640, "release_ns": 3359224, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 315278410, "gap_ns": 3334164, "release_ns": 960, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 8, "v": "giu", "total_ns": 311554274, "gap_ns": 2220, "release_ns": 3333753, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 315059315, "gap_ns": 3344683, "release_ns": 770, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 10, "v": "giu", "total_ns": 311605792, "gap_ns": 1810, "release_ns": 3290582, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 314874313, "gap_ns": 3349324, "release_ns": 930, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 12, "v": "giu", "total_ns": 311899026, "gap_ns": 1840, "release_ns": 3570530, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 314766346, "gap_ns": 3417726, "release_ns": 800, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 14, "v": "giu", "total_ns": 311327000, "gap_ns": 1780, "release_ns": 3327763, "minflt": 22784}
+{"image_id": 2157, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 315480296, "gap_ns": 3396285, "release_ns": 810, "minflt": 22784}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 325098159, "gap_ns": 1540, "release_ns": 2767385, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 328510261, "gap_ns": 3047514, "release_ns": 721, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 325503899, "gap_ns": 2280, "release_ns": 3096735, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 328426067, "gap_ns": 2805006, "release_ns": 750, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 325823244, "gap_ns": 1710, "release_ns": 2774965, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 328970131, "gap_ns": 3035334, "release_ns": 820, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 325596047, "gap_ns": 2050, "release_ns": 3123175, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 328621436, "gap_ns": 3065744, "release_ns": 910, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 326074028, "gap_ns": 1570, "release_ns": 2804016, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 328526233, "gap_ns": 2905480, "release_ns": 750, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 326180687, "gap_ns": 2170, "release_ns": 3049604, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 328765596, "gap_ns": 3066714, "release_ns": 760, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 325684971, "gap_ns": 2250, "release_ns": 3121355, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 328492123, "gap_ns": 3106205, "release_ns": 790, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 325427399, "gap_ns": 1940, "release_ns": 2913799, "minflt": 24371}
+{"image_id": 2299, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 330316319, "gap_ns": 2992481, "release_ns": 830, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 306436215, "gap_ns": 2100, "release_ns": 3080, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 306682723, "gap_ns": 3511, "release_ns": 1351, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 306528935, "gap_ns": 2340, "release_ns": 2810, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 306339469, "gap_ns": 3620, "release_ns": 1210, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 306205919, "gap_ns": 1520, "release_ns": 2090, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 305773858, "gap_ns": 4100, "release_ns": 1230, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 306132249, "gap_ns": 1920, "release_ns": 3320, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 306293811, "gap_ns": 3970, "release_ns": 1470, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 306030642, "gap_ns": 1470, "release_ns": 2500, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 306422975, "gap_ns": 3070, "release_ns": 740, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 306139856, "gap_ns": 2390, "release_ns": 3620, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 306301699, "gap_ns": 2900, "release_ns": 840, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 306411781, "gap_ns": 2000, "release_ns": 2980, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 306198514, "gap_ns": 4070, "release_ns": 1440, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 306610119, "gap_ns": 1430, "release_ns": 2490, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 306285024, "gap_ns": 3130, "release_ns": 1040, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 302678372, "gap_ns": 1820, "release_ns": 2250, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 302927719, "gap_ns": 3620, "release_ns": 1360, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 302771003, "gap_ns": 1920, "release_ns": 2760, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 302887545, "gap_ns": 3280, "release_ns": 1160, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 303035499, "gap_ns": 1740, "release_ns": 2050, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 303054140, "gap_ns": 3670, "release_ns": 1590, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 302585195, "gap_ns": 1780, "release_ns": 2501, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 303118059, "gap_ns": 3030, "release_ns": 770, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 302979585, "gap_ns": 2350, "release_ns": 2870, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 302791093, "gap_ns": 3800, "release_ns": 1480, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 302430796, "gap_ns": 1590, "release_ns": 2400, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 302774906, "gap_ns": 3310, "release_ns": 1301, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 302805244, "gap_ns": 2370, "release_ns": 3270, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 302949318, "gap_ns": 2620, "release_ns": 1070, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 302934377, "gap_ns": 2060, "release_ns": 3140, "minflt": 12736}
+{"image_id": 2299, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 302782673, "gap_ns": 2710, "release_ns": 1150, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 0, "v": "giu", "total_ns": 291455690, "gap_ns": 1960, "release_ns": 2680, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 292127934, "gap_ns": 2621, "release_ns": 820, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 2, "v": "giu", "total_ns": 291600901, "gap_ns": 1740, "release_ns": 2770, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 291591311, "gap_ns": 2990, "release_ns": 830, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 4, "v": "giu", "total_ns": 291490197, "gap_ns": 1790, "release_ns": 2910, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 291672201, "gap_ns": 2830, "release_ns": 810, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 6, "v": "giu", "total_ns": 291439374, "gap_ns": 1440, "release_ns": 2850, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 291157905, "gap_ns": 2720, "release_ns": 730, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 8, "v": "giu", "total_ns": 291646332, "gap_ns": 1710, "release_ns": 2390, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 291684859, "gap_ns": 3450, "release_ns": 1010, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 10, "v": "giu", "total_ns": 291810733, "gap_ns": 1530, "release_ns": 2870, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 291634795, "gap_ns": 2800, "release_ns": 950, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 12, "v": "giu", "total_ns": 291530962, "gap_ns": 1720, "release_ns": 3270, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 291438219, "gap_ns": 2820, "release_ns": 960, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 14, "v": "giu", "total_ns": 291282935, "gap_ns": 1730, "release_ns": 2750, "minflt": 12736}
+{"image_id": 2299, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 291377238, "gap_ns": 3390, "release_ns": 910, "minflt": 12736}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 326945909, "gap_ns": 2190, "release_ns": 2820574, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 330146690, "gap_ns": 2971089, "release_ns": 1010, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 326807770, "gap_ns": 1390, "release_ns": 2909237, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 329866533, "gap_ns": 2821634, "release_ns": 620, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 326981341, "gap_ns": 2050, "release_ns": 3024700, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 330026423, "gap_ns": 2887226, "release_ns": 1020, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 327117898, "gap_ns": 1930, "release_ns": 3000199, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 329966837, "gap_ns": 2679430, "release_ns": 750, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 327023980, "gap_ns": 2320, "release_ns": 2781842, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 330324700, "gap_ns": 2787713, "release_ns": 810, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 326889581, "gap_ns": 1970, "release_ns": 2982479, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 330740996, "gap_ns": 2999700, "release_ns": 980, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 327141822, "gap_ns": 2280, "release_ns": 2996779, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 330620489, "gap_ns": 3034161, "release_ns": 920, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 327372382, "gap_ns": 1930, "release_ns": 2892526, "minflt": 24371}
+{"image_id": 2299, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 330329653, "gap_ns": 3076161, "release_ns": 1070, "minflt": 24371}
+{"image_id": 2299, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 292882375, "gap_ns": 1690, "release_ns": 3210, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 292948757, "gap_ns": 2700, "release_ns": 760, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 292868224, "gap_ns": 1780, "release_ns": 2550, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 292709010, "gap_ns": 2720, "release_ns": 800, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 292445893, "gap_ns": 1840, "release_ns": 2680, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 292827881, "gap_ns": 2820, "release_ns": 650, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 292515881, "gap_ns": 2110, "release_ns": 2940, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 292762095, "gap_ns": 2791, "release_ns": 1080, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 293010684, "gap_ns": 1460, "release_ns": 2870, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 292882960, "gap_ns": 3190, "release_ns": 810, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 293019554, "gap_ns": 1490, "release_ns": 2920, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 292930160, "gap_ns": 2860, "release_ns": 1120, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 292508447, "gap_ns": 1730, "release_ns": 2590, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 292857218, "gap_ns": 2810, "release_ns": 780, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 292845881, "gap_ns": 1900, "release_ns": 2710, "minflt": 12736}
+{"image_id": 2299, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 292754533, "gap_ns": 2810, "release_ns": 710, "minflt": 12736}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 316001134, "gap_ns": 2351, "release_ns": 3473933, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 319283379, "gap_ns": 3235965, "release_ns": 990, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 315845187, "gap_ns": 1890, "release_ns": 3175234, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 318618937, "gap_ns": 3356759, "release_ns": 700, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 315747603, "gap_ns": 1950, "release_ns": 3390889, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 319747920, "gap_ns": 3487632, "release_ns": 1000, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 316216643, "gap_ns": 1770, "release_ns": 3200084, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 319766027, "gap_ns": 3253245, "release_ns": 790, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 316565394, "gap_ns": 2060, "release_ns": 3417760, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 319035655, "gap_ns": 3536714, "release_ns": 900, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 315899142, "gap_ns": 1991, "release_ns": 3645127, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 319198848, "gap_ns": 3262386, "release_ns": 771, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 315623734, "gap_ns": 1880, "release_ns": 3242495, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 319258997, "gap_ns": 3321877, "release_ns": 1020, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 316231829, "gap_ns": 2220, "release_ns": 3435100, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 319134085, "gap_ns": 3455331, "release_ns": 750, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 315098136, "gap_ns": 2020, "release_ns": 2974657, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 318292593, "gap_ns": 3041309, "release_ns": 820, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 315091770, "gap_ns": 2270, "release_ns": 3199784, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 318184984, "gap_ns": 3020007, "release_ns": 710, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 315414526, "gap_ns": 1680, "release_ns": 3228324, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 318417593, "gap_ns": 3113520, "release_ns": 590, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 315101054, "gap_ns": 1590, "release_ns": 3168832, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 317776372, "gap_ns": 2949456, "release_ns": 740, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 314998021, "gap_ns": 2050, "release_ns": 2888334, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 317895574, "gap_ns": 2905574, "release_ns": 710, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 315137122, "gap_ns": 2010, "release_ns": 3100990, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 317952024, "gap_ns": 3114141, "release_ns": 1070, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 315206055, "gap_ns": 2750, "release_ns": 2992356, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 318194480, "gap_ns": 3018808, "release_ns": 1130, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 315050687, "gap_ns": 2320, "release_ns": 2942035, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 318218899, "gap_ns": 3005957, "release_ns": 800, "minflt": 21984}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 318221726, "gap_ns": 2570, "release_ns": 3621395, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 322264074, "gap_ns": 3724407, "release_ns": 1110, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 318437390, "gap_ns": 1860, "release_ns": 3215823, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 322239280, "gap_ns": 3529142, "release_ns": 920, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 318905276, "gap_ns": 2590, "release_ns": 3459900, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 322488704, "gap_ns": 3365877, "release_ns": 910, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 318722655, "gap_ns": 1600, "release_ns": 3280315, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 322132548, "gap_ns": 3417199, "release_ns": 950, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 318505166, "gap_ns": 2170, "release_ns": 3511201, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 322544113, "gap_ns": 3611094, "release_ns": 770, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 318634135, "gap_ns": 2480, "release_ns": 3475820, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 322152708, "gap_ns": 3379407, "release_ns": 940, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 318842054, "gap_ns": 2550, "release_ns": 3421348, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 322212346, "gap_ns": 3346736, "release_ns": 880, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 318377677, "gap_ns": 1870, "release_ns": 3625854, "minflt": 22784}
+{"image_id": 2431, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 322304520, "gap_ns": 3523342, "release_ns": 850, "minflt": 22784}
+{"image_id": 2431, "arm": "None", "rep": 0, "v": "giu", "total_ns": 305351381, "gap_ns": 1710, "release_ns": 2770010, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 304725893, "gap_ns": 2910, "release_ns": 760, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 2, "v": "giu", "total_ns": 290939687, "gap_ns": 1700, "release_ns": 2760519, "minflt": 12736}
+{"image_id": 2431, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 307749127, "gap_ns": 2838832, "release_ns": 810, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 4, "v": "giu", "total_ns": 305266176, "gap_ns": 1770, "release_ns": 2834761, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 307423050, "gap_ns": 2760349, "release_ns": 890, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 6, "v": "giu", "total_ns": 304724728, "gap_ns": 1790, "release_ns": 2724088, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 307621612, "gap_ns": 2831491, "release_ns": 910, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 8, "v": "giu", "total_ns": 305066504, "gap_ns": 1870, "release_ns": 2834321, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 307286339, "gap_ns": 2754818, "release_ns": 1000, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 10, "v": "giu", "total_ns": 304914192, "gap_ns": 1770, "release_ns": 2755549, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 304911171, "gap_ns": 3041, "release_ns": 1090, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 12, "v": "giu", "total_ns": 290191080, "gap_ns": 1540, "release_ns": 2832221, "minflt": 12736}
+{"image_id": 2431, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 307832323, "gap_ns": 2812190, "release_ns": 1030, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 14, "v": "giu", "total_ns": 304817977, "gap_ns": 1850, "release_ns": 2782289, "minflt": 21184}
+{"image_id": 2431, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 307192596, "gap_ns": 2724968, "release_ns": 710, "minflt": 21184}
+{"image_id": 2431, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 307433363, "gap_ns": 1960, "release_ns": 2959284, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 311037670, "gap_ns": 2946284, "release_ns": 880, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 307556951, "gap_ns": 1930, "release_ns": 2971874, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 310431049, "gap_ns": 2962734, "release_ns": 1320, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 307557679, "gap_ns": 2120, "release_ns": 2987385, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 310748840, "gap_ns": 2972754, "release_ns": 700, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 308068772, "gap_ns": 2100, "release_ns": 2967424, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 310509221, "gap_ns": 2962584, "release_ns": 5660, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 307644260, "gap_ns": 1570, "release_ns": 3094058, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 311223811, "gap_ns": 3082097, "release_ns": 1050, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 307800293, "gap_ns": 1940, "release_ns": 3118668, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 310569000, "gap_ns": 3074947, "release_ns": 980, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 307732060, "gap_ns": 1921, "release_ns": 3068267, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 311109537, "gap_ns": 3081247, "release_ns": 1060, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 308057328, "gap_ns": 2020, "release_ns": 3066557, "minflt": 21984}
+{"image_id": 2431, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 311224377, "gap_ns": 3081058, "release_ns": 990, "minflt": 21984}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 315261879, "gap_ns": 1730, "release_ns": 3291573, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 319077432, "gap_ns": 3542900, "release_ns": 1010, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 315045336, "gap_ns": 1891, "release_ns": 3396746, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 317940373, "gap_ns": 3510859, "release_ns": 910, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 314809821, "gap_ns": 1820, "release_ns": 3421696, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 318356861, "gap_ns": 3399515, "release_ns": 970, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 315347099, "gap_ns": 1660, "release_ns": 3587271, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 318499883, "gap_ns": 3383525, "release_ns": 821, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 314994555, "gap_ns": 1980, "release_ns": 3557930, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 318059356, "gap_ns": 3401626, "release_ns": 820, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 314968672, "gap_ns": 3100, "release_ns": 3514548, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 317957726, "gap_ns": 3475378, "release_ns": 610, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 315305578, "gap_ns": 1860, "release_ns": 3374284, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 318430497, "gap_ns": 3385095, "release_ns": 880, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 314712452, "gap_ns": 2260, "release_ns": 3548250, "minflt": 22784}
+{"image_id": 2431, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 318581730, "gap_ns": 3423326, "release_ns": 860, "minflt": 22784}
+{"image_id": 2587, "arm": "reuse", "rep": 0, "v": "giu", "total_ns": 292108426, "gap_ns": 1610, "release_ns": 2550, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 1, "v": "nhu_cu", "total_ns": 291680296, "gap_ns": 2540, "release_ns": 930, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 2, "v": "giu", "total_ns": 292517807, "gap_ns": 1630, "release_ns": 2350, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 3, "v": "nhu_cu", "total_ns": 291703024, "gap_ns": 2570, "release_ns": 820, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 4, "v": "giu", "total_ns": 291574537, "gap_ns": 1600, "release_ns": 2430, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 5, "v": "nhu_cu", "total_ns": 291902519, "gap_ns": 2650, "release_ns": 1060, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 6, "v": "giu", "total_ns": 291675292, "gap_ns": 1840, "release_ns": 2720, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 7, "v": "nhu_cu", "total_ns": 291678682, "gap_ns": 2180, "release_ns": 910, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 8, "v": "giu", "total_ns": 291855977, "gap_ns": 1760, "release_ns": 2680, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 9, "v": "nhu_cu", "total_ns": 291625900, "gap_ns": 2751, "release_ns": 910, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 10, "v": "giu", "total_ns": 291719132, "gap_ns": 2030, "release_ns": 2480, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 11, "v": "nhu_cu", "total_ns": 292080477, "gap_ns": 2750, "release_ns": 840, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 12, "v": "giu", "total_ns": 291463924, "gap_ns": 1730, "release_ns": 2750, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 13, "v": "nhu_cu", "total_ns": 291464953, "gap_ns": 2840, "release_ns": 810, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 14, "v": "giu", "total_ns": 291598437, "gap_ns": 1570, "release_ns": 2680, "minflt": 12736}
+{"image_id": 2587, "arm": "reuse", "rep": 15, "v": "nhu_cu", "total_ns": 291713869, "gap_ns": 2750, "release_ns": 820, "minflt": 12736}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 0, "v": "giu", "total_ns": 315427060, "gap_ns": 1450, "release_ns": 2949692, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 319021897, "gap_ns": 3203079, "release_ns": 910, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 2, "v": "giu", "total_ns": 315938772, "gap_ns": 2420, "release_ns": 3023974, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 318804664, "gap_ns": 3006194, "release_ns": 1050, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 4, "v": "giu", "total_ns": 315535029, "gap_ns": 2520, "release_ns": 3016594, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 318465691, "gap_ns": 3066265, "release_ns": 850, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 6, "v": "giu", "total_ns": 315499821, "gap_ns": 1700, "release_ns": 2873909, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 318812848, "gap_ns": 2872370, "release_ns": 740, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 8, "v": "giu", "total_ns": 315698981, "gap_ns": 2130, "release_ns": 3057205, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 318148034, "gap_ns": 2889840, "release_ns": 1080, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 10, "v": "giu", "total_ns": 315695789, "gap_ns": 1860, "release_ns": 2885360, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 318543739, "gap_ns": 3022714, "release_ns": 930, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 12, "v": "giu", "total_ns": 315415518, "gap_ns": 1460, "release_ns": 2898110, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 318382702, "gap_ns": 3107386, "release_ns": 730, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 14, "v": "giu", "total_ns": 315772310, "gap_ns": 2121, "release_ns": 2880719, "minflt": 21984}
+{"image_id": 2587, "arm": "('overload', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 318229476, "gap_ns": 3031484, "release_ns": 900, "minflt": 21984}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 0, "v": "giu", "total_ns": 327929322, "gap_ns": 1740, "release_ns": 2680413, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 1, "v": "nhu_cu", "total_ns": 331138290, "gap_ns": 2805407, "release_ns": 850, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 2, "v": "giu", "total_ns": 328006884, "gap_ns": 2111, "release_ns": 2747826, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 3, "v": "nhu_cu", "total_ns": 331064117, "gap_ns": 2666004, "release_ns": 950, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 4, "v": "giu", "total_ns": 328914826, "gap_ns": 1560, "release_ns": 2657303, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 5, "v": "nhu_cu", "total_ns": 330855449, "gap_ns": 2889329, "release_ns": 760, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 6, "v": "giu", "total_ns": 327910487, "gap_ns": 2440, "release_ns": 2646173, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 7, "v": "nhu_cu", "total_ns": 332592775, "gap_ns": 2835168, "release_ns": 731, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 8, "v": "giu", "total_ns": 328435890, "gap_ns": 1910, "release_ns": 2724805, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 9, "v": "nhu_cu", "total_ns": 330455835, "gap_ns": 2497478, "release_ns": 930, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 10, "v": "giu", "total_ns": 328237933, "gap_ns": 2690, "release_ns": 2743325, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 11, "v": "nhu_cu", "total_ns": 332030717, "gap_ns": 2627622, "release_ns": 910, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 12, "v": "giu", "total_ns": 328137940, "gap_ns": 2310, "release_ns": 2761205, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 13, "v": "nhu_cu", "total_ns": 331180131, "gap_ns": 2804607, "release_ns": 900, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 14, "v": "giu", "total_ns": 328202869, "gap_ns": 2480, "release_ns": 2742555, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 1)", "rep": 15, "v": "nhu_cu", "total_ns": 331144160, "gap_ns": 2838378, "release_ns": 990, "minflt": 23584}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 0, "v": "giu", "total_ns": 301246129, "gap_ns": 2190, "release_ns": 2950, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 300707106, "gap_ns": 3010, "release_ns": 830, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 2, "v": "giu", "total_ns": 301075853, "gap_ns": 2090, "release_ns": 2800, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 301158735, "gap_ns": 3540, "release_ns": 1190, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 4, "v": "giu", "total_ns": 300945775, "gap_ns": 2280, "release_ns": 2790, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 301222686, "gap_ns": 3050, "release_ns": 1320, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 6, "v": "giu", "total_ns": 301271087, "gap_ns": 2350, "release_ns": 2900, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 301412390, "gap_ns": 2870, "release_ns": 860, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 8, "v": "giu", "total_ns": 301183314, "gap_ns": 2080, "release_ns": 3230, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 301031670, "gap_ns": 3410, "release_ns": 1410, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 10, "v": "giu", "total_ns": 301206674, "gap_ns": 2480, "release_ns": 3360, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 301345139, "gap_ns": 2920, "release_ns": 930, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 12, "v": "giu", "total_ns": 301084160, "gap_ns": 2090, "release_ns": 3161, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 301153452, "gap_ns": 3130, "release_ns": 840, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 14, "v": "giu", "total_ns": 301404313, "gap_ns": 2500, "release_ns": 2730, "minflt": 12736}
+{"image_id": 2587, "arm": "('phantom_sponges', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 301142050, "gap_ns": 3510, "release_ns": 1300, "minflt": 12736}
+{"image_id": 2587, "arm": "None", "rep": 0, "v": "giu", "total_ns": 300429030, "gap_ns": 1630, "release_ns": 2115618, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 1, "v": "nhu_cu", "total_ns": 302573408, "gap_ns": 2102017, "release_ns": 1030, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 2, "v": "giu", "total_ns": 299743021, "gap_ns": 1730, "release_ns": 2018805, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 3, "v": "nhu_cu", "total_ns": 302120166, "gap_ns": 1998644, "release_ns": 780, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 4, "v": "giu", "total_ns": 299887734, "gap_ns": 1770, "release_ns": 2104287, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 5, "v": "nhu_cu", "total_ns": 302187337, "gap_ns": 2182819, "release_ns": 1060, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 6, "v": "giu", "total_ns": 299891589, "gap_ns": 1580, "release_ns": 2030625, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 7, "v": "nhu_cu", "total_ns": 302000871, "gap_ns": 1990874, "release_ns": 1080, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 8, "v": "giu", "total_ns": 299950225, "gap_ns": 1390, "release_ns": 2083487, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 9, "v": "nhu_cu", "total_ns": 302117181, "gap_ns": 2191630, "release_ns": 1010, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 10, "v": "giu", "total_ns": 299974725, "gap_ns": 2200, "release_ns": 2028295, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 11, "v": "nhu_cu", "total_ns": 302071361, "gap_ns": 1982163, "release_ns": 970, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 12, "v": "giu", "total_ns": 300007476, "gap_ns": 1920, "release_ns": 2097316, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 13, "v": "nhu_cu", "total_ns": 302262336, "gap_ns": 2156418, "release_ns": 900, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 14, "v": "giu", "total_ns": 300110387, "gap_ns": 1550, "release_ns": 2026655, "minflt": 19188}
+{"image_id": 2587, "arm": "None", "rep": 15, "v": "nhu_cu", "total_ns": 301662700, "gap_ns": 1986774, "release_ns": 1140, "minflt": 19188}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 0, "v": "giu", "total_ns": 324845573, "gap_ns": 1700, "release_ns": 2378694, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 1, "v": "nhu_cu", "total_ns": 327598331, "gap_ns": 2408835, "release_ns": 840, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 2, "v": "giu", "total_ns": 324919304, "gap_ns": 2290, "release_ns": 2618920, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 3, "v": "nhu_cu", "total_ns": 328048588, "gap_ns": 2589389, "release_ns": 830, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 4, "v": "giu", "total_ns": 325935104, "gap_ns": 1990, "release_ns": 2622181, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 5, "v": "nhu_cu", "total_ns": 327453740, "gap_ns": 2607450, "release_ns": 1000, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 6, "v": "giu", "total_ns": 324802999, "gap_ns": 1500, "release_ns": 2336293, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 7, "v": "nhu_cu", "total_ns": 328409750, "gap_ns": 2384164, "release_ns": 1180, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 8, "v": "giu", "total_ns": 326404860, "gap_ns": 1570, "release_ns": 2482677, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 9, "v": "nhu_cu", "total_ns": 328779104, "gap_ns": 2354113, "release_ns": 810, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 10, "v": "giu", "total_ns": 325738577, "gap_ns": 1640, "release_ns": 2385914, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 11, "v": "nhu_cu", "total_ns": 328806633, "gap_ns": 2511327, "release_ns": 870, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 12, "v": "giu", "total_ns": 326754107, "gap_ns": 1900, "release_ns": 2296322, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 13, "v": "nhu_cu", "total_ns": 329242070, "gap_ns": 2623170, "release_ns": 720, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 14, "v": "giu", "total_ns": 325486152, "gap_ns": 1720, "release_ns": 2382094, "minflt": 23584}
+{"image_id": 2587, "arm": "('overload', 0)", "rep": 15, "v": "nhu_cu", "total_ns": 328025271, "gap_ns": 2748144, "release_ns": 960, "minflt": 23584}

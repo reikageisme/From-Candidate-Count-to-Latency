@@ -1,0 +1,51 @@
+cores4_1_macdinh     ngan n=7500 nối tiếp trước 0.00 ms | p50 20.57 p99 20.74 p99,9 20.97 max 21.3 | chậm 0
+cores4_1_macdinh     dai  n=7500 nối tiếp trước 7.12 ms | p50 20.61 p99 20.77 p99,9 26.97 max 54.5 | chậm 8
+cores4_2_ACTIVE      ngan n=7500 nối tiếp trước 0.00 ms | p50 20.78 p99 20.91 p99,9 21.14 max 21.3 | chậm 0
+cores4_2_ACTIVE      dai  n=7500 nối tiếp trước 6.98 ms | p50 20.81 p99 20.94 p99,9 21.31 max 21.5 | chậm 0
+cores4_3_ACTIVE      ngan n=7500 nối tiếp trước 0.00 ms | p50 20.57 p99 20.68 p99,9 20.90 max 21.1 | chậm 0
+cores4_3_ACTIVE      dai  n=7500 nối tiếp trước 6.99 ms | p50 20.61 p99 20.71 p99,9 20.99 max 21.2 | chậm 0
+cores4_4_macdinh     ngan n=7500 nối tiếp trước 0.00 ms | p50 20.59 p99 20.73 p99,9 20.96 max 21.3 | chậm 0
+cores4_4_macdinh     dai  n=7500 nối tiếp trước 6.98 ms | p50 20.63 p99 20.77 p99,9 23.18 max 59.5 | chậm 7
+cores5_1_macdinh     ngan n=7500 nối tiếp trước 0.00 ms | p50 19.05 p99 19.25 p99,9 19.31 max 19.5 | chậm 0
+cores5_1_macdinh     dai  n=7500 nối tiếp trước 6.97 ms | p50 19.09 p99 19.29 p99,9 24.44 max 60.5 | chậm 8
+cores5_2_ACTIVE      ngan n=7500 nối tiếp trước 0.00 ms | p50 18.78 p99 18.91 p99,9 19.10 max 19.6 | chậm 0
+cores5_2_ACTIVE      dai  n=7500 nối tiếp trước 6.97 ms | p50 18.82 p99 18.95 p99,9 19.27 max 31.5 | chậm 1
+cores5_3_ACTIVE      ngan n=7500 nối tiếp trước 0.00 ms | p50 19.06 p99 19.12 p99,9 19.36 max 19.4 | chậm 0
+cores5_3_ACTIVE      dai  n=7500 nối tiếp trước 6.97 ms | p50 19.08 p99 19.15 p99,9 19.40 max 19.5 | chậm 0
+cores5_4_macdinh     ngan n=7500 nối tiếp trước 0.00 ms | p50 19.05 p99 19.23 p99,9 19.45 max 19.9 | chậm 0
+cores5_4_macdinh     dai  n=7500 nối tiếp trước 6.99 ms | p50 19.08 p99 19.23 p99,9 22.00 max 56.1 | chậm 6
+cores4+cores5 mặc định dai (29, 30000) ngan (0, 30000) p = 3.700155695109351e-09 | ACTIVE dai (1, 30000) ngan (0, 30000) p so với mặc định = 5.7378357740394395e-08
+cores4 mặc định dai (15, 15000) ngan (0, 15000) p = 6.0821803657839874e-05 | ACTIVE dai (0, 15000) ngan (0, 15000) p so với mặc định = 6.0821803657839874e-05
+cores5 mặc định dai (14, 15000) ngan (0, 15000) p = 0.0001217004273646017 | ACTIVE dai (1, 15000) ngan (0, 15000) p so với mặc định = 0.000974001159235576
+ĐỌC THEO LUẬT: ỦNG HỘ
+khung chậm (khối, điều kiện, +ms, chờ CPU ms, co ảnh ms):
+   ('cores4_1_macdinh', 'dai', 16.6, 15.7, 2.9)
+   ('cores4_1_macdinh', 'dai', 33.9, 34.0, 17.0)
+   ('cores4_1_macdinh', 'dai', 22.3, 24.9, 2.8)
+   ('cores4_1_macdinh', 'dai', 19.8, 19.6, 18.6)
+   ('cores4_1_macdinh', 'dai', 6.4, 5.9, 2.9)
+   ('cores4_1_macdinh', 'dai', 17.1, 16.6, 18.7)
+   ('cores4_1_macdinh', 'dai', 10.3, 9.8, 3.0)
+   ('cores4_1_macdinh', 'dai', 7.3, 6.6, 8.8)
+   ('cores4_4_macdinh', 'dai', 6.9, 6.5, 8.8)
+   ('cores4_4_macdinh', 'dai', 9.7, 8.9, 3.2)
+   ('cores4_4_macdinh', 'dai', 35.8, 36.9, 20.3)
+   ('cores4_4_macdinh', 'dai', 27.3, 27.2, 18.3)
+   ('cores4_4_macdinh', 'dai', 13.2, 12.7, 14.9)
+   ('cores4_4_macdinh', 'dai', 38.9, 38.9, 4.2)
+   ('cores4_4_macdinh', 'dai', 8.7, 8.3, 10.5)
+   ('cores5_1_macdinh', 'dai', 5.4, 5.1, 7.3)
+   ('cores5_1_macdinh', 'dai', 41.5, 41.6, 18.5)
+   ('cores5_1_macdinh', 'dai', 18.5, 18.0, 3.0)
+   ('cores5_1_macdinh', 'dai', 12.7, 12.3, 14.1)
+   ('cores5_1_macdinh', 'dai', 21.8, 21.8, 18.2)
+   ('cores5_1_macdinh', 'dai', 34.5, 34.0, 3.3)
+   ('cores5_1_macdinh', 'dai', 9.9, 9.9, 12.1)
+   ('cores5_1_macdinh', 'dai', 6.1, 5.8, 8.0)
+   ('cores5_2_ACTIVE', 'dai', 12.7, 15.0, 12.6)
+   ('cores5_4_macdinh', 'dai', 14.0, 13.4, 15.2)
+   ('cores5_4_macdinh', 'dai', 26.3, 26.3, 17.1)
+   ('cores5_4_macdinh', 'dai', 37.0, 37.0, 18.8)
+   ('cores5_4_macdinh', 'dai', 14.2, 13.8, 15.9)
+   ('cores5_4_macdinh', 'dai', 15.3, 15.0, 16.7)
+   ('cores5_4_macdinh', 'dai', 31.9, 31.4, 2.6)

@@ -18,8 +18,11 @@ Máy: Ryzen 5 5500 khóa 3,6 GHz, YOLOv8n 320 px, FP32, 50 ảnh val2017. Thời
   Phiên 28/11 cho thấy page fault rơi vào nhánh sạch và che tấn công; lần này nhánh tấn công cũng bị page fault, và thời gian thêm đo được là 10,7 đến 11,3 ms (so với bản sao) hoặc 15,6 đến 16,2 ms (so với dùng lại tensor), so với 7,1 đến 10,0 ms khi cố định glibc.
   Điều đứng vững: với glibc mặc định, page fault làm lệch so sánh giữa các nhánh (tương quan hạng giữa page fault và thời gian forward 0,95). Điều KHÔNG đứng vững: chiều lệch cố định "nhánh sạch chậm hơn".
 - **15 trên 336 000 khung trễ mà không do NMS** (co ảnh hoặc forward kéo dài, 11 khung thuộc nhánh bơm). Không đổi kết luận ô nào. Phân tích thêm sau, trên 5 bộ 320 px: 22 trên 23 khung có phần ngoài NMS dài bất thường (hơn trung vị 5 ms) đứng ngay sau một lời gọi có NMS từ 3 ms trở lên (22/24 530, so với 1/363 970 sau NMS ngắn hơn).
-  Dữ liệu 04/12, không dùng để đặt ra giả thuyết, cho cùng chiều (bơm ứng viên: 1 lõi 0/1597 so với 0/4393; 5 lõi 65/1597 so với 6/4393). Giả thuyết: luồng OpenMP ngủ trong đoạn NMS một luồng rồi thức dậy muộn. Đang thử trực tiếp; chưa coi là đã chứng minh.
+  Dữ liệu 04/12, không dùng để đặt ra giả thuyết, cho cùng chiều (bơm ứng viên: 1 lõi 0/1597 so với 0/4393; 5 lõi 65/1597 so với 6/4393). Giả thuyết: luồng OpenMP ngủ trong đoạn NMS một luồng rồi phải chờ khi được gọi lại.
+  **Đã thử trực tiếp** (luật đọc đẩy lên trước khi chạy, `diagnostics/`): khung chậm 29/30 000 khi ngay trước là NMS khoảng 7 ms, 0/30 000 khi không có, và còn 1/30 000 khi bắt luồng phụ không ngủ (`OMP_WAIT_POLICY=ACTIVE`). Giả thuyết được ủng hộ.
   Hệ quả thiết kế: khối Latin vòng giữ gần như cố định lời gọi liền trước của từng backend, nên các khung này không rơi đều giữa các backend.
+- **Kết luận 3 mới đúng cho máy đã giảm nhiễu.** Ở dữ liệu 04/12 (cùng máy, không dồn ngắt phần cứng khỏi lõi đo, thiết kế khác), `batched_nms` trễ 1 đến 5% số khung khi bơm từ 100 ứng viên, `nms` tới 0,5%, Ultralytics tới 2,5%.
+  Chưa chứng minh khác biệt là do ngắt. Phiên xác nhận trên 200 ảnh mới, chạy cả hai môi trường, đang được chuẩn bị (`prereg/PREREG_RT_CONFIRM_20261229.md`).
 - Vòng lặp PyTorch là cài đặt tham chiếu; kết quả 2 không áp dụng cho pipeline dùng kernel thư viện.
 - Một máy, một mô hình, 50 ảnh. Overload từng ảnh là white-box và là biến thể thích ứng, không phải tái lập bài gốc.
 
