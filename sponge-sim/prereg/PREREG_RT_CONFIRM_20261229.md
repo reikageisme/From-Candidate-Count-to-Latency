@@ -46,7 +46,7 @@ Phiên hỏng kỹ thuật được giữ, ghi `DEVIATIONS_RT_CONFIRM_20261229.m
 Kết quả của phiên này KHÔNG gộp với full-01; hai phiên báo cạnh nhau.
 
 ## Sửa trước tag
-`smoke-1` (1 ảnh, không đọc độ trễ) cho thấy trả mặt nạ gốc không làm ngắt rời CPU 0, nên hai môi trường giống nhau. Đã sửa: đặt ngắt vào lõi lúc khởi động và kiểm vị trí trước, sau mỗi lượt; sai chỗ thì phiên dừng. Trong lúc đo không ai dùng mạng, nên lượng ngắt ở THƯỜNG là của máy để không.
+`smoke-1` (1 ảnh, không đọc độ trễ) cho thấy trả mặt nạ gốc không làm ngắt rời CPU 0, nên hai môi trường giống nhau. Đã sửa: đặt ngắt vào lõi lúc khởi động và kiểm vị trí trước, sau mỗi lượt; sai chỗ thì phiên dừng. `smoke-2` tự dừng ở chốt này vì kernel chỉ dời ngắt khi có ngắt kế tiếp; đã thêm bước chờ tối đa 90 giây trước khi bấm giờ. `smoke-3` chạy hết, hai môi trường khác nhau đúng như thiết kế. Ở mọi lần thử không đọc độ trễ. Trong lúc đo không ai dùng mạng, nên lượng ngắt ở THƯỜNG là của máy để không.
 
 ## Phân tích
 `studies/rt_confirm/analyze_confirm.py` (dùng nguyên `analyse` của full-01), kiểm bằng `tests/test_rt_confirm_analysis.py`; commit trước tag.
