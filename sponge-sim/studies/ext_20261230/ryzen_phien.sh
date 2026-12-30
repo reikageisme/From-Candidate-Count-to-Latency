@@ -41,6 +41,9 @@ for b in "${steps[@]}"; do
   out="$root/$b"; mkdir "$out" || exit 2; pre=(env)
   case "$b" in
     v5s_*) cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode seq --model v5s320 "${att5[@]}" --order-seed "1910${b#v5s_}" ${ss[@]+"${ss[@]}"}) ;;
+    cap5_*) cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode seq --model v8n "${att8[@]}" --conds torch_pure:150 torch_pure:166 torch_pure:176 torch_pure:190 tv_nms:1626 --order-seed "1955${b#cap5_}" ${ss[@]+"${ss[@]}"}) ;;
+    cap4_*) cpus=2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode seq --model v8n "${att8[@]}" --conds torch_pure:130 torch_pure:142 torch_pure:156 torch_pure:168 tv_nms:1498 --order-seed "1954${b#cap4_}" ${ss[@]+"${ss[@]}"}) ;;
+    capv5_*) cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode seq --model v5s320 "${att5[@]}" --conds tv_nms:807 tv_nms:2000 --order-seed "1956${b#capv5_}" ${ss[@]+"${ss[@]}"}) ;;
     p8_5)  cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v8n "${att8[@]}" --order-seed 19205 ${ps[@]+"${ps[@]}"}) ;;
     p8_4)  cpus=2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v8n "${att8[@]}" --order-seed 19204 ${ps[@]+"${ps[@]}"}) ;;
     p5_5)  cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v5s320 "${att5[@]}" --order-seed 19305 ${ps[@]+"${ps[@]}"}) ;;

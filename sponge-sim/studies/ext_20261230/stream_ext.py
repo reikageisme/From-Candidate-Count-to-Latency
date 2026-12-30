@@ -68,6 +68,8 @@ def worker(run_dir, cfg):
         injected, meta = inject.make(head, 'disjoint', seed, anchors=head, tau=tau, nc=80)
         w.write(dict(kind='inject', n=head, geometry='disjoint', seed=seed, sha256=meta['sha256']))
     conds = [(b, c) for b in cfg['backends'] for c in ((None,) if cfg['clean_only'] else (None, 300))]
+    if cfg['conds']:                                         # phiên kiểm ngưỡng cap (PREREG_CAP_20261230): từng cặp backend:cap
+        conds = [(x.split(':')[0], int(x.split(':')[1])) for x in cfg['conds']]
 
     def pert_of(i):
         path = Path(cfg['attacks_dir']) / f'overload_img_{i}.npy'
@@ -178,6 +180,7 @@ def main():
     ap.add_argument('--clean-only', action='store_true')
     ap.add_argument('--images', default=str(SIM / 'studies/rt_confirm/images_confirm.json'))
     ap.add_argument('--backends', nargs='+', default=['torch_pure', 'tv_nms', 'tv_batched', 'ultra_native'])
+    ap.add_argument('--conds', nargs='+')
     ap.add_argument('--order-seed', type=int, required=True)
     ap.add_argument('--offset', type=int, default=0)
     ap.add_argument('--n-images', type=int, default=200)
