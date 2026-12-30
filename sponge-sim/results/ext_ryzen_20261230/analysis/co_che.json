@@ -1,0 +1,393 @@
+{
+ "han_ms": 33.333333333333336,
+ "mo_hinh": {
+  "torch_pure": {
+   "he_so": [
+    0.04894968784598291,
+    0.07455369934864639,
+    2.4829716363956492e-05,
+    7.422625072542815e-05
+   ],
+   "bien": [
+    "1",
+    "K",
+    "S",
+    "N"
+   ],
+   "n_o": 156,
+   "sai_so_tuong_doi_trung_vi": 0.016164714279997106,
+   "sai_so_p90": 0.03539945824212659,
+   "r2_log": 0.9998524979185258,
+   "chi_N": {
+    "mu": 0.8025005161307697,
+    "log_a": -2.7324533707885217,
+    "r2_log": 0.31551408550572135,
+    "sai_so_trung_vi": 0.7949986166514424
+   }
+  },
+  "tv_nms": {
+   "he_so": [
+    0.04697701906561615,
+    3.0429977884738564e-06,
+    3.0562137810076296e-06,
+    0.0,
+    9.083606494403928e-06
+   ],
+   "bien": [
+    "1",
+    "S",
+    "V-S",
+    "O",
+    "N log2 N"
+   ],
+   "n_o": 156,
+   "sai_so_tuong_doi_trung_vi": 0.03920888809284617,
+   "sai_so_p90": 0.1440542650602381,
+   "r2_log": 0.9983950644898677,
+   "chi_N": {
+    "mu": 1.083536850294502,
+    "log_a": -7.66116410369885,
+    "r2_log": 0.6749146720071233,
+    "sai_so_trung_vi": 0.6207015154901843
+   }
+  }
+ },
+ "phien": {
+  "v5s_1": {
+   "torch_pure|None|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.2775038760407794,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 30.961987684719695,
+    "nms_do_ms": 0.36383375,
+    "ty_so_do_tren_du_bao": 1.2950772401752517,
+    "sai_so_tung_anh_trung_vi": 0.23025209254082268,
+    "dmr_do": 0.0,
+    "p99_do": 31.10725441
+   },
+   "torch_pure|None|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 31.17024295964586,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 96.07440135433293,
+    "nms_do_ms": 30.935874,
+    "ty_so_do_tren_du_bao": 0.9875274693897932,
+    "sai_so_tung_anh_trung_vi": 0.014237292681222757,
+    "dmr_do": 1.0,
+    "p99_do": 94.09077939999997,
+    "anh_tre_do": 200,
+    "anh_tre_du_bao": 200,
+    "anh_dung": 200,
+    "so_anh": 200,
+    "r_K": 0.9974700767827855,
+    "r_N": 0.8540538010720929
+   },
+   "torch_pure|None|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 962.8723886000586,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 993.3376409100586,
+    "nms_do_ms": 875.3290895,
+    "ty_so_do_tren_du_bao": 0.909081099285296,
+    "sai_so_tung_anh_trung_vi": 0.10001187000400169,
+    "dmr_do": 1.0,
+    "p99_do": 908.87928217
+   },
+   "torch_pure|300|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.2775038760407794,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 31.059990854719697,
+    "nms_do_ms": 0.36504250000000005,
+    "ty_so_do_tren_du_bao": 1.2912873178021256,
+    "sai_so_tung_anh_trung_vi": 0.23139759926041403,
+    "dmr_do": 0.0,
+    "p99_do": 31.223280459999998
+   },
+   "torch_pure|300|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.908,
+    "nms_du_bao_ms": 5.874703887953006,
+    "dmr_du_bao": 0.908,
+    "p99_du_bao": 36.796807611389724,
+    "nms_do_ms": 6.014525,
+    "ty_so_do_tren_du_bao": 1.0253111248027218,
+    "sai_so_tung_anh_trung_vi": 0.02468628690912955,
+    "dmr_do": 0.944,
+    "p99_do": 36.9851824,
+    "anh_tre_do": 188,
+    "anh_tre_du_bao": 181,
+    "anh_dung": 193,
+    "so_anh": 200,
+    "r_K": null,
+    "r_N": null
+   },
+   "torch_pure|300|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 23.55094014658098,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 54.03137835658098,
+    "nms_do_ms": 23.606426499999998,
+    "ty_so_do_tren_du_bao": 1.002356014370283,
+    "sai_so_tung_anh_trung_vi": 0.003735182028106132,
+    "dmr_do": 1.0,
+    "p99_do": 54.142753899999995
+   },
+   "torch_pure|bien": {
+    "ngoai_nms_trung_vi_ms": 28.959709500000002,
+    "du_ms": 4.373623833333333,
+    "N_toi_han_hop_roi": 58
+   },
+   "tv_nms|None|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.04966677135698742,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 30.402790966245274,
+    "nms_do_ms": 0.108271,
+    "ty_so_do_tren_du_bao": 2.161390800856187,
+    "sai_so_tung_anh_trung_vi": 0.5373349416690982,
+    "dmr_do": 0.0,
+    "p99_do": 30.460257589999998
+   },
+   "tv_nms|None|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0855,
+    "nms_du_bao_ms": 5.474531692724975,
+    "dmr_du_bao": 0.7265,
+    "p99_du_bao": 41.12309121369449,
+    "nms_do_ms": 5.0307715,
+    "ty_so_do_tren_du_bao": 0.8992019160791053,
+    "sai_so_tung_anh_trung_vi": 0.11209727443520212,
+    "dmr_do": 0.654,
+    "p99_do": 39.42523733,
+    "anh_tre_do": 130,
+    "anh_tre_du_bao": 144,
+    "anh_dung": 186,
+    "so_anh": 200,
+    "r_K": 0.9577589602270589,
+    "r_N": 0.9313242816848877
+   },
+   "tv_nms|None|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 61.14796202611106,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 91.50089130611106,
+    "nms_do_ms": 63.9165005,
+    "ty_so_do_tren_du_bao": 1.0452760547065614,
+    "sai_so_tung_anh_trung_vi": 0.04331492557676481,
+    "dmr_do": 1.0,
+    "p99_do": 95.73279055
+   },
+   "tv_nms|300|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.04966677135698742,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 30.47452315789158,
+    "nms_do_ms": 0.10841200000000001,
+    "ty_so_do_tren_du_bao": 2.164420047957565,
+    "sai_so_tung_anh_trung_vi": 0.5379824719399416,
+    "dmr_do": 0.0,
+    "p99_do": 30.530881609999998
+   },
+   "tv_nms|300|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.16648018216351157,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 30.599036237601567,
+    "nms_do_ms": 0.207819,
+    "ty_so_do_tren_du_bao": 1.2544944477756856,
+    "sai_so_tung_anh_trung_vi": 0.20286613894776206,
+    "dmr_do": 0.0,
+    "p99_do": 30.65829197,
+    "anh_tre_do": 0,
+    "anh_tre_du_bao": 0,
+    "anh_dung": 200,
+    "so_anh": 200,
+    "r_K": null,
+    "r_N": null
+   },
+   "tv_nms|300|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.20589275822914854,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 30.630842668229146,
+    "nms_do_ms": 0.2293345,
+    "ty_so_do_tren_du_bao": 1.1138541344167234,
+    "sai_so_tung_anh_trung_vi": 0.1022163700868573,
+    "dmr_do": 0.0,
+    "p99_do": 30.67725844
+   },
+   "tv_nms|bien": {
+    "ngoai_nms_trung_vi_ms": 28.873406,
+    "du_ms": 4.4599273333333365,
+    "N_toi_han_hop_roi": 1672
+   }
+  },
+  "v5s_2": {
+   "torch_pure|None|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0005,
+    "nms_du_bao_ms": 0.2775038760407794,
+    "dmr_du_bao": 0.0005,
+    "p99_du_bao": 32.153002739731605,
+    "nms_do_ms": 0.36689075000000004,
+    "ty_so_do_tren_du_bao": 1.3089416946562367,
+    "sai_so_tung_anh_trung_vi": 0.23689392643178242,
+    "dmr_do": 0.0005,
+    "p99_do": 32.250273109999995
+   },
+   "torch_pure|None|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 31.17024295964586,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 98.23663594669237,
+    "nms_do_ms": 31.152683500000002,
+    "ty_so_do_tren_du_bao": 0.9958362956620703,
+    "sai_so_tung_anh_trung_vi": 0.008737341982857194,
+    "dmr_do": 1.0,
+    "p99_do": 96.09104276999999,
+    "anh_tre_do": 200,
+    "anh_tre_du_bao": 200,
+    "anh_dung": 200,
+    "so_anh": 200,
+    "r_K": 0.9973605153329833,
+    "r_N": 0.8554525711221795
+   },
+   "torch_pure|None|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 962.8723886000586,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 994.4164080500585,
+    "nms_do_ms": 880.8983515,
+    "ty_so_do_tren_du_bao": 0.9148651077021301,
+    "sai_so_tung_anh_trung_vi": 0.09305731749562862,
+    "dmr_do": 1.0,
+    "p99_do": 917.06987504
+   },
+   "torch_pure|300|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.2775038760407794,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 32.16151952201532,
+    "nms_do_ms": 0.36577675,
+    "ty_so_do_tren_du_bao": 1.3026859806024798,
+    "sai_so_tung_anh_trung_vi": 0.23567936697037367,
+    "dmr_do": 0.0,
+    "p99_do": 32.26715988
+   },
+   "torch_pure|300|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.9425,
+    "nms_du_bao_ms": 5.874703887953006,
+    "dmr_du_bao": 0.9425,
+    "p99_du_bao": 38.062521758758685,
+    "nms_do_ms": 5.983287499999999,
+    "ty_so_do_tren_du_bao": 1.0230896488528165,
+    "sai_so_tung_anh_trung_vi": 0.0225685450775156,
+    "dmr_do": 0.963,
+    "p99_do": 38.474935609999996,
+    "anh_tre_do": 193,
+    "anh_tre_du_bao": 189,
+    "anh_dung": 196,
+    "so_anh": 200,
+    "r_K": null,
+    "r_N": null
+   },
+   "torch_pure|300|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 23.55094014658098,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 55.14402133658098,
+    "nms_do_ms": 23.572397000000002,
+    "ty_so_do_tren_du_bao": 1.000911082669544,
+    "sai_so_tung_anh_trung_vi": 0.002875866955682538,
+    "dmr_do": 1.0,
+    "p99_do": 56.03585271
+   },
+   "torch_pure|bien": {
+    "ngoai_nms_trung_vi_ms": 29.173689,
+    "du_ms": 4.159644333333336,
+    "N_toi_han_hop_roi": 55
+   },
+   "tv_nms|None|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.04966677135698742,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 31.573267947105972,
+    "nms_do_ms": 0.10851575,
+    "ty_so_do_tren_du_bao": 2.1439544913350916,
+    "sai_so_tung_anh_trung_vi": 0.5335721870258572,
+    "dmr_do": 0.0,
+    "p99_do": 31.62888504
+   },
+   "tv_nms|None|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.182,
+    "nms_du_bao_ms": 5.474531692724975,
+    "dmr_du_bao": 0.769,
+    "p99_du_bao": 41.50656725858313,
+    "nms_do_ms": 5.0324735,
+    "ty_so_do_tren_du_bao": 0.8998870120955994,
+    "sai_so_tung_anh_trung_vi": 0.11125062104449579,
+    "dmr_do": 0.711,
+    "p99_do": 40.266123519999994,
+    "anh_tre_do": 143,
+    "anh_tre_du_bao": 152,
+    "anh_dung": 191,
+    "so_anh": 200,
+    "r_K": 0.9572880230689828,
+    "r_N": 0.9316255590215725
+   },
+   "tv_nms|None|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 1.0,
+    "nms_du_bao_ms": 61.14796202611106,
+    "dmr_du_bao": 1.0,
+    "p99_du_bao": 92.67136803611106,
+    "nms_do_ms": 66.461692,
+    "ty_so_do_tren_du_bao": 1.0868995433015396,
+    "sai_so_tung_anh_trung_vi": 0.07995177086083316,
+    "dmr_do": 1.0,
+    "p99_do": 99.47025266
+   },
+   "tv_nms|300|clean": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.04966677135698742,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 31.639328093100485,
+    "nms_do_ms": 0.10831850000000001,
+    "ty_so_do_tren_du_bao": 2.146207523507729,
+    "sai_so_tung_anh_trung_vi": 0.5340618290101389,
+    "dmr_do": 0.0,
+    "p99_do": 31.69509635
+   },
+   "tv_nms|300|overload_img": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.16648018216351157,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 31.759245370650792,
+    "nms_do_ms": 0.20770650000000002,
+    "ty_so_do_tren_du_bao": 1.2520407089560703,
+    "sai_so_tung_anh_trung_vi": 0.2013038339004279,
+    "dmr_do": 0.0,
+    "p99_do": 31.88777468,
+    "anh_tre_do": 0,
+    "anh_tre_du_bao": 0,
+    "anh_dung": 200,
+    "so_anh": 200,
+    "r_K": null,
+    "r_N": null
+   },
+   "tv_nms|300|inject_max": {
+    "dmr_du_bao_khong_hieu_chinh": 0.0,
+    "nms_du_bao_ms": 0.20589275822914854,
+    "dmr_du_bao": 0.0,
+    "p99_du_bao": 31.797016688229146,
+    "nms_do_ms": 0.2285625,
+    "ty_so_do_tren_du_bao": 1.11010460963188,
+    "sai_so_tung_anh_trung_vi": 0.09918399099681319,
+    "dmr_do": 0.0,
+    "p99_do": 31.90376425
+   },
+   "tv_nms|bien": {
+    "ngoai_nms_trung_vi_ms": 29.1211975,
+    "du_ms": 4.212135833333335,
+    "N_toi_han_hop_roi": 1624
+   }
+  }
+ }
+}

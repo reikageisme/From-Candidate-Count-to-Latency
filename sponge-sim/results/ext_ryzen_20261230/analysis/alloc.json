@@ -1,0 +1,726 @@
+{
+ "processes": {
+  "al_D01": {
+   "clean_faults": 4774.5,
+   "attack_faults": 0.0,
+   "clean_many": 0.5,
+   "attack_many": 0.3333333333333333,
+   "mean_fault_difference_attack_minus_clean": -9.539999999999964,
+   "clean_ms": 278.418514,
+   "attack_ms": 277.0995465,
+   "clean_mean_ms": 279.10539642500004,
+   "attack_mean_ms": 287.31270537666666,
+   "fit_clean": {
+    "ms_per_1000_faults": 2.1213762977916617,
+    "intercept_ms": 265.76549281718957,
+    "r": 0.9850847263692475,
+    "n": 120
+   }
+  },
+  "al_D02": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.3333333333333333,
+   "attack_many": 0.2,
+   "mean_fault_difference_attack_minus_clean": -2473.346666666667,
+   "clean_ms": 269.9203785,
+   "attack_ms": 280.0491,
+   "clean_mean_ms": 279.89432650833334,
+   "attack_mean_ms": 285.4141162766666,
+   "fit_clean": {
+    "ms_per_1000_faults": 1.9443998856099443,
+    "intercept_ms": 268.64305657025176,
+    "r": 0.9939806134263819,
+    "n": 120
+   }
+  },
+  "al_D03": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.16666666666666666,
+   "attack_many": 0.1,
+   "mean_fault_difference_attack_minus_clean": -594.1333333333332,
+   "clean_ms": 269.468749,
+   "attack_ms": 275.595466,
+   "clean_mean_ms": 273.1414786166667,
+   "attack_mean_ms": 277.4597321416667,
+   "fit_clean": {
+    "ms_per_1000_faults": 1.987310529208471,
+    "intercept_ms": 268.92308080000083,
+    "r": 0.9915782106630705,
+    "n": 120
+   }
+  },
+  "al_D04": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.06666666666666667,
+   "mean_fault_difference_attack_minus_clean": 1290.2333333333333,
+   "clean_ms": 265.6387005,
+   "attack_ms": 278.0871505,
+   "clean_mean_ms": 266.53977603333334,
+   "attack_mean_ms": 280.71498113666667,
+   "fit_clean": null
+  },
+  "al_D05": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.3333333333333333,
+   "attack_many": 0.16666666666666666,
+   "mean_fault_difference_attack_minus_clean": -3992.9333333333334,
+   "clean_ms": 270.235837,
+   "attack_ms": 283.0350865,
+   "clean_mean_ms": 283.48731596666664,
+   "attack_mean_ms": 286.50843329,
+   "fit_clean": {
+    "ms_per_1000_faults": 2.304177307836994,
+    "intercept_ms": 269.237131406349,
+    "r": 0.9989471417198438,
+    "n": 120
+   }
+  },
+  "al_D06": {
+   "clean_faults": 6368.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.5,
+   "attack_many": 0.3,
+   "mean_fault_difference_attack_minus_clean": -3545.666666666666,
+   "clean_ms": 284.6107875,
+   "attack_ms": 282.361081,
+   "clean_mean_ms": 290.247735125,
+   "attack_mean_ms": 292.582855355,
+   "fit_clean": {
+    "ms_per_1000_faults": 2.260775153236584,
+    "intercept_ms": 271.3167575835147,
+    "r": 0.9983032625890265,
+    "n": 120
+   }
+  },
+  "al_D07": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.03333333333333333,
+   "mean_fault_difference_attack_minus_clean": 705.7,
+   "clean_ms": 267.772967,
+   "attack_ms": 280.2544215,
+   "clean_mean_ms": 267.62395991666665,
+   "attack_mean_ms": 280.70011568333337,
+   "fit_clean": null
+  },
+  "al_D08": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.16666666666666666,
+   "attack_many": 0.3,
+   "mean_fault_difference_attack_minus_clean": 2059.7000000000003,
+   "clean_ms": 268.3769445,
+   "attack_ms": 273.1390825,
+   "clean_mean_ms": 272.46289146666663,
+   "attack_mean_ms": 279.4504108616667,
+   "fit_clean": {
+    "ms_per_1000_faults": 2.0837893184672853,
+    "intercept_ms": 268.0397013400006,
+    "r": 0.9959801665796669,
+    "n": 120
+   }
+  },
+  "al_D09": {
+   "clean_faults": 12736.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.6666666666666666,
+   "attack_many": 0.23333333333333334,
+   "mean_fault_difference_attack_minus_clean": -3350.666666666666,
+   "clean_ms": 293.9400135,
+   "attack_ms": 276.0157945,
+   "clean_mean_ms": 286.3896586,
+   "attack_mean_ms": 286.826313625,
+   "fit_clean": {
+    "ms_per_1000_faults": 2.1289385138583374,
+    "intercept_ms": 268.3135513250003,
+    "r": 0.9886688338257849,
+    "n": 120
+   }
+  },
+  "al_D10": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.16666666666666666,
+   "mean_fault_difference_attack_minus_clean": 1554.7666666666667,
+   "clean_ms": 266.062534,
+   "attack_ms": 277.19026,
+   "clean_mean_ms": 266.2462789,
+   "attack_mean_ms": 280.54277344166667,
+   "fit_clean": null
+  },
+  "al_F01": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.0,
+   "mean_fault_difference_attack_minus_clean": 0.0,
+   "clean_ms": 269.727104,
+   "attack_ms": 275.085625,
+   "clean_mean_ms": 269.7956280833333,
+   "attack_mean_ms": 275.7607762366667,
+   "fit_clean": null
+  },
+  "al_F02": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.0,
+   "mean_fault_difference_attack_minus_clean": 0.0,
+   "clean_ms": 269.205628,
+   "attack_ms": 279.1765365,
+   "clean_mean_ms": 269.20360608333334,
+   "attack_mean_ms": 278.79446742,
+   "fit_clean": null
+  },
+  "al_F03": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.0,
+   "mean_fault_difference_attack_minus_clean": 0.0,
+   "clean_ms": 266.257337,
+   "attack_ms": 273.3908875,
+   "clean_mean_ms": 266.12356071666665,
+   "attack_mean_ms": 274.275676245,
+   "fit_clean": null
+  },
+  "al_F04": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.0,
+   "mean_fault_difference_attack_minus_clean": 0.0,
+   "clean_ms": 269.8631395,
+   "attack_ms": 279.601991,
+   "clean_mean_ms": 269.8044143083333,
+   "attack_mean_ms": 279.53409407166663,
+   "fit_clean": null
+  },
+  "al_F05": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.0,
+   "mean_fault_difference_attack_minus_clean": 0.0,
+   "clean_ms": 269.7864005,
+   "attack_ms": 282.641987,
+   "clean_mean_ms": 269.7405738833333,
+   "attack_mean_ms": 282.26179143166667,
+   "fit_clean": null
+  },
+  "al_G01": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.3333333333333333,
+   "attack_many": 0.1,
+   "mean_fault_difference_attack_minus_clean": -1176.4666666666665,
+   "clean_ms": 268.655092,
+   "attack_ms": 279.9099765,
+   "clean_mean_ms": 272.4677168,
+   "attack_mean_ms": 284.032663555,
+   "fit_clean": {
+    "ms_per_1000_faults": 1.5639665619442935,
+    "intercept_ms": 268.07036415000005,
+    "r": 0.9941482158581784,
+    "n": 120
+   }
+  },
+  "al_G02": {
+   "clean_faults": 0.0,
+   "attack_faults": 0.0,
+   "clean_many": 0.0,
+   "attack_many": 0.3333333333333333,
+   "mean_fault_difference_attack_minus_clean": 5882.333333333333,
+   "clean_ms": 267.9702075,
+   "attack_ms": 283.287275,
+   "clean_mean_ms": 267.98512435,
+   "attack_mean_ms": 293.33424068666665,
+   "fit_clean": null
+  }
+ },
+ "law_clean_default": {
+  "ms_per_1000_faults": 2.216620838895119,
+  "intercept_ms": 267.7872690223695,
+  "r": 0.9865088747935513,
+  "n": 1200
+ },
+ "direction": {
+  "more_faults_on_attack": 4,
+  "more_faults_on_clean": 6,
+  "of": 10
+ },
+ "attack_effect_ms": {
+  "default_raw": {
+   "mean": 7.237361963000001,
+   "sd": 5.0836263062890845,
+   "min": 0.4366550249999932,
+   "max": 14.296494541666675
+  },
+  "default_adjusted_for_faults": {
+   "mean": 9.089545214277923,
+   "sd": 3.0763534823265424,
+   "min": 2.4219454531277727,
+   "max": 11.871936558319002
+  },
+  "fixed": {
+   "mean": 9.191804466000008,
+   "sd": 2.39926091440146,
+   "min": 5.9651481533333595,
+   "max": 12.521217548333368
+  },
+  "fixed_calls_with_faults": 0.0
+ },
+ "same_order_as_28_11": {
+  "al_G01": {
+   "units": 36,
+   "same_level": 22,
+   "detail": [
+    [
+     "overload",
+     0,
+     12736.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     12736.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     12738.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     0,
+     0.0,
+     12736.0
+    ],
+    [
+     "overload",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     12738.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     23584.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     12736.0
+    ],
+    [
+     "overload",
+     2,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     0.0,
+     8435.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     12738.0,
+     0.0
+    ],
+    [
+     "overload",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     4,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     8435.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     12738.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "al_G02": {
+   "units": 36,
+   "same_level": 21,
+   "detail": [
+    [
+     "overload",
+     0,
+     12736.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     12736.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     23583.0
+    ],
+    [
+     "overload",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     0.0,
+     12736.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     12738.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     4,
+     0.0,
+     21171.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     12738.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     12736.0
+    ],
+    [
+     "overload",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     21571.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     21571.0
+    ],
+    [
+     "overload",
+     2,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_b",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     1,
+     12738.0,
+     25183.0
+    ],
+    [
+     "overload",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "overload",
+     3,
+     0.0,
+     6368.0
+    ],
+    [
+     "overload",
+     4,
+     12738.0,
+     0.0
+    ],
+    [
+     "clean_a",
+     null,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     2,
+     12738.0,
+     25183.0
+    ],
+    [
+     "phantom_sponges",
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "phantom_sponges",
+     4,
+     0.0,
+     6368.0
+    ]
+   ]
+  }
+ }
+}
