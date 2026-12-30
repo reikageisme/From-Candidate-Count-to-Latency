@@ -1,0 +1,83 @@
+trường của một khung: ['arm', 'arm_kind', 'backend', 'block', 'cap', 'dec_ns', 'flt_ns', 'fwd_ns', 'image_id', 'kept', 'kind', 'majflt', 'method', 'minflt', 'n_by_tau', 'n_classes', 'nms_input', 'nms_ns', 'pre_ns', 'rep', 'seed', 'total_ns', 'unit', 'wall_utc']
+cap5_1 khung 20000 điểm tham chiếu 21 cờ 0 trôi tối đa 2.51%
+cap5_2 khung 20000 điểm tham chiếu 21 cờ 0 trôi tối đa 1.90%
+cap4_1 khung 20000 điểm tham chiếu 21 cờ 0 trôi tối đa 1.50%
+cap4_2 khung 20000 điểm tham chiếu 21 cờ 0 trôi tối đa 1.31%
+capv5_1 khung 8000 điểm tham chiếu 21 cờ 0 trôi tối đa 0.63%
+capv5_2 khung 8000 điểm tham chiếu 21 cờ 0 trôi tối đa 0.68%
+
+C50 từng lượt
+cap5_1 ['0.50%', '0.20%', '11.20%', '98.90%'] C50 182.19384264538198
+cap5_2 ['0.00%', '0.70%', '59.70%', '100.00%'] C50 174.35593220338984
+cap4_1 ['0.10%', '0.10%', '29.60%', '96.40%'] C50 159.66467065868264
+cap4_2 ['0.20%', '0.10%', '34.00%', '98.80%'] C50 158.96296296296296
+
+khung trong cửa sổ SSH 1018 trên 20000
+lệch so với trung vị cùng ô, cùng ảnh: -0.29 đến +7.32 ms, trung vị +0.000; trễ 53
+
+khung trễ lẻ ở các mức cap mà dự báo là khoảng 0%
+cap5_1 torch_pure 176 overload_img ảnh 2006 10:10:44 tổng 60.9 nms 4.0; trung vị cùng ô 24.0
+cap5_1 torch_pure 166 overload_img ảnh 2473 10:11:02 tổng 62.2 nms 3.7; trung vị cùng ô 23.2
+cap5_1 torch_pure 150 inject_max ảnh 4134 10:12:54 tổng 36.2 nms 11.4; trung vị cùng ô 31.1
+cap5_1 torch_pure 150 inject_max ảnh 7784 10:14:30 tổng 48.5 nms 11.5; trung vị cùng ô 30.5
+cap5_1 torch_pure 150 inject_max ảnh 11051 10:16:18 tổng 38.0 nms 11.5; trung vị cùng ô 31.4
+cap5_1 torch_pure 190 overload_img ảnh 12667 10:16:54 tổng 36.9 nms 3.8; trung vị cùng ô 23.5
+cap5_1 torch_pure 150 inject_max ảnh 14473 10:17:44 tổng 47.8 nms 11.4; trung vị cùng ô 31.0
+cap5_1 torch_pure 176 overload_img ảnh 18150 10:19:29 tổng 64.1 nms 4.2; trung vị cùng ô 24.0
+cap5_1 torch_pure 190 overload_img ảnh 18193 10:19:34 tổng 46.2 nms 5.3; trung vị cùng ô 25.1
+cap5_1 torch_pure 166 overload_img ảnh 21503 10:20:38 tổng 62.2 nms 4.3; trung vị cùng ô 24.1
+cap5_1 torch_pure 150 inject_max ảnh 22371 10:20:54 tổng 62.3 nms 11.5; trung vị cùng ô 30.3
+cap5_2 torch_pure 176 overload_img ảnh 9772 11:12:17 tổng 50.8 nms 4.1; trung vị cùng ô 24.5
+cap5_2 torch_pure 166 overload_img ảnh 11760 11:13:05 tổng 38.3 nms 4.6; trung vị cùng ô 24.3
+cap4_1 torch_pure 156 overload_img ảnh 1584 10:25:14 tổng 58.0 nms 3.4; trung vị cùng ô 25.2
+cap4_1 torch_pure 142 inject_max ảnh 17178 10:32:24 tổng 40.9 nms 10.8; trung vị cùng ô 32.0
+cap4_1 torch_pure 130 inject_max ảnh 23899 10:35:34 tổng 41.3 nms 9.9; trung vị cùng ô 31.4
+cap4_1 torch_pure 168 overload_img ảnh 23937 10:35:38 tổng 60.6 nms 4.4; trung vị cùng ô 25.8
+cap4_2 torch_pure 130 inject_max ảnh 2473 10:56:05 tổng 48.8 nms 9.9; trung vị cùng ô 31.0
+cap4_2 torch_pure 142 inject_max ảnh 6818 10:57:34 tổng 41.1 nms 10.9; trung vị cùng ô 32.4
+cap4_2 torch_pure 130 inject_max ảnh 9590 10:59:05 tổng 35.1 nms 9.9; trung vị cùng ô 31.1
+cap4_2 torch_pure 156 overload_img ảnh 22396 11:04:35 tổng 35.0 nms 4.4; trung vị cùng ô 25.7
+cap4_2 torch_pure 156 overload_img ảnh 22589 11:04:44 tổng 57.1 nms 4.0; trung vị cùng ô 25.5
+cap4_2 torch_pure 130 overload_img ảnh 23666 11:05:25 tổng 41.8 nms 4.3; trung vị cùng ô 25.9
+cap4_2 tv_nms 1498 inject_max ảnh 25986 11:06:44 tổng 38.1 nms 3.3; trung vị cùng ô 24.8
+capv5_1 tv_nms 2000 overload_img ảnh 14831 10:41:44 tổng 33.5 nms 1.8; trung vị cùng ô 32.7
+capv5_1 tv_nms 2000 overload_img ảnh 23023 10:44:17 tổng 33.4 nms 1.9; trung vị cùng ô 32.9
+
+trung vị NMS và phần ngoài NMS (ms), hộp bơm
+cap5_1 torch_pure 150 nms 11.47 ngoài 19.56
+cap5_1 torch_pure 166 nms 12.70 ngoài 19.58
+cap5_1 torch_pure 176 nms 13.45 ngoài 19.56
+cap5_1 torch_pure 190 nms 14.55 ngoài 19.57
+cap5_1 tv_nms 1626 nms 3.84 ngoài 19.62
+cap5_2 torch_pure 150 nms 11.52 ngoài 19.90
+cap5_2 torch_pure 166 nms 12.74 ngoài 19.91
+cap5_2 torch_pure 176 nms 13.51 ngoài 19.90
+cap5_2 torch_pure 190 nms 14.61 ngoài 19.91
+cap5_2 tv_nms 1626 nms 3.84 ngoài 20.01
+cap4_1 torch_pure 130 nms 9.90 ngoài 21.27
+cap4_1 torch_pure 142 nms 10.83 ngoài 21.28
+cap4_1 torch_pure 156 nms 11.90 ngoài 21.28
+cap4_1 torch_pure 168 nms 12.82 ngoài 21.28
+cap4_1 tv_nms 1498 nms 3.27 ngoài 21.31
+cap4_2 torch_pure 130 nms 9.95 ngoài 21.25
+cap4_2 torch_pure 142 nms 10.88 ngoài 21.26
+cap4_2 torch_pure 156 nms 11.93 ngoài 21.26
+cap4_2 torch_pure 168 nms 12.86 ngoài 21.27
+cap4_2 tv_nms 1498 nms 3.27 ngoài 21.30
+capv5_1 tv_nms 807 nms 0.95 ngoài 29.38
+capv5_1 tv_nms 2000 nms 5.21 ngoài 29.50
+capv5_2 tv_nms 807 nms 0.95 ngoài 29.20
+capv5_2 tv_nms 2000 nms 5.22 ngoài 29.31
+
+gai ngoài NMS: phần ngoài NMS vượt trung vị cùng kernel, cap, nhánh quá 8 ms (thăm dò, tiêu chí đặt sau khi thấy số)
+cap-01 {'torch_pure inject_max': '17/16000', 'torch_pure overload_img': '13/16000', 'torch_pure sạch': '0/32000', 'tv_nms inject_max': '4/8000', 'tv_nms overload_img': '0/8000', 'tv_nms sạch': '0/16000'}
+ext-01 YOLOv5s {'torch_pure inject_max': '6/4000', 'torch_pure overload_img': '7/4000', 'torch_pure sạch': '1/8000', 'tv_batched inject_max': '1/4000', 'tv_batched overload_img': '1/4000', 'tv_batched sạch': '0/8000', 'tv_nms inject_max': '2/4000', 'tv_nms overload_img': '1/4000', 'tv_nms sạch': '0/8000', 'ultra_native inject_max': '1/4000', 'ultra_native overload_img': '0/4000', 'ultra_native sạch': '0/8000'}
+
+C4 và số hộp vào NMS
+cap5 ảnh 200 ứng viên sạch nhiều nhất 109 ảnh bị cắt {150: 0, 166: 0, 176: 0, 190: 0, 1626: 0, 43: 27} hộp bơm vào NMS đúng bằng cap: True
+cap4 ảnh 200 ứng viên sạch nhiều nhất 109 ảnh bị cắt {130: 0, 142: 0, 156: 0, 168: 0, 1498: 0, 43: 27} hộp bơm vào NMS đúng bằng cap: True
+capv5 ảnh 200 ứng viên sạch nhiều nhất 272 ảnh bị cắt {807: 0, 2000: 0, 43: 93} hộp bơm vào NMS đúng bằng cap: True
+
+trễ trong cửa sổ SSH so với phần còn lại của cap5_1
+('torch_pure', 176, 'inject_max') 3/50 còn lại 109/950
+('torch_pure', 190, 'inject_max') 50/50 còn lại 939/950

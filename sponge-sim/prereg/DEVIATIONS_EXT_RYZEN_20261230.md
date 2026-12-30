@@ -23,3 +23,9 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 
 - Kết nối dùng để khởi động phiên mở từ 10:08:07 đến 10:10:24 UTC, chồng lên phần đầu của `cap5_1`. Trong lúc đó không có lệnh nào chạy qua kết nối, chỉ có gói giữ kết nối mỗi 15 giây.
 - Chốt trước: không loại khung nào; báo số khung trong cửa sổ này và C50 của riêng lượt `cap5_2` bên cạnh kết quả gộp.
+
+## 5. Kết quả kiểm của mục 4 (ghi sau khi mở số)
+
+- 1018 trên 20.000 khung của `cap5_1` nằm trong cửa sổ SSH (đo bắt đầu sau khi khóa xung nên chỉ chồng khoảng một phút). So với trung vị cùng ô, cùng ảnh: trung vị lệch 0,000 ms, khoảng từ -0,29 đến +7,32 ms.
+- 53 khung trễ trong cửa sổ đều thuộc hai ô bơm hộp vốn được dự báo là trễ: cap 190 là 50/50 (phần còn lại của lượt 939/950), cap 176 là 3/50 (phần còn lại 109/950). Không thấy dấu hiệu kết nối làm chậm phép đo.
+- C50 ở 5 lõi: gộp 179,2; riêng `cap5_2` 174,4 (lệch -0,9% so với dự báo). Kết luận C1 không đổi.

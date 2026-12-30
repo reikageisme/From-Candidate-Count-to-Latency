@@ -1,0 +1,14 @@
+cap5 {'du_bao': 176, 'do': 179.1828125, 'lech_pct': 1.8084161931818166, 'dat': True}
+cap5 torch_pure|150   sạch trễ 0.00% p99 21.2 | overload_img p99 25.0 trễ 0.00% (0.00% đến 0.00%) gây trễ=False | inject_max p99 32.0 trễ 0.25% (0.05% đến 0.50%) gây trễ=False
+cap5 torch_pure|166   sạch trễ 0.00% p99 21.2 | overload_img p99 25.4 trễ 0.15% (0.00% đến 0.35%) gây trễ=False | inject_max p99 33.3 trễ 0.45% (0.10% đến 1.00%) gây trễ=False
+cap5 torch_pure|176   sạch trễ 0.00% p99 21.3 | overload_img p99 25.6 trễ 0.15% (0.00% đến 0.35%) gây trễ=False | inject_max p99 34.0 trễ 35.45% (31.45% đến 39.50%) gây trễ=True
+cap5 torch_pure|190   sạch trễ 0.00% p99 21.2 | overload_img p99 25.8 trễ 0.10% (0.00% đến 0.25%) gây trễ=False | inject_max p99 35.0 trễ 99.45% (98.90% đến 99.85%) gây trễ=True
+cap5 tv_nms|1626      sạch trễ 0.00% p99 20.5 | overload_img p99 21.6 trễ 0.00% (0.00% đến 0.00%) gây trễ=False | inject_max p99 24.4 trễ 0.00% (0.00% đến 0.00%) gây trễ=False
+cap4 {'du_bao': 156, 'do': 159.31914893617022, 'lech_pct': 2.1276595744680993, 'dat': True}
+cap4 torch_pure|130   sạch trễ 0.00% p99 22.5 | overload_img p99 26.0 trễ 0.05% (0.00% đến 0.15%) gây trễ=False | inject_max p99 31.9 trễ 0.15% (0.00% đến 0.35%) gây trễ=False
+cap4 torch_pure|142   sạch trễ 0.00% p99 22.6 | overload_img p99 26.3 trễ 0.00% (0.00% đến 0.00%) gây trễ=False | inject_max p99 32.8 trễ 0.10% (0.00% đến 0.25%) gây trễ=False
+cap4 torch_pure|156   sạch trễ 0.00% p99 22.6 | overload_img p99 26.6 trễ 0.15% (0.00% đến 0.35%) gây trễ=False | inject_max p99 33.9 trễ 31.80% (26.90% đến 36.85%) gây trễ=True
+cap4 torch_pure|168   sạch trễ 0.00% p99 22.6 | overload_img p99 26.9 trễ 0.05% (0.00% đến 0.15%) gây trễ=False | inject_max p99 34.8 trễ 97.60% (95.70% đến 99.10%) gây trễ=True
+cap4 tv_nms|1498      sạch trễ 0.00% p99 21.9 | overload_img p99 22.9 trễ 0.00% (0.00% đến 0.00%) gây trễ=False | inject_max p99 25.2 trễ 0.05% (0.00% đến 0.15%) gây trễ=False
+capv5 tv_nms|2000      sạch trễ 0.00% p99 30.8 | overload_img p99 32.8 trễ 0.10% (0.00% đến 0.25%) gây trễ=False | inject_max p99 36.2 trễ 98.60% (97.45% đến 99.50%) gây trễ=True
+capv5 tv_nms|807       sạch trễ 0.00% p99 30.8 | overload_img p99 31.4 trễ 0.00% (0.00% đến 0.00%) gây trễ=False | inject_max p99 31.8 trễ 0.00% (0.00% đến 0.00%) gây trễ=False
