@@ -27,3 +27,8 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 - Dấu hiệu khác cần xét, chưa kết luận: từ khoảng 18:10, 19:30 đến 19:50 và 20:10 đến 21:40 (+07) lõi nhỏ chạy cao hơn (1,3 đến 1,65 GHz), CPU có lúc lên 93 °C.
 - Câu "xung khoảng 1,90 GHz" ở mục 2 không đúng cho phiên này: xung thay đổi từ 1,65 đến 2,40 GHz, trong `seq_1` trung vị mỗi 10 phút đi từ 1,65 đến 2,11 GHz. Phải báo kèm mọi số tuyệt đối theo mili giây.
 - Luật xử lý, chốt trước khi mở số: phiên chạy tiếp, không đổi cấu hình; mọi bước được báo cáo kèm cờ và phân bố xung. Bước nào được xác nhận là máy bị dùng thì không dùng cho kết luận chính.
+
+## 4. Xác nhận: máy đo có bị dùng trong `a36-full-02` (ghi 30/12/2026, vẫn chưa mở số độ trễ nào)
+
+- Máy đo đã được dùng trong lúc phiên chạy; không rõ chính xác giờ nào. Vì không loại trừ được bước nào, áp dụng luật ở mục 3 theo hướng chặt: 7 bước đã xong (aa320, e1, e1nc1l, e9mc_1, e10c, seq_1, paced_1) và `al_D01` không dùng cho kết luận chính. Dữ liệu thô giữ nguyên và vẫn được báo cáo kèm cờ.
+- Phiên chạy tiếp. Một bước sau đó chỉ được dùng cho kết luận chính nếu nằm trọn trong khoảng thời gian được xác nhận là không ai chạm vào máy. Việc xác nhận phải có trước khi mở số.
