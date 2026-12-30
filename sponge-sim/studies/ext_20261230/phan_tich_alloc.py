@@ -59,7 +59,7 @@ if __name__ == '__main__':
         old = {k: v for k, v in units([r for r in load(sys.argv[3]) if r['backend'] == 'tv_nms'])}
         out['same_order_as_28_11'] = {}
         for name in sys.argv[4:]:
-            new = units([r for r in pool['D'] if r['proc'] == name])
+            new = units([r for r in pool[name[3]] if r['proc'] == name])
             out['same_order_as_28_11'][name] = dict(units=len(new), same_level=sum((v > MANY) == (old[k] > MANY) for k, v in new), detail=[[k[1], k[2], old[k], v] for k, v in new])
     Path(sys.argv[2]).write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     for k, v in out['processes'].items():
