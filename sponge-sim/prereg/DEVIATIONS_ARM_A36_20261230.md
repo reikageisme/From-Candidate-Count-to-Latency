@@ -18,3 +18,12 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 - Thay đổi duy nhất: `a36-full-02` được khởi động bằng `studies/ext_20261230/do_a36.sh`, gọi nguyên `arm_phien.sh` đã gắn tag cho từng bước theo đúng thứ tự, và ghi trạng thái sạc giữa hai bước. Mã đo, cấu hình, số lặp không đổi.
 - Tiêu chí máy có bị dùng hay không trong `a36-full-02`, chốt trước: một bước bị ghi là nghi nhiễm nếu quá 5% số mẫu của CPU 7 trên 1,95 GHz. Bước nghi nhiễm vẫn được báo cáo, kèm cờ.
 - Giới hạn cần ghi trong bài: số ARM ứng với xung khoảng 1,90 GHz do Android tự đặt, không phải 2,40 GHz tối đa, và không khóa được xung vì máy không root.
+
+## 3. Kiểm giữa phiên `a36-full-02`: hai lần kết nối, và cờ xung bật ở mọi bước (ghi 30/12/2026, chưa mở số độ trễ nào)
+
+- Phiên bắt đầu 16:14 (+07). Đã kết nối SSH hai lần, lúc 15:12:52 đến 15:12:55 và 15:13:17 đến 15:13:18 UTC, đều trong bước `al_D01`, để đọc nhật ký phiên, pin, xung và nhiệt độ. Lúc đó 7 bước đã xong, rc=0.
+- **Theo tiêu chí ở mục 2, cả 7 bước đã xong đều bị ghi là nghi nhiễm**: tỷ lệ mẫu CPU 7 trên 1,95 GHz là aa320 95,6%, e1 90,6%, e1nc1l 96,8%, e9mc_1 89,0%, e10c 82,9%, seq_1 31,0%, paced_1 52,3%. Cờ được giữ, không đổi ngưỡng.
+- Tiêu chí này đặt theo `a36-full-01`, nơi xung lúc yên đứng ở 1,90 GHz. Ở phiên này xung đã ở 2,2 đến 2,4 GHz ngay từ bước đầu, trong khi lõi nhỏ vẫn thấp như lúc máy để yên. Vì vậy cờ này một mình không phân biệt được "máy bị dùng" với "chế độ xung của máy đã khác". Nguyên nhân chưa xác nhận.
+- Dấu hiệu khác cần xét, chưa kết luận: từ khoảng 18:10, 19:30 đến 19:50 và 20:10 đến 21:40 (+07) lõi nhỏ chạy cao hơn (1,3 đến 1,65 GHz), CPU có lúc lên 93 °C.
+- Câu "xung khoảng 1,90 GHz" ở mục 2 không đúng cho phiên này: xung thay đổi từ 1,65 đến 2,40 GHz, trong `seq_1` trung vị mỗi 10 phút đi từ 1,65 đến 2,11 GHz. Phải báo kèm mọi số tuyệt đối theo mili giây.
+- Luật xử lý, chốt trước khi mở số: phiên chạy tiếp, không đổi cấu hình; mọi bước được báo cáo kèm cờ và phân bố xung. Bước nào được xác nhận là máy bị dùng thì không dùng cho kết luận chính.
