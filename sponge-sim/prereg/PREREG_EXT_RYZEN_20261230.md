@@ -38,9 +38,11 @@ Nếu A2 không đạt thì giả thuyết không được ủng hộ và phải
 ## Phần C. Camera giả lập 30 FPS
 Các phiên trước đo từng khung nối đuôi nhau. Hệ thống thật nhận khung theo nhịp camera, và một khung trễ kéo khung sau trễ theo hoặc bị bỏ.
 - `p8_5`, `p8_4` (YOLOv8n, 5 và 4 lõi), `p5_5` (YOLOv5s, 5 lõi). Khung đến mỗi 33,33 ms, luôn lấy khung mới nhất. 10 vòng × 24 dòng (clean, overload_img, inject_max; 4 backend; có và không cap), mỗi dòng 100 khung.
+- `p5_5_15`: YOLOv5s, 5 lõi, cùng thiết kế nhưng nhịp 15 FPS (66,7 ms), chạy bất kể `p5_5` ra sao. Lý do: ở lần thử công cụ có khóa xung, khung sạch của YOLOv5s theo nhịp camera mất 29 đến 31 ms chỉ riêng tiền xử lý và forward, nên ở 30 FPS nhánh sạch có thể vượt 1% khung hỏng.
+  Nếu vượt thì ở 30 FPS ghi "không kết luận được" cho YOLOv5s theo nhịp camera, không đổi ngưỡng.
 - Khung HỎNG = bị bỏ, hoặc xong muộn hơn một chu kỳ sau khi đến. Bootstrap theo vòng. Luật đọc: như phần B, áp cho tỷ lệ khung hỏng.
 - Dự đoán: ở YOLOv8n vòng lặp không cap, tỷ lệ khung hỏng khi bị Overload CAO HƠN tỷ lệ trễ hạn đo nối đuôi (20,4% ở 5 lõi, 32,3% ở 4 lõi) vì trễ lan sang khung sau; kernel thư viện trên YOLOv8n: không phát hiện.
 
 ## Chất lượng
 Không loại khung nào; điểm tham chiếu lệch quá 3% gắn cờ và báo. Phiên hỏng giữ lại, chạy lại bằng tên mới, ghi sai lệch. Trong lúc đo không SSH vào máy đo. Kiểm lại bằng một bản tính độc lập.
-Thứ tự: v5s_1, p8_5, p5_5, p8_4, al_G01, al_D01, al_D02, al_F01, al_D03, al_D04, al_F02, al_D05, al_D06, al_F03, al_D07, al_D08, al_F04, al_D09, al_D10, al_F05, al_G02, v5s_2.
+Thứ tự: v5s_1, p8_5, p5_5, p5_5_15, p8_4, al_G01, al_D01, al_D02, al_F01, al_D03, al_D04, al_F02, al_D05, al_D06, al_F03, al_D07, al_D08, al_F04, al_D09, al_D10, al_F05, al_G02, v5s_2.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phiên mở rộng trên Ryzen (PREREG_EXT_20261230). Khóa xung, dồn ngắt, cổng kiểm: chép nguyên từ rt_confirm/session.sh, chỉ dùng môi trường YÊN.
 #   PREREG_TAG=<tag> RUN_ID=<id> bash sponge-sim/studies/ext_20261230/ryzen_phien.sh smoke|full <bước ...>
-# Bước: v5s_1 v5s_2 (thời hạn, YOLOv5s 320 px, 5 lõi) | p8_5 p8_4 p5_5 (camera giả lập: YOLOv8n 5 / 4 lõi, YOLOv5s 5 lõi) | al_D<nn> al_F<nn> al_G<nn> (cấp phát, 1 lõi; G = mặc định, đúng thứ tự nhánh 28/11)
+# Bước: v5s_1 v5s_2 (thời hạn, YOLOv5s 320 px, 5 lõi) | p8_5 p8_4 p5_5 p5_5_15 (camera giả lập: YOLOv8n 5 / 4 lõi, YOLOv5s 5 lõi ở 30 và 15 FPS) | al_D<nn> al_F<nn> al_G<nn> (cấp phát, 1 lõi; G = mặc định, đúng thứ tự nhánh 28/11)
 set -uo pipefail
 mode="${1:?smoke|full}"; shift; case "$mode" in smoke) ss=(--n-images 1 --repeats 1); ps=(--n-images 6 --rounds 1); as=(--n-images 1 --repeats 1) ;; full) ss=(); ps=(); as=() ;; *) exit 2 ;; esac
 code="$(cd -- "$(dirname -- "$0")/../../.." && pwd)"; cd "$code"; repo="$code"; tag="${PREREG_TAG:?}"; root="$repo/runs/ext/${RUN_ID:?}"
@@ -44,6 +44,7 @@ for b in "${steps[@]}"; do
     p8_5)  cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v8n "${att8[@]}" --order-seed 19205 ${ps[@]+"${ps[@]}"}) ;;
     p8_4)  cpus=2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v8n "${att8[@]}" --order-seed 19204 ${ps[@]+"${ps[@]}"}) ;;
     p5_5)  cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v5s320 "${att5[@]}" --order-seed 19305 ${ps[@]+"${ps[@]}"}) ;;
+    p5_5_15) cpus=1,2,3,4,5; cmd=("$q/stream_ext.py" --run-dir "$out/run" --mode paced --model v5s320 --period-ms 66.66666666666667 "${att5[@]}" --order-seed 19315 ${ps[@]+"${ps[@]}"}) ;;
     al_[DFG]*) cpus=2; n=$((10#${b:4})); f=$(((n * 3) % 48)); sd=$((19400 + n)); case "$b" in al_G*) f=0; sd=10202 ;; esac
            case "$b" in al_F*) ;; *) pre=(env -u MALLOC_MMAP_THRESHOLD_ -u MALLOC_TRIM_THRESHOLD_) ;; esac
            cmd=("$q/alloc_e10r.py" --run-dir "$out/run" --order-seed "$sd" --first "$f" ${as[@]+"${as[@]}"}) ;;
