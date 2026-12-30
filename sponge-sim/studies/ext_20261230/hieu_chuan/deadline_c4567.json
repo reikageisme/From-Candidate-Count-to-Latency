@@ -1,0 +1,69 @@
+{
+ "rule": "highest of 30/15/10/5 FPS with clean p99 <= deadline and miss ratio <= 1% for every back-end",
+ "fps": 10,
+ "deadline_ms": 100.0,
+ "clean_p50_ms": {
+  "torch_pure": 76.1715105,
+  "tv_nms": 75.335443
+ },
+ "clean_p99_ms": {
+  "torch_pure": 91.01161481,
+  "tv_nms": 84.55345983999995
+ },
+ "clean_miss_by_fps": {
+  "30": {
+   "torch_pure": 1.0,
+   "tv_nms": 1.0
+  },
+  "15": {
+   "torch_pure": 1.0,
+   "tv_nms": 1.0
+  },
+  "10": {
+   "torch_pure": 0.0,
+   "tv_nms": 0.0
+  },
+  "5": {
+   "torch_pure": 0.0,
+   "tv_nms": 0.0
+  }
+ },
+ "frames_per_backend": {
+  "torch_pure": 480,
+  "tv_nms": 480
+ },
+ "images": [
+  22705,
+  24243,
+  25393,
+  28809,
+  28993,
+  30494,
+  31093,
+  31248,
+  31296,
+  32081,
+  32570,
+  32610,
+  32887,
+  33368,
+  33759,
+  34071,
+  34257,
+  34873,
+  35197,
+  35279,
+  35963,
+  36494,
+  37689,
+  37751,
+  38070,
+  38118,
+  39551,
+  39769,
+  40757,
+  41872
+ ],
+ "raw_sha256": "0a889721d786c327b90a165dce2a80cf417edf54c17e3bcc29ede583781fcedf",
+ "chosen_utc": "2026-12-30T01:16:29Z"
+}
