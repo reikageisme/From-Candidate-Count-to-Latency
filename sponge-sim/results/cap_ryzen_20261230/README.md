@@ -43,7 +43,9 @@ Tỷ lệ khung trễ (khoảng tin cậy 95%) ở các ngưỡng đã chốt. K
 - Cap giữ C hộp điểm cao nhất nên khi bị tấn công có thể làm mất vật thật. Phiên này chỉ nói về thời gian.
 
 ## Quan sát ngoài đăng ký (thăm dò)
-Có vài khung chậm bất thường, thêm 8 đến 67 ms, mà chỗ chậm là tiền xử lý hoặc forward chứ không phải NMS. Với vòng lặp chúng chỉ xuất hiện ở nhánh tấn công: 30/32000 khung, so với 0/32000 khung sạch. Ở phiên `ext-01` (YOLOv5s) cũng vậy: 13/8000 so với 1/8000. Đây là lý do cap thấp vẫn trễ 0,1 đến 0,45% thay vì 0%. Nguyên nhân chưa kiểm; tiêu chí "8 ms" đặt sau khi đã thấy số.
+Có vài khung chậm bất thường, thêm 8 đến 67 ms, mà chỗ chậm là tiền xử lý hoặc forward chứ không phải NMS. Với vòng lặp chúng chỉ xuất hiện ở nhánh tấn công: 30/32000 khung, so với 0/32000 khung sạch. Ở phiên `ext-01` (YOLOv5s) cũng vậy: 13/8000 so với 1/8000. Chúng góp phần khiến cap thấp vẫn trễ lẻ tẻ 0,1 đến 0,3% thay vì 0%.
+
+Chiều này khớp với phép chẩn đoán đã đăng ký ngày 29/12 (`../rt_ryzen_20261229/diagnostics/`): sau một lần NMS dài chạy trên một luồng, các luồng phụ của OpenMP đã ngủ và thỉnh thoảng dậy trễ ở khung kế tiếp (29/30000 khung; còn 1/30000 khi bắt luồng phụ không ngủ). Phiên này không thử lại điều kiện đó, và tiêu chí "8 ms" đặt sau khi đã thấy số.
 
 ## Chất lượng đo
 - 6 bước, 96.000 khung, 0/126 điểm tham chiếu bị cờ (lệch lớn nhất 2,5%). 60/60 file khớp SHA-256 giữa hai máy.
