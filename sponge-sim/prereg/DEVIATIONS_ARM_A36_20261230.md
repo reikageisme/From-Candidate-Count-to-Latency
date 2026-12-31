@@ -38,3 +38,11 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 - Đã có xác nhận: máy được để yên từ lúc đi ngủ tới sáng 31/12. Giờ bắt đầu và kết thúc cụ thể chưa có; phải được ghi thêm ở đây trước khi mở số.
 - Theo luật ở mục 4, chỉ những bước nằm trọn trong khoảng giờ đó mới được dùng cho kết luận chính.
 - Chiều 31/12 (16:41 +07) máy đo từ chối kết nối SSH, nên chưa biết phiên đã xong hay dừng giữa chừng.
+
+## 6. `a36-full-02` đã chạy hết; bước cuối `e10c_4` lỗi (ghi 31/12/2026, sau khi chép về, chưa mở số độ trễ nào)
+
+- Phiên kết thúc 04:40 (+07) ngày 31/12. 18/19 bước đạt. 183/183 file khớp SHA-256 giữa điện thoại và laptop. Lúc này chỉ xem mã thoát, số dòng, xung và nhiệt độ.
+- `e10c_4` chết lúc 04:30 vì tín hiệu 35, còn thiếu 72/4320 dòng pipeline (ảnh cuối, 6460). Tín hiệu 35 là tín hiệu `debuggerd` của Android; tiến trình glibc không có bộ xử lý nên bị giết. Vì sao Android gửi tín hiệu lúc đó thì chưa biết. Theo đăng ký, bước lỗi được giữ nguyên và đo lại từ đầu; bản dở dang không dùng cho kết luận.
+- **Cờ xung cũng bật ở mọi bước ban đêm**: từ 71,8% (seq_2) đến 96,7% (al_D05) số mẫu trên 1,95 GHz. Cờ vì vậy không phân biệt được máy bị dùng hay không trong phiên này. Cờ vẫn được báo cáo; việc dùng bước nào chỉ dựa vào giờ máy được xác nhận để yên (mục 4 và 5).
+- Đo lại thành `a36-full-03`: aa320, e1, e1nc1l, e9mc_1, e10c, seq_1, paced_1, al_D01 (bị loại ở mục 4) và e10c_4 (lỗi). Cùng mã, cấu hình, hạt giống. Thay đổi duy nhất: môi trường Python bỏ qua tín hiệu 35, bằng một dòng `import signal; signal.signal(35, signal.SIG_IGN)` trong file `.pth`. Đã thử: không có dòng này tiến trình chết khi nhận tín hiệu 35, có thì sống.
+- Bước đạt của `a36-full-03` nằm trọn trong giờ máy để yên sẽ thay bước cùng tên của `a36-full-02`. Cả hai bản đều được báo cáo.
