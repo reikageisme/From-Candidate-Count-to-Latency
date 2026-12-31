@@ -32,3 +32,9 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 
 - Máy đo đã được dùng trong lúc phiên chạy; không rõ chính xác giờ nào. Vì không loại trừ được bước nào, áp dụng luật ở mục 3 theo hướng chặt: 7 bước đã xong (aa320, e1, e1nc1l, e9mc_1, e10c, seq_1, paced_1) và `al_D01` không dùng cho kết luận chính. Dữ liệu thô giữ nguyên và vẫn được báo cáo kèm cờ.
 - Phiên chạy tiếp. Một bước sau đó chỉ được dùng cho kết luận chính nếu nằm trọn trong khoảng thời gian được xác nhận là không ai chạm vào máy. Việc xác nhận phải có trước khi mở số.
+
+## 5. Xác nhận máy được để yên trong đêm 30 rạng 31/12 (ghi 31/12/2026, chưa chép về và chưa mở số độ trễ nào)
+
+- Đã có xác nhận: máy được để yên từ lúc đi ngủ tới sáng 31/12. Giờ bắt đầu và kết thúc cụ thể chưa có; phải được ghi thêm ở đây trước khi mở số.
+- Theo luật ở mục 4, chỉ những bước nằm trọn trong khoảng giờ đó mới được dùng cho kết luận chính.
+- Chiều 31/12 (16:41 +07) máy đo từ chối kết nối SSH, nên chưa biết phiên đã xong hay dừng giữa chừng.
