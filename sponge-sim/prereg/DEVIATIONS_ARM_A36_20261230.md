@@ -66,3 +66,10 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 - Ở `a36-full-03`, `e10c_4` bị giết bằng SIGKILL (tín hiệu 9) lúc 08:32, sau khoảng 2 giờ, còn thiếu 54/4320 dòng pipeline, cũng ở ảnh cuối (6460). Lần trước là tín hiệu 35, sau khoảng 1 giờ 57 phút, thiếu 72 dòng ở cùng ảnh. Bản sửa tín hiệu 35 vì vậy không cứu được bước này. Nguyên nhân chưa xác nhận; hai lần chết ở gần cùng một thời lượng nên có thể là một giới hạn của Android với tiến trình dùng nhiều CPU lâu, nhưng chưa kiểm.
 - Theo đăng ký, bản dở dang không dùng cho kết luận. **P6 ghi là "không đánh giá được"**, không phải "không lặp lại". Không đo lại lần ba trong đợt này.
 - Chốt trước khi mở số: làm thêm một phân tích **thăm dò**, gắn nhãn rõ, trên 19 ảnh đã đo đủ (bỏ ảnh 6460 ở cả 1 lõi lẫn 4 lõi, lý do duy nhất là thiếu dòng), dùng nguyên hàm `attack()`. Bản chính của phân tích thăm dò lấy `e10c_4` của `a36-full-03`, cùng phiên với `e10c`; bản của `a36-full-02` báo bên cạnh.
+
+## 9. Ghi sau khi mở số (01/01/2027)
+
+- Các luật M1 đến M5 cho ARM (`PREREG_CO_CHE_20261230.md`) được đăng ký với tên phiên `a36-full-01`, lượt `seq_1` và `seq_2`. Phiên đó đã bị loại và đo lại, nên ở đây tính trên `e1`, `e1nc1l`, `seq_1` của `a36-full-03`. `seq_2` bị loại ở mục 7, nên chỉ có một lượt. Mã `du_bao.py` không đổi; khối lượng hộp dùng lại file đã commit vì SHA-256 của 117/117 bộ hộp bơm trùng giữa hai máy.
+- `tong_hop_a36.py` viết sau khi chốt mục 7, 8 và trước khi mở số; nó chỉ gọi các hàm đã gắn tag. Phần tóm tắt E9 trong file này ban đầu đọc sai loại dòng (ra rỗng), sửa sau khi đã thấy các kết quả khác. E9 chỉ là mô tả, không có luật đọc.
+- **Cố định glibc không đưa page fault về gần 0 trên máy này**, trái với dự đoán ở Phần 2: trong `e10c` hợp lệ, trung vị vẫn là 45 811 (sạch) và 48 084 (tấn công) page fault mỗi lần gọi, dù hai biến môi trường đã tới tiến trình đo. Nguyên nhân chưa biết.
+- Phân tích độ nhạy "bỏ khối bị cờ trôi" ở Phần 3 không làm được: 20/21 điểm tham chiếu của `seq_1` bị cờ.
