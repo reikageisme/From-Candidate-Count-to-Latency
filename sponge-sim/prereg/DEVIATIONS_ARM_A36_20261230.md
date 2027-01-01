@@ -46,3 +46,23 @@ Chỉ thêm vào cuối, không sửa mục cũ.
 - **Cờ xung cũng bật ở mọi bước ban đêm**: từ 71,8% (seq_2) đến 96,7% (al_D05) số mẫu trên 1,95 GHz. Cờ vì vậy không phân biệt được máy bị dùng hay không trong phiên này. Cờ vẫn được báo cáo; việc dùng bước nào chỉ dựa vào giờ máy được xác nhận để yên (mục 4 và 5).
 - Đo lại thành `a36-full-03`: aa320, e1, e1nc1l, e9mc_1, e10c, seq_1, paced_1, al_D01 (bị loại ở mục 4) và e10c_4 (lỗi). Cùng mã, cấu hình, hạt giống. Thay đổi duy nhất: môi trường Python bỏ qua tín hiệu 35, bằng một dòng `import signal; signal.signal(35, signal.SIG_IGN)` trong file `.pth`. Đã thử: không có dòng này tiến trình chết khi nhận tín hiệu 35, có thì sống.
 - Bước đạt của `a36-full-03` nằm trọn trong giờ máy để yên sẽ thay bước cùng tên của `a36-full-02`. Cả hai bản đều được báo cáo.
+
+## 7. Giờ máy để yên của hai đêm, và bước nào được dùng (ghi 01/01/2027, sau khi chép về, chưa mở số độ trễ nào)
+
+- Người dùng máy xác nhận ngày 01/01/2027: đêm 30 rạng 31/12 không chạm máy từ khoảng 01:00 đến 09:00; đêm 31/12 rạng 01/01, sau khi gõ lệnh bắt đầu (bước đầu chạy lúc 01:14), chạm lại lần đầu lúc 09:00. Giờ Việt Nam.
+- Ba phiên được chép về máy tính khác với máy đã chép lần trước: 46, 183 và 87 file, tất cả khớp SHA-256 tính trên điện thoại. Kết nối SSH đầu tiên vào điện thoại là sau khi `a36-full-03` đã kết thúc (08:42).
+- Áp dụng luật "nằm trọn" ở mục 4 và 5, không nới:
+  - Từ `a36-full-03`, dùng được: aa320, e1, e1nc1l, e9mc_1, e10c, seq_1, paced_1, al_D01.
+  - Từ `a36-full-02`, dùng được: e9mc_4 (01:57 đến 02:29).
+  - **Không dùng được:** al_D02 đến al_F03 (22:31 đến 00:50) và seq_2. `seq_2` bắt đầu 00:55, chỉ sớm hơn mốc "khoảng 01:00" vài phút; vẫn loại, vì mốc là ước lượng và luật đã chốt trước.
+- Hệ quả, chốt trước khi mở số:
+  - Phần 1 (P1 đến P5) và Phần 3 kết luận từ các bước của `a36-full-03`; Phần 3 chỉ còn một lượt `seq` thay cho hai.
+  - Phần 2 (page fault) chỉ còn một tiến trình hợp lệ nên **không có kết luận**. Kết quả của chín bước `al_*` ở `a36-full-02` chỉ báo như mô tả, kèm cờ "máy có thể bị dùng".
+  - Mọi bước bị loại nhưng chạy đủ vẫn được tính bằng cùng mã và báo bên cạnh làm phân tích độ nhạy. Nếu kết luận của hai bên khác nhau thì nói rõ, và kết luận chính vẫn lấy bước hợp lệ.
+- Cờ xung (quá 5% mẫu CPU 7 trên 1,95 GHz) bật ở mọi bước của `a36-full-03`: từ 70,7% đến 96,8%. Xung trung vị mỗi bước 2,05 đến 2,40 GHz, CPU cao nhất 79,7 °C. Như mục 3 và 6, cờ vẫn báo nhưng không phân biệt được máy bị dùng hay không.
+
+## 8. `e10c_4` lỗi lần thứ hai: P6 không kết luận được (ghi 01/01/2027, chưa mở số độ trễ nào)
+
+- Ở `a36-full-03`, `e10c_4` bị giết bằng SIGKILL (tín hiệu 9) lúc 08:32, sau khoảng 2 giờ, còn thiếu 54/4320 dòng pipeline, cũng ở ảnh cuối (6460). Lần trước là tín hiệu 35, sau khoảng 1 giờ 57 phút, thiếu 72 dòng ở cùng ảnh. Bản sửa tín hiệu 35 vì vậy không cứu được bước này. Nguyên nhân chưa xác nhận; hai lần chết ở gần cùng một thời lượng nên có thể là một giới hạn của Android với tiến trình dùng nhiều CPU lâu, nhưng chưa kiểm.
+- Theo đăng ký, bản dở dang không dùng cho kết luận. **P6 ghi là "không đánh giá được"**, không phải "không lặp lại". Không đo lại lần ba trong đợt này.
+- Chốt trước khi mở số: làm thêm một phân tích **thăm dò**, gắn nhãn rõ, trên 19 ảnh đã đo đủ (bỏ ảnh 6460 ở cả 1 lõi lẫn 4 lõi, lý do duy nhất là thiếu dòng), dùng nguyên hàm `attack()`. Bản chính của phân tích thăm dò lấy `e10c_4` của `a36-full-03`, cùng phiên với `e10c`; bản của `a36-full-02` báo bên cạnh.
